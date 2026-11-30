@@ -176,6 +176,18 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.6-beta.4",
+    date: "2026-11-30",
+    channel: "beta",
+    line: "Beta: your phone stays quiet while you're at the computer, and screen shares can go over the new video path.",
+    changes: [
+      { kind: "changed", area: "notifications", text: "Your phone only gets a push once your computer has gone five minutes without a key press or mouse move. Working in another app no longer counts as away. In a browser, where Gryt can't see that, it waits five minutes out of focus instead of one." },
+      { kind: "changed", area: "voice", text: "On voice servers that offer it, screen shares from beta go over Gryt's own video path instead of WebRTC. Only other beta users can watch those for now." },
+      { kind: "fixed", area: "chat", text: "Link previews are as wide as what's in them, so a short one doesn't stretch out with empty space." },
+      { kind: "fixed", area: "settings", text: "On Windows, a taskbar pin made before 1.16.6 opened Gryt as a second taskbar button. Old pins now get fixed when Gryt starts." },
+    ],
+  },
+  {
     version: "1.16.6-beta.3",
     date: "2026-11-26",
     channel: "beta",
