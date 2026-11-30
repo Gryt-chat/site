@@ -176,6 +176,15 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.7-beta.1",
+    date: "2026-11-30",
+    channel: "beta",
+    line: "Beta: click a mention to see who it is.",
+    changes: [
+      { kind: "new", area: "chat", text: "Clicking someone's @mention in chat opens their member card, the same one you get from the member list." },
+    ],
+  },
+  {
     version: "1.16.6",
     date: "2026-11-30",
     line: "Channels can have a poster and a colour, audio gets its own player, and your phone stays quiet while you're at the computer.",
