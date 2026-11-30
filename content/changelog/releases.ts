@@ -8445,6 +8445,14 @@ export const voice: ReleaseLine[] = [
  */
 export const images: ReleaseLine[] = [
   {
+    version: "1.6.1",
+    date: "2026-11-30",
+    line: "The media worker leaves uploads that are still being checked alone until they pass.",
+    changes: [
+      { kind: "security", area: "self-hosting", text: "The background job that picks a picture's main colour skipped no files, so it also opened uploads still held for checking. It now waits until they've passed. Update the media worker along with the server." },
+    ],
+  },
+  {
     version: "1.6.0",
     date: "2026-11-23",
     line: "Chat videos follow the server's Video uploads setting instead of always being shrunk to 720p at 30 fps.",
