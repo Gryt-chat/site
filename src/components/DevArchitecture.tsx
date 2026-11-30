@@ -1,93 +1,50 @@
 import styles from "../styles/devHub.module.css";
 
-/**
- * Where somebody else's code attaches to Gryt (GRYT-956). This goes stale the day the
- * architecture moves, which is the known cost. Drawn, so a theme change moves it too.
- */
+const PARTS = [
+  { title: "The client", detail: "Desktop, web and phone", slot: "Addon", slotDetail: "a theme, or a plugin in a worker" },
+  { title: "The server", detail: "Yours, on your machine", slot: "Server plugin", slotDetail: "the process, and the database" },
+  { title: "The voice server", detail: "Go, on Pion. Relays media.", slot: "@gryt/voice", slotDetail: "the calling half, on its own" },
+];
+const WIRES = [
+  { label: "sockets", on: true },
+  { label: "media", on: false },
+];
+
+/** Where somebody else's code attaches to Gryt (GRYT-956). Goes stale the day the architecture moves. */
 export function DevArchitecture() {
   return (
-    <div className={styles.diagramScroll}>
-      <svg
-        className={styles.diagram}
-        viewBox="0 0 900 250"
-        role="img"
-        aria-label={
-          "How Gryt fits together, and the four places your own code attaches. " +
-          "The client, on the left, runs addons — a theme, or a plugin in a worker. " +
-          "The server, in the middle, runs server plugins inside its own process with its database, " +
-          "and a bot connects to it like any other client. " +
-          "The voice server, on the right, is what @gryt/voice talks to. " +
-          "The client and server speak over sockets; the server and voice server carry media."
-        }
-      >
-        {/* ── The client ── */}
-        <rect className={styles.dgPanel} x="18" y="52" width="228" height="120" rx="12" />
-        <text className={styles.dgTitle} x="38" y="80">
-          The client
-        </text>
-        <text className={styles.dgDetail} x="38" y="97">
-          Desktop, web and phone
-        </text>
-        <rect className={styles.dgCore} x="38" y="112" width="188" height="46" rx="9" />
-        <text className={styles.dgSlot} x="54" y="131">
-          ADDON
-        </text>
-        <text className={styles.dgDetail} x="54" y="147">
-          a theme, or a plugin in a worker
-        </text>
-
-        {/* ── The server ── */}
-        <rect className={styles.dgPanel} x="336" y="52" width="228" height="120" rx="12" />
-        <text className={styles.dgTitle} x="356" y="80">
-          The server
-        </text>
-        <text className={styles.dgDetail} x="356" y="97">
-          Yours, on your machine
-        </text>
-        <rect className={styles.dgCore} x="356" y="112" width="188" height="46" rx="9" />
-        <text className={styles.dgSlot} x="372" y="131">
-          SERVER PLUGIN
-        </text>
-        <text className={styles.dgDetail} x="372" y="147">
-          the process, and the database
-        </text>
-
-        {/* ── The SFU ── */}
-        <rect className={styles.dgPanel} x="654" y="52" width="228" height="120" rx="12" />
-        <text className={styles.dgTitle} x="674" y="80">
-          The voice server
-        </text>
-        <text className={styles.dgDetail} x="674" y="97">
-          Go, on Pion. Relays media.
-        </text>
-        <rect className={styles.dgCore} x="674" y="112" width="188" height="46" rx="9" />
-        <text className={styles.dgSlot} x="690" y="131">
-          @GRYT/VOICE
-        </text>
-        <text className={styles.dgDetail} x="690" y="147">
-          the calling half, on its own
-        </text>
-
-        {/* ── What talks to what ── */}
-        <path className={styles.dgWireOn} d="M246 118h90" />
-        <path className={styles.dgWire} d="M564 118h90" />
-        <text className={styles.dgDetail} x="266" y="110">
-          sockets
-        </text>
-        <text className={styles.dgDetail} x="586" y="110">
-          media
-        </text>
-
-        {/* ── A bot, which is a client rather than a part of the server ── */}
-        <rect className={styles.dgPanel} x="356" y="196" width="188" height="34" rx="9" />
-        <text className={styles.dgSlot} x="372" y="217">
-          A BOT
-        </text>
-        <text className={styles.dgDetail} x="418" y="217">
-          joins like any other client
-        </text>
-        <path className={styles.dgWireOn} d="M450 172v24" />
-      </svg>
-    </div>
+    <figure
+      className={styles.arch}
+      aria-label={
+        "How Gryt fits together, and the four places your own code attaches. " +
+        "The client runs addons: a theme, or a plugin in a worker. " +
+        "The server runs server plugins inside its own process with its database, " +
+        "and a bot connects to it like any other client. " +
+        "The voice server is what @gryt/voice talks to. " +
+        "The client and server speak over sockets; the server and voice server carry media."
+      }
+    >
+      {PARTS.map((part, i) => (
+        <div key={part.title} className={styles.archCell}>
+          {i > 0 && (
+            <div className={WIRES[i - 1].on ? styles.archWireOn : styles.archWire}>
+              <span>{WIRES[i - 1].label}</span>
+            </div>
+          )}
+          <div className={styles.archPanel}>
+            <div className={styles.archTitle}>{part.title}</div>
+            <div className={styles.archDetail}>{part.detail}</div>
+            <div className={styles.archSlot}>
+              <div className={styles.archSlotName}>{part.slot}</div>
+              <div className={styles.archDetail}>{part.slotDetail}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div className={styles.archBot}>
+        <div className={styles.archSlotName}>A bot</div>
+        <div className={styles.archDetail}>joins like any other client</div>
+      </div>
+    </figure>
   );
 }
