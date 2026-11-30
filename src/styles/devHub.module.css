@@ -1,6 +1,6 @@
 /* Hallmark · macrostructure: Bento-lite routing hub · tone: technical, plain
  * theme: Gryt tokens (project-locked, design.md) · nav: site default · footer: site default
- * enrichment: hand-built SVG architecture diagram (Tier B)
+ * enrichment: hand-built HTML architecture diagram (Tier B)
  *
  * The cards on /developers and the diagram above them (GRYT-956). Every colour
  * and face is a site token; there is nothing page-local here, per design.md's
@@ -130,78 +130,134 @@
 
 /* ── The diagram ─────────────────────────────────────────────── */
 
-/* The drawing scrolls inside its own box rather than shrinking with the page.
-   At 375px the whole 900-unit viewBox renders its 10.5px labels at about four
-   pixels, which is a picture of text rather than text. The body never scrolls
-   sideways; this one element does. */
-.diagramScroll {
+/* HTML rather than a scaled SVG, so the labels stay body-sized at every width. */
+.arch {
   margin: 28px 0 8px;
-  overflow-x: auto;
-  /* Room for the focus ring on the links either side of it, and for a
-     scrollbar that overlays on macOS and takes space on Windows. */
-  padding-bottom: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr) 80px minmax(0, 1fr);
 }
 
-.diagram {
-  display: block;
-  width: 100%;
-  height: auto;
+.archCell {
+  display: contents;
 }
 
-@media (max-width: 820px) {
-  .diagram {
-    width: 820px;
-  }
+.archPanel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px 20px;
+  background: var(--bg-raised);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
 }
 
-/* Fills and strokes are set here rather than as SVG attributes so the drawing
-   follows a token change instead of freezing the palette it was drawn in. */
-.dgPanel {
-  fill: var(--bg-raised);
-  stroke: var(--border);
-  stroke-width: 1.5;
-}
-
-.dgCore {
-  fill: var(--bg-card);
-  stroke: var(--accent);
-  stroke-width: 1.5;
-}
-
-.dgWire {
-  fill: none;
-  stroke: var(--border);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-
-/* The wires a developer's own code travels on, in the accent. The grey ones are
-   Gryt talking to itself. */
-.dgWireOn {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-}
-
-.dgTitle {
-  fill: var(--text);
-  font-family: var(--font);
-  font-size: 12.5px;
+.archTitle {
+  color: var(--text);
+  font-size: 17px;
   font-weight: 700;
 }
 
-.dgDetail {
-  fill: var(--text-dimmer);
-  font-family: var(--font);
-  font-size: 10.5px;
+.archDetail {
+  color: var(--text-dim);
+  font-size: 14.5px;
 }
 
-.dgSlot {
-  fill: var(--accent);
+.archSlot {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+}
+
+.archSlotName {
+  color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The wires a developer's own code travels on, in the accent. The grey one is Gryt talking to itself. */
+.archWire,
+.archWireOn {
+  position: relative;
+  align-self: center;
+  border-top: 1.5px solid var(--border);
+  text-align: center;
+}
+
+.archWireOn {
+  border-top: 2px solid var(--accent);
+}
+
+.archWire span,
+.archWireOn span {
+  position: absolute;
+  inset: auto 0 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* A bot is a client of the server, not part of it, so it hangs under the middle panel. */
+.archBot {
+  grid-column: 3;
+  position: relative;
+  margin-top: 24px;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+}
+
+.archBot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -25px;
+  height: 24px;
+  border-left: 2px solid var(--accent);
+}
+
+@media (max-width: 820px) {
+  .arch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archWire,
+  .archWireOn {
+    align-self: stretch;
+    height: 40px;
+    margin-left: 24px;
+    border-top: 0;
+    border-left: 1.5px solid var(--border);
+    text-align: left;
+    padding-left: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .archWireOn {
+    border-left: 2px solid var(--accent);
+  }
+
+  .archWire span,
+  .archWireOn span {
+    position: static;
+  }
+
+  /* Stacked, a wire up to the server would run through the voice server instead. */
+  .archBot {
+    grid-column: 1;
+  }
+
+  .archBot::before {
+    content: none;
+  }
 }
 
 /* ── The back link on a sub-page ─────────────────────────────── */
