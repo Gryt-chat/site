@@ -176,6 +176,23 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.6",
+    date: "2026-11-30",
+    line: "Channels can have a poster and a colour, audio gets its own player, and your phone stays quiet while you're at the computer.",
+    changes: [
+      { kind: "new", area: "chat", text: "Anyone who can manage channels can give a channel a poster and a colour. The poster shows at the start of its history and folds into the header as you scroll, and the colour tints its icon. The server needs 1.13.3." },
+      { kind: "new", area: "chat", text: "Audio in chat plays in Gryt's own player, with a seek bar, volume, Download, playback speed and Loop. Starting one pauses any other." },
+      { kind: "new", area: "chat", text: "In a DM's info panel, click a picture or video under Shared files to go through every one in the conversation in the lightbox." },
+      { kind: "new", area: "servers", text: "With no servers yet, the start screen lets you paste an invite, create a server on this computer or on Gryt Cloud, or join the community server, without opening a dialog first." },
+      { kind: "changed", area: "notifications", text: "Your phone only gets a push once your computer has gone five minutes without a key press or mouse move. Working in another app no longer counts as away. In a browser, where Gryt can't see that, it waits five minutes out of focus instead of one." },
+      { kind: "changed", area: "servers", text: "Edit channel is the same size as Settings now, with its pages in a sidebar: Overview, Look, Voice, Notifications and Permissions." },
+      { kind: "changed", area: "servers", text: "Creating a server on this computer says which step it's on, and the server you have open gets a ring in the server list." },
+      { kind: "changed", area: "settings", text: "Settings opens faster, and framing a picture tells you the size it's best at." },
+      { kind: "fixed", area: "settings", text: "On Windows, a taskbar pin made before 1.16.6 opened Gryt as a second taskbar button. Old pins get fixed when Gryt starts." },
+      { kind: "fixed", area: "chat", text: "Link previews are as wide as what's in them, and the thread panel's close button no longer sits under the window's own on Windows." },
+    ],
+  },
+  {
     version: "1.16.6-beta.4",
     date: "2026-11-30",
     channel: "beta",
@@ -6184,6 +6201,16 @@ export const app: ReleaseLine[] = [
  * So a reader here is usually somebody deciding whether to pull a new image.
  */
 export const server: ReleaseLine[] = [
+  {
+    version: "1.13.3",
+    date: "2026-11-30",
+    line: "Channels can carry a poster and a colour, and the Discord bridge's voice is steadier. Upgrading needs no config changes.",
+    changes: [
+      { kind: "new", area: "chat", text: "The server stores a poster and a colour for each channel. It needs app 1.16.6 to set and show them." },
+      { kind: "fixed", area: "voice", text: "Voice from a linked Discord channel comes through in smaller packets, and a packet the bridge can't decode is dropped instead of stopping the bridge." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade. The bundles carry Media Worker 1.6.1." },
+    ],
+  },
   {
     version: "1.13.2",
     date: "2026-11-24",
