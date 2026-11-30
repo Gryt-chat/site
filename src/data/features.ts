@@ -63,6 +63,9 @@ export const featureLines: FeatureLine[] = [
   {
     version: '1.16',
     features: [
+      { area: 'chat', month: 'Nov 2026', title: 'Channel posters', text: 'Give a channel a poster and a colour. The poster sits at the top of its history and folds into the header as you scroll.' },
+      { area: 'chat', month: 'Nov 2026', title: 'An audio player', text: 'Audio in chat plays in Gryt’s own player, with speed, loop and download.' },
+      { area: 'servers', month: 'Nov 2026', title: 'A start screen that gets you in', text: 'With no servers yet, paste an invite, create one, or join the community server right from the start screen.' },
       { area: 'servers', month: 'Nov 2026', title: 'Move from Discord', text: 'Link a Discord server and its channels, history, threads, roles and emoji come over. Both sides keep talking while the community moves, voice included.' },
       { area: 'hosting', month: 'Nov 2026', title: 'A picture for your new server', text: 'Pick and frame a picture while you create a server on your computer, before it starts.' },
       { area: 'hosting', month: 'Nov 2026', title: 'See what takes space', text: 'Owners see the biggest channels and files, sort every file posted, and delete one or many to free up space.' },
