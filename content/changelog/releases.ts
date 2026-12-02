@@ -3411,7 +3411,7 @@ export const server: ReleaseLine[] = [
     version: "1.12.0-beta.1",
     date: "2026-10-14",
     channel: "beta",
-    line: "Beta: Channel messages and file names can be searched.",
+    line: "Beta: channel messages and file names can be searched.",
     changes: [
       {
         kind: "new",
