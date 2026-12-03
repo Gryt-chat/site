@@ -176,6 +176,21 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.7",
+    date: "2026-12-03",
+    line: "Click a mention to see who it is, and DM unread counts are right again.",
+    changes: [
+      { kind: "new", area: "chat", text: "Clicking someone's @mention opens their member card." },
+      { kind: "new", area: "chat", text: "Right-click a picture in the full-size view to copy it, save it or copy its link." },
+      { kind: "fixed", area: "notifications", text: "A DM only counts as unread for a new message. Reactions, edits and deletes don't add to it, and messages that came in while you were offline do." },
+      { kind: "changed", area: "chat", text: "Unread DMs show on the messages button only, not next to the person in the member list." },
+      { kind: "fixed", area: "chat", text: "Edit isn't offered on messages in older encrypted DMs, which can't take one." },
+      { kind: "fixed", area: "voice", text: "Declining a call doesn't show \"Call declined\" on your own other devices." },
+      { kind: "fixed", area: "servers", text: "Replace identity refuses a member's server ID in the new Gryt User ID field." },
+      { kind: "security", area: "servers", text: "When you join a server, the app signs only for the server it checked on that connection." },
+    ],
+  },
+  {
     version: "1.16.7-beta.1",
     date: "2026-11-30",
     channel: "beta",
@@ -6210,6 +6225,18 @@ export const app: ReleaseLine[] = [
  * So a reader here is usually somebody deciding whether to pull a new image.
  */
 export const server: ReleaseLine[] = [
+  {
+    version: "1.13.4",
+    date: "2026-12-03",
+    line: "Calls keep ringing until someone answers, and linking a new device to lots of DMs works. Upgrading needs no config changes.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "The person you call keeps ringing until they answer. It used to stop about a second after the call started." },
+      { kind: "fixed", area: "chat", text: "Linking a new device adds it to all your DMs at once. The rate limits used to refuse it after about eight." },
+      { kind: "fixed", area: "servers", text: "Someone held back by a rate limit gets back in once they've waited, instead of being refused again every try." },
+      { kind: "security", area: "servers", text: "Identity certificates are checked more strictly when someone joins." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
   {
     version: "1.13.3",
     date: "2026-11-30",
