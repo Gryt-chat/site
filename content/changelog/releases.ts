@@ -176,6 +176,18 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.8-beta.1",
+    date: "2026-12-05",
+    channel: "beta",
+    line: "Beta: click inline code to copy it, and whole-card banners fill the card again.",
+    changes: [
+      { kind: "new", area: "chat", text: "Click inline code in a message to copy it." },
+      { kind: "changed", area: "settings", text: "When you link a device, you type the code into one box per character." },
+      { kind: "new", area: "servers", text: "Roles can be kept from using emojis from other servers, with Use emojis from other servers in the role editor. The server needs 1.13.5." },
+      { kind: "fixed", area: "settings", text: "A Whole card banner covers the card again and only fades at the bottom. Opening more of the card doesn't zoom it." },
+    ],
+  },
+  {
     version: "1.16.7",
     date: "2026-12-03",
     line: "Click a mention to see who it is, and DM unread counts are right again.",
@@ -6225,6 +6237,16 @@ export const app: ReleaseLine[] = [
  * So a reader here is usually somebody deciding whether to pull a new image.
  */
 export const server: ReleaseLine[] = [
+  {
+    version: "1.13.5-beta.1",
+    date: "2026-12-05",
+    channel: "beta",
+    line: "Beta: you can choose which roles get to use emojis from other servers. Upgrading needs no config changes.",
+    changes: [
+      { kind: "new", area: "servers", text: "A new role permission, Use emojis from other servers. Every role that can post gets it when you upgrade, so nothing changes until you take it away." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
   {
     version: "1.13.4",
     date: "2026-12-03",
