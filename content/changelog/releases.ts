@@ -176,6 +176,17 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.8-beta.2",
+    date: "2026-12-07",
+    channel: "beta",
+    line: "Beta: pick an instrument for the join and leave sounds.",
+    changes: [
+      { kind: "new", area: "voice", text: "Connect sound and Disconnect sound each have a Sound list with 23 instruments besides the Marimba, from pianos and a music box to a kalimba, an accordion and a tuba. Picking one plays it." },
+      { kind: "new", area: "voice", text: "The instrument you pick for Connect sound also plays when someone joins your channel. The one for Disconnect sound plays when someone leaves or the call fails." },
+      { kind: "fixed", area: "servers", text: "The Discord tab asks for Presence Intent too. Without it the bot couldn't log in, and the tab kept saying an intent was off." },
+    ],
+  },
+  {
     version: "1.16.8-beta.1",
     date: "2026-12-05",
     channel: "beta",
