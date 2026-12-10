@@ -210,6 +210,8 @@ RUN printf '%s\n' \
   '    # Our own Gryt server. It is open to anyone with an account, so the link' \
   '    # needs only its address, and there is no invite code to keep alive.' \
   '    location = /community { return 302 /invite?host=community.gryt.chat; }' \
+  '    location = /docs { return 301 https://docs.gryt.chat/docs; }' \
+  '    location ^~ /docs/ { return 301 https://docs.gryt.chat$request_uri; }' \
   '    # Readable in a browser rather than downloaded. .sh is not in' \
   '    # mime.types, so without this it falls to default_type and arrives as' \
   '    # an attachment — which is the wrong default for a script whose whole' \
