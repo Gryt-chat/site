@@ -176,6 +176,16 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.8-beta.3",
+    date: "2026-12-11",
+    channel: "beta",
+    line: "Beta: pick a resolution and frame rate for camera and screen sharing, and DM sender names come from the encrypted message.",
+    changes: [
+      { kind: "changed", area: "voice", text: "The camera menu, the share picker and the share menu let you pick a Resolution and a Frame rate directly, instead of a preset." },
+      { kind: "fixed", area: "chat", text: "DM sender names now come from the encrypted message instead of from what the server says." },
+    ],
+  },
+  {
     version: "1.16.8-beta.2",
     date: "2026-12-07",
     channel: "beta",
