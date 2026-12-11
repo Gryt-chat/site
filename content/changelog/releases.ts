@@ -6259,6 +6259,17 @@ export const app: ReleaseLine[] = [
  */
 export const server: ReleaseLine[] = [
   {
+    version: "1.13.5",
+    date: "2026-12-11",
+    line: "Calls keep going when the voice server restarts, voice is steadier, and you can choose which roles use emojis from other servers. Upgrading needs no config changes.",
+    changes: [
+      { kind: "new", area: "servers", text: "A new role permission, Use emojis from other servers. Every role that can post gets it when you upgrade, so nothing changes until you take it away." },
+      { kind: "fixed", area: "voice", text: "Calls keep going when the voice server restarts. Everyone used to be dropped from voice and had to join again." },
+      { kind: "changed", area: "voice", text: "Video and screen shares follow each member's permissions and deafen, and calls are steadier. This comes with voice server 1.1.2." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade. The bundles carry voice server 1.1.2." },
+    ],
+  },
+  {
     version: "1.13.5-beta.1",
     date: "2026-12-05",
     channel: "beta",
@@ -8298,6 +8309,19 @@ export const server: ReleaseLine[] = [
  * about calls connecting, staying up, or costing less to carry.
  */
 export const voice: ReleaseLine[] = [
+  {
+    version: "1.1.2",
+    date: "2026-12-11",
+    line: "Calls are steadier, and video and screen shares follow permissions and deafen.",
+    changes: [
+      { kind: "changed", area: "voice", text: "Video and screen shares only go out when the member is allowed to share, and someone who can't speak isn't heard." },
+      { kind: "changed", area: "voice", text: "Someone who is deafened or hidden gets nothing from the room, a share's sound included." },
+      { kind: "changed", area: "voice", text: "A new network address has to answer a ping before the voice server sends it anything." },
+      { kind: "fixed", area: "voice", text: "A slow reply to a ping no longer makes the check start over, and the number of pings and resends is capped, so a call on a slow connection holds up better." },
+      { kind: "fixed", area: "voice", text: "A 4K screen share at 240 fps was cut off at the top frame rates. It now goes through." },
+      { kind: "fixed", area: "voice", text: "A call that runs long enough to use up its packet counter ends cleanly and the app joins again, instead of going silent." },
+    ],
+  },
   {
     version: "1.1.1",
     date: "2026-11-23",
