@@ -451,23 +451,23 @@
   resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
-"@gryt/owl@^0.8.1":
-  version "0.8.1"
-  resolved "https://registry.yarnpkg.com/@gryt/owl/-/owl-0.8.1.tgz#478f4a9b10635446a1ccab4479534eda825d8b5b"
-  integrity sha512-FgtPHYjE0XbISEphFR1OwDKiealPR1jk65GKMqrmDseH96DIVs9nh8WPxigaDBoUhP4wge7gmMzrkHPHZrF5XA==
+"@gryt/owl@^0.9.0":
+  version "0.9.0"
+  resolved "https://registry.yarnpkg.com/@gryt/owl/-/owl-0.9.0.tgz#515c4dbcad451a2637a5587e91394a1228a38a7c"
+  integrity sha512-T+THSttOoRKUlSEhemXgd3UE5/qW0tdXt5LCUEGUYqPLNkoCbRkypr5VOMScVXMQda49UU50X58jDZIhurZTgg==
 
 "@gryt/theme@^0.13.1":
   version "0.13.1"
   resolved "https://registry.yarnpkg.com/@gryt/theme/-/theme-0.13.1.tgz#0979f78b677413d205896892044dd6ea10a62fec"
   integrity sha512-/NeIgtMR1axuCSmMPsWDGeQWhenCsshtKT3js/y1nAdYCPmVayJ81jM6t2c0CQ1zlNYsSEMPkkPcKVOZdGw2eA==
 
-"@gryt/ui@^0.55.0":
-  version "0.55.0"
-  resolved "https://registry.yarnpkg.com/@gryt/ui/-/ui-0.55.0.tgz#8c9cc48b6e16e4692d5b0c4dc7b08ffd0cab6556"
-  integrity sha512-c8N8QrPl4hWhuoysWBxI/NZju6YIp09QZsrlv+rMjovGcnOC4b6ioFWXyqfh5actZ0C9652USxudNY3TADdc2g==
+"@gryt/ui@^0.55.2":
+  version "0.55.2"
+  resolved "https://registry.yarnpkg.com/@gryt/ui/-/ui-0.55.2.tgz#3905ae282229e81bd3ce68f16a2429a196946e43"
+  integrity sha512-FOmPqq3sxrxHceOYo5Qihn7TwKN9jwxUx1yj/+Q5rIXj6t6niTZNd9h+FJRtCjrMNW39/KA0hZmhHOFwlQX+sw==
   dependencies:
     "@base-ui/react" "^1.7.0"
-    "@gryt/owl" "^0.8.1"
+    "@gryt/owl" "^0.9.0"
     "@gryt/theme" "^0.13.1"
     "@phosphor-icons/react" "^2.1.10"
     "@tanstack/react-virtual" "^3.13.12"
