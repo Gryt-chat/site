@@ -1,7 +1,7 @@
 // What a security notice in releases.ts has to be before changelog.json carries it.
 // The app compares versions against `fixedIn` and opens `url`, so both are checked here.
 
-const SURFACES = new Set(["app", "server", "voice", "images"]);
+const SURFACES = new Set(["app", "server", "voice", "images", "grytrs"]);
 
 /** x.y.z with an optional prerelease such as -beta.4. No leading v, no build metadata. */
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;

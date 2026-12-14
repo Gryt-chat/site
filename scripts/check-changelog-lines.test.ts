@@ -9,7 +9,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 const CHECK = new URL("check-changelog-lines.ts", import.meta.url).pathname;
-const SURFACES = ["app", "server", "voice", "images"];
+const SURFACES = ["app", "server", "voice", "images", "grytrs"];
 const AREAS = { voice: "Voice & video", chat: "Chat" };
 
 const day = (offset: number) =>

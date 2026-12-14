@@ -23,7 +23,7 @@
  * not in the range.
  */
 
-export type Surface = "app" | "server" | "voice" | "images";
+export type Surface = "app" | "server" | "voice" | "images" | "grytrs";
 
 /**
  * What a change is, for the reader deciding whether to keep reading.
@@ -8875,4 +8875,11 @@ export const images: ReleaseLine[] = [
     date: "2026-02-28",
     line: "The first build: thumbnails and avatar compression, on amd64 and arm64.",
   },
+];
+
+/**
+ * GrytRS, the native desktop app. It has version numbers of its own, so its
+ * What's new reads this list rather than app.
+ */
+export const grytrs: ReleaseLine[] = [
 ];

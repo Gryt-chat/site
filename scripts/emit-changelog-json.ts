@@ -39,7 +39,7 @@ const notes = new Set(
     .map((name) => name.replace(/\.mdx$/, "")),
 );
 
-const SURFACES: Surface[] = ["app", "server", "voice", "images"];
+const SURFACES: Surface[] = ["app", "server", "voice", "images", "grytrs"];
 
 /** The release's own picture, else its post's, as an absolute URL; the client is another origin. */
 function imageFor(entry: ReleaseLine) {
