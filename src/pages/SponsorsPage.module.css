@@ -1,99 +1,164 @@
 .page {
-  max-width: 760px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 120px 24px 96px;
 }
 
-.empty {
-  margin: 8px 0 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--text-dim);
-}
+/* ── Newest ───────────────────────────────────────────── */
 
-.block { margin-top: 56px; }
-
-.blockHeading {
-  font-size: clamp(22px, 2.4vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.024em;
-  margin: 0;
-}
-
-.blockNote {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-dim);
-  max-width: 60ch;
-}
-
-/* ── Cards ────────────────────────────────────────────── */
-
-.cards {
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 12px;
-}
-
-.card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
+.newest {
+  padding: 24px;
   border-radius: var(--radius-lg);
   background: var(--bg-raised);
   border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
-.mark {
+.newestPicture {
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 96px;
+  height: 96px;
   border-radius: 999px;
-  background: var(--accent-wash-strong);
-  color: var(--accent-light);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 800;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 9px var(--accent-wash-strong);
 }
 
-.logo {
-  flex: none;
-  height: 40px;
-  width: auto;
-  max-width: 120px;
-}
-
-.text {
+.newestText {
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
+.newestText p { margin: 0; }
+
+.newestLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.newestName {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.newestWhen {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+.newestLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Groups ───────────────────────────────────────────── */
+
+.block { margin-top: 48px; }
+
+.blockHeading {
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.blockNote {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+.people {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 20px 24px;
+}
+
+.monthly { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.picture {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.monthly .picture { width: 56px; height: 56px; }
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .name {
-  font-size: 19px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
+.monthly .name { font-size: 17px; }
+
+.name a { color: inherit; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.handle {
+  font-size: 13px;
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .date {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-dim);
 }
 
 /* ── Join ─────────────────────────────────────────────── */
 
 .join {
-  margin-top: 72px;
-  padding: 32px;
+  margin-top: 64px;
+  padding: 28px 32px;
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -139,6 +204,8 @@
 .button:hover { color: var(--accent-ink); transform: translateY(-1px); }
 
 .button:focus-visible,
+.handle:focus-visible,
+.newestLink:focus-visible,
 .name a:focus-visible {
   outline: 3px solid var(--accent-hover);
   outline-offset: 3px;
@@ -151,5 +218,6 @@
 @media (max-width: 680px) {
   .page { padding: 96px 16px 72px; }
   .block { margin-top: 40px; }
-  .join { margin-top: 56px; padding: 24px; }
+  .newest { flex-direction: column; align-items: flex-start; }
+  .join { margin-top: 48px; padding: 24px; }
 }
