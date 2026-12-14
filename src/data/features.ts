@@ -63,6 +63,10 @@ export const featureLines: FeatureLine[] = [
   {
     version: '1.16',
     features: [
+      { area: 'voice', month: 'Dec 2026', title: 'Pick the join and leave sounds', text: 'Choose from 24 instruments, from a marimba and a music box to a tuba, for when someone joins or leaves your channel.' },
+      { area: 'voice', month: 'Dec 2026', title: 'Choose how sharp your share is', text: 'Pick the resolution and frame rate for your camera and screen share.' },
+      { area: 'chat', month: 'Dec 2026', title: 'Copy code with a click', text: 'Click inline code in a message to copy it.' },
+      { area: 'servers', month: 'Dec 2026', title: 'Keep other servers’ emojis out', text: 'Turn off Use emojis from other servers for a role.' },
       { area: 'chat', month: 'Dec 2026', title: 'See who was mentioned', text: 'Click an @mention to open that person’s card.' },
       { area: 'chat', month: 'Nov 2026', title: 'Channel posters', text: 'Give a channel a poster and a colour. The poster sits at the top of its history and folds into the header as you scroll.' },
       { area: 'chat', month: 'Nov 2026', title: 'An audio player', text: 'Audio in chat plays in Gryt’s own player, with speed, loop and download.' },
