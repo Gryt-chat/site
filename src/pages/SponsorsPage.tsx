@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { PiGithubLogoFill } from "react-icons/pi";
 import { PageHeader } from "../components/PageHeader";
 import { formatSince, sponsors, type Sponsor } from "../data/sponsors";
 import { pageTitle } from "../lib/title";
@@ -67,7 +66,7 @@ export function SponsorsPage() {
             </p>
             {newest.github && (
               <a className={styles.newestLink} href={`https://github.com/${newest.github}`} target="_blank" rel="noreferrer">
-                <PiGithubLogoFill aria-hidden="true" />@{newest.github}
+                @{newest.github}
               </a>
             )}
           </div>
