@@ -176,6 +176,25 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.8",
+    date: "2026-12-14",
+    line: "Pick an instrument for the join and leave sounds, set the resolution and frame rate when you share, and DM keys are signed for you on each server.",
+    changes: [
+      { kind: "new", area: "voice", text: "Connect sound and Disconnect sound each have a Sound list with 23 instruments besides the Marimba, from pianos and a music box to a kalimba, an accordion and a tuba. Picking one plays it." },
+      { kind: "new", area: "voice", text: "The instrument you pick for Connect sound also plays when someone joins your channel. The one for Disconnect sound plays when someone leaves or the call fails." },
+      { kind: "changed", area: "voice", text: "The camera menu, the share picker and the share menu let you pick a Resolution and a Frame rate directly, instead of a preset." },
+      { kind: "new", area: "chat", text: "Click inline code in a message to copy it." },
+      { kind: "new", area: "servers", text: "Roles can be kept from using emojis from other servers, with Use emojis from other servers in the role editor. The server needs 1.13.5." },
+      { kind: "changed", area: "settings", text: "When you link a device, you type the code into one box per character." },
+      { kind: "security", area: "chat", text: "Your DM keys are signed for you on each server, with proof that your device holds them, so a server can't pass someone else's key off as yours." },
+      { kind: "changed", area: "chat", text: "If a server says you're a different member than before, the app stops publishing DM keys there and tells you. Your messages still open." },
+      { kind: "fixed", area: "chat", text: "DM sender names come from the encrypted message instead of from what the server says." },
+      { kind: "fixed", area: "chat", text: "Adding a new device to an encrypted DM works with apps that read the standard MLS format. Update the app on all your devices. An older version can't add a device to a DM started on this one." },
+      { kind: "fixed", area: "servers", text: "The Discord tab asks for Presence Intent too. Without it the bot couldn't log in, and the tab kept saying an intent was off." },
+      { kind: "fixed", area: "settings", text: "A Whole card banner covers the card again and only fades at the bottom. Opening more of the card doesn't zoom it." },
+    ],
+  },
+  {
     version: "1.16.8-beta.3",
     date: "2026-12-11",
     channel: "beta",
