@@ -61,6 +61,7 @@ jobs:
       - run: yarn test:sitemap
       - run: yarn test:citations
       - run: yarn test:sponsor-goal
+      - run: yarn test:sponsors
       - run: yarn test:support-search
 
       # tsc -b, the image optimiser, vite build, the blog prerender and the meta check. The

@@ -1,7 +1,8 @@
 /**
- * Who has sponsored Gryt (GRYT-271). A file rather than the API: the tiers promise a
- * placement, not a live feed, and money has arrived through Ko-fi and directly too.
+ * Who has sponsored Gryt. Public GitHub sponsors come from githubSponsors.json, which the
+ * build refreshes; this file adds anyone who paid another way, and wins on the same login.
  */
+import githubSponsors from "./githubSponsors.json";
 
 export interface Sponsor {
   /** As they want to be shown. Not necessarily a GitHub handle. */
@@ -29,10 +30,14 @@ export interface Sponsor {
   featured?: boolean;
 }
 
-export const sponsors: Sponsor[] = [
+const listedByHand: Sponsor[] = [
   // No amount field on purpose: being listed is what the tiers promise.
   { name: "Carlo", github: "wan0v", kind: "once", since: "2026-03" },
-  { name: "Tom Gullberg", github: "gullbergtom", kind: "once", since: "2026-12" },
+];
+
+export const sponsors: Sponsor[] = [
+  ...listedByHand,
+  ...(githubSponsors as Sponsor[]).filter((g) => !listedByHand.some((h) => h.github === g.github)),
 ];
 
 const MONTHS = [

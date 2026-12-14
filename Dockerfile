@@ -42,7 +42,8 @@ RUN --mount=type=cache,target=/usr/local/share/.cache/yarn,sharing=locked \
     yarn install --frozen-lockfile --ignore-engines
 
 COPY . .
-RUN yarn build
+# Optional: lists public GitHub sponsors. A secret mount keeps the token out of the image.
+RUN --mount=type=secret,id=github_sponsors_token,env=GITHUB_SPONSORS_TOKEN yarn build
 
 # nginx.conf is written on the build machine and copied into the final image, which
 # then has no RUN, so an arm64 image builds on an amd64 builder without emulation.
