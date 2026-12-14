@@ -215,6 +215,14 @@
 @media (max-width: 680px) {
   .page { padding: 96px 16px 72px; }
   .block { margin-top: 40px; }
-  .newest { flex-direction: column; align-items: flex-start; }
-  .join { margin-top: 48px; padding: 24px; }
+  .newest { padding: 20px; gap: 18px; }
+  .newestPicture {
+    width: 72px;
+    height: 72px;
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px var(--accent-wash-strong);
+  }
+  .newestName { font-size: 22px; }
+  .newestWhen, .newestLink { font-size: 14px; }
+  .join { margin-top: 48px; padding: 24px 20px; }
+  .button { width: 100%; justify-content: center; }
 }
