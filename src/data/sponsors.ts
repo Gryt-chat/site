@@ -13,6 +13,8 @@ export interface Sponsor {
    * background — there is no light appearance to fall back to.
    */
   logo?: string;
+  /** GitHub login. Their tile shows that avatar and links to the profile; without one it's the owl. */
+  github?: string;
   /**
    * `recurring` is a sponsorship still running; `once` is a single payment, listed
    * separately, because somebody who gave once has not stopped.
@@ -28,10 +30,9 @@ export interface Sponsor {
 }
 
 export const sponsors: Sponsor[] = [
-  // Listed by first name and no link, which is what he asked for. There is no amount field
-  // on purpose: being listed is what the tiers promise.
-  { name: "Carlo", kind: "once", since: "2026-03" },
-  { name: "Tom Gullberg", kind: "once", since: "2026-12" },
+  // No amount field on purpose: being listed is what the tiers promise.
+  { name: "Carlo", github: "wan0v", kind: "once", since: "2026-03" },
+  { name: "Tom Gullberg", github: "gullbergtom", kind: "once", since: "2026-12" },
 ];
 
 const MONTHS = [
