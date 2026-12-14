@@ -6278,6 +6278,19 @@ export const app: ReleaseLine[] = [
  */
 export const server: ReleaseLine[] = [
   {
+    version: "1.13.6-beta.1",
+    date: "2026-12-14",
+    channel: "beta",
+    line: "Beta: emoji from other servers, bridged Discord pictures and game icons now load through your own server, so nobody else learns your address. Thanks to Tom Gullberg for sponsoring this release.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Emoji from other servers load through your server. The server they came from no longer sees who is reading." },
+      { kind: "changed", area: "servers", text: "Discord pictures in bridged channels and game icons on member cards load through your server, not from Discord or a public CDN." },
+      { kind: "fixed", area: "chat", text: "A file the server couldn't make a preview of is offered as a download instead of failing." },
+      { kind: "changed", area: "chat", text: "Direct message keys are checked against the member they claim to belong to before the server stores them." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
+  {
     version: "1.13.5",
     date: "2026-12-11",
     line: "Calls keep going when the voice server restarts, voice is steadier, and you can choose which roles use emojis from other servers. Upgrading needs no config changes.",
