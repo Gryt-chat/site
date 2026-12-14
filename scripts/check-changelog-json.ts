@@ -22,9 +22,10 @@ execFileSync(process.execPath, [join(root, "scripts/emit-changelog-json.ts")], {
 });
 const data: ChangelogJson = JSON.parse(readFileSync(join(root, "public/changelog.json"), "utf8"));
 
-for (const surface of ["app", "server", "voice", "images"] as const) {
+for (const surface of ["app", "server", "voice", "images", "grytrs"] as const) {
   assert.ok(Array.isArray(data[surface]), `changelog.json has no ${surface} array`);
-  assert.ok(data[surface].length > 0, `${surface} is empty`);
+  // GrytRS has not released yet, so its list may be empty.
+  if (surface !== "grytrs") assert.ok(data[surface].length > 0, `${surface} is empty`);
 }
 
 for (const entry of data.app) {
@@ -195,7 +196,7 @@ assert.notDeepEqual(securityNoticeProblems(undefined), [], "a missing list was l
   const bad = { ...NOTICE, url: "http://gryt.chat/blog/made-up" };
   writeFileSync(
     join(dir, "content/changelog/releases.ts"),
-    ["app", "server", "voice", "images"].map((s) => `export const ${s} = [];`).join("\n") +
+    ["app", "server", "voice", "images", "grytrs"].map((s) => `export const ${s} = [];`).join("\n") +
       `\nexport const securityNotices = ${JSON.stringify([bad])};\n`,
   );
 

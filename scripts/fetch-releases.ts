@@ -10,6 +10,7 @@ const REPOS = {
   server: "Gryt-chat/server",
   voice: "Gryt-chat/sfu",
   images: "Gryt-chat/image-worker",
+  grytrs: "Gryt-chat/grytrs",
 };
 
 async function releasesOf(repo: string) {
