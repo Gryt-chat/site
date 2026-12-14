@@ -31,6 +31,7 @@ export const sponsors: Sponsor[] = [
   // Listed by first name and no link, which is what he asked for. There is no amount field
   // on purpose: being listed is what the tiers promise.
   { name: "Carlo", kind: "once", since: "2026-03" },
+  { name: "Tom Gullberg", kind: "once", since: "2026-12" },
 ];
 
 const MONTHS = [
