@@ -51,7 +51,7 @@ export function SponsorsPage() {
       <PageHeader
         eyebrow="Sponsors"
         title="People who have chipped in"
-        lede={<>Everyone who's helped pay Gryt's bills. Nothing goes up here without asking first. Thank you.</>}
+        lede={<>Everyone who's helped pay Gryt's bills. Thank you.</>}
       />
 
       {newest && (
