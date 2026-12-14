@@ -176,6 +176,18 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.9-beta.1",
+    date: "2026-12-14",
+    channel: "beta",
+    line: "Beta: emoji look the same on every computer, and pictures from other places load through your server.",
+    changes: [
+      { kind: "new", area: "chat", text: "Emoji in messages, reactions, the picker and autocomplete are drawn from Gryt's own set, so they look the same on every computer. Flags still come from your system." },
+      { kind: "new", area: "settings", text: "Appearance has an Emoji style setting. Pick System to get your computer's emoji back." },
+      { kind: "changed", area: "chat", text: "Emoji from other servers, Discord pictures in bridged channels and game icons on member cards load through your server. The server needs 1.13.6." },
+      { kind: "fixed", area: "chat", text: "A file the server couldn't make a preview of shows as a download card." },
+    ],
+  },
+  {
     version: "1.16.8",
     date: "2026-12-14",
     line: "Pick an instrument for the join and leave sounds, set the resolution and frame rate when you share, and DM keys are signed for you on each server.",
