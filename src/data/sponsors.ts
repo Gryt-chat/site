@@ -37,7 +37,7 @@ const listedByHand: Sponsor[] = [
 
 export const sponsors: Sponsor[] = [
   ...listedByHand,
-  ...(githubSponsors as Sponsor[]).filter((g) => !listedByHand.some((h) => h.github === g.github)),
+  ...(githubSponsors as Sponsor[]).filter((g) => !g.github || !listedByHand.some((h) => h.github === g.github)),
 ];
 
 const MONTHS = [

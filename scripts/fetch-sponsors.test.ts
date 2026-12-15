@@ -11,8 +11,11 @@ const node = (login: string, over: object = {}) => ({
   ...over,
 });
 
-test("private sponsors are never listed", () => {
-  assert.deepEqual(toSponsors([node("hidden", { privacyLevel: "PRIVATE" })]), []);
+test("private sponsors are listed without their login or name", () => {
+  assert.deepEqual(
+    toSponsors([node("hidden", { privacyLevel: "PRIVATE", sponsorEntity: { login: "hidden", name: "Real Name" } })]),
+    [{ name: "Private sponsor", kind: "recurring", since: "2026-12" }],
+  );
 });
 
 test("one-time and lapsed sponsors are once, running ones recurring, login stands in for a missing name", () => {
