@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, "..", "src", "data", "githubSponsors.json");
 const TIMEOUT_MS = 8000;
-const QUERY = `{ organization(login: "Gryt-chat") { sponsorshipsAsMaintainer(first: 100, activeOnly: false) { nodes {
+const QUERY = `{ organization(login: "Gryt-chat") { sponsorshipsAsMaintainer(first: 100, activeOnly: false, includePrivate: true) { nodes {
   createdAt isOneTimePayment isActive privacyLevel
   sponsorEntity { ... on User { login name } ... on Organization { login name } } } } } }`;
 
