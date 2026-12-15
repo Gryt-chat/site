@@ -31,7 +31,7 @@ interface Node {
 export function toSponsors(nodes: Node[]): GithubSponsor[] {
   return nodes
     .filter((n) => n.sponsorEntity?.login)
-    .map((n) => ({
+    .map((n): GithubSponsor => ({
       ...(n.privacyLevel === "PUBLIC"
         ? { name: n.sponsorEntity?.name || (n.sponsorEntity?.login as string), github: n.sponsorEntity?.login as string }
         : { name: "Private sponsor" }),
