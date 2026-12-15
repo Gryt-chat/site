@@ -1,6 +1,6 @@
 /**
- * Public GitHub sponsors into a committed file at build time, and only on success.
- * Needs GITHUB_SPONSORS_TOKEN with read:user; without it the committed list stays.
+ * GitHub sponsors into a committed file at build time, only on success. Private ones keep
+ * kind and month, never the login. Needs GITHUB_SPONSORS_TOKEN; without it the list stays.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,7 +15,7 @@ const QUERY = `{ organization(login: "Gryt-chat") { sponsorshipsAsMaintainer(fir
 
 export interface GithubSponsor {
   name: string;
-  github: string;
+  github?: string;
   kind: "recurring" | "once";
   since: string;
 }
@@ -30,15 +30,16 @@ interface Node {
 
 export function toSponsors(nodes: Node[]): GithubSponsor[] {
   return nodes
-    .filter((n) => n.privacyLevel === "PUBLIC" && n.sponsorEntity?.login)
+    .filter((n) => n.sponsorEntity?.login)
     .map((n) => ({
-      name: n.sponsorEntity?.name || (n.sponsorEntity?.login as string),
-      github: n.sponsorEntity?.login as string,
+      ...(n.privacyLevel === "PUBLIC"
+        ? { name: n.sponsorEntity?.name || (n.sponsorEntity?.login as string), github: n.sponsorEntity?.login as string }
+        : { name: "Private sponsor" }),
       // shortcut: a lapsed monthly sponsor is listed as once; show the months when one lapses.
       kind: n.isActive && !n.isOneTimePayment ? ("recurring" as const) : ("once" as const),
       since: n.createdAt.slice(0, 7),
     }))
-    .sort((a, b) => a.since.localeCompare(b.since) || a.github.localeCompare(b.github));
+    .sort((a, b) => a.since.localeCompare(b.since) || (a.github ?? "").localeCompare(b.github ?? ""));
 }
 
 function keepExisting(why: string) {
@@ -73,7 +74,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       } else {
         const sponsors = toSponsors(nodes);
         writeFileSync(OUT, `${JSON.stringify(sponsors, null, 2)}\n`);
-        console.log(`fetch-sponsors: ${sponsors.length} public sponsors.`);
+        console.log(`fetch-sponsors: ${sponsors.length} sponsors.`);
       }
     } catch (error) {
       keepExisting(`could not reach GitHub (${error instanceof Error ? error.message : error})`);

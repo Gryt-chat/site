@@ -30,8 +30,8 @@ export function SponsorsPage() {
     .sort((a, b) => b.since.localeCompare(a.since));
   const newest = sponsors.reduce<Sponsor | undefined>((n, s) => (!n || s.since > n.since ? s : n), undefined);
 
-  const person = (s: Sponsor, date: string) => (
-    <li key={`${s.name}-${s.since}`} className={styles.person}>
+  const person = (s: Sponsor, date: string, i: number) => (
+    <li key={`${s.github ?? s.name}-${s.since}-${i}`} className={styles.person}>
       <img className={styles.picture} src={pictureOf(s)} alt="" loading="lazy" />
       <span className={styles.text}>
         <span className={styles.name}>
@@ -80,7 +80,7 @@ export function SponsorsPage() {
           </h2>
           <p className={styles.blockNote}>A bit every month, through GitHub Sponsors.</p>
           <ul className={`${styles.people} ${styles.monthly}`}>
-            {recurring.map((s) => person(s, `since ${formatSince(s.since)}`))}
+            {recurring.map((s, i) => person(s, `since ${formatSince(s.since)}`, i))}
           </ul>
         </section>
       )}
@@ -92,7 +92,7 @@ export function SponsorsPage() {
           </h2>
           <p className={styles.blockNote}>A one-off payment.</p>
           <ul className={styles.people}>
-            {once.map((s) => person(s, formatSince(s.since)))}
+            {once.map((s, i) => person(s, formatSince(s.since), i))}
           </ul>
         </section>
       )}

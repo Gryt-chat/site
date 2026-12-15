@@ -73,8 +73,8 @@ export function Sponsors() {
 
         {names.length > 0 && (
           <motion.ul className={styles.names} variants={rise(reduced)}>
-            {names.map((s) => (
-              <li key={s.name}>
+            {names.map((s, i) => (
+              <li key={`${s.name}-${i}`}>
                 {s.href ? (
                   <a href={s.href} target="_blank" rel="noreferrer">
                     {s.name}
