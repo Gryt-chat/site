@@ -176,6 +176,20 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.9",
+    date: "2026-12-15",
+    line: "Emoji look the same on every computer, flags included, and pictures from other places load through your server. Thanks to Tom Gullberg for sponsoring this release.",
+    changes: [
+      { kind: "new", area: "chat", text: "Emoji in messages, reactions, the picker and autocomplete are drawn from Gryt's own set, so they look the same on every computer. That includes country flags, which Windows used to show as two letters." },
+      { kind: "new", area: "settings", text: "Appearance has an Emoji style setting. Pick System to get your computer's emoji back." },
+      { kind: "changed", area: "chat", text: "Emoji from other servers, Discord pictures in bridged channels and game icons on member cards load through your server. The server needs 1.13.6." },
+      { kind: "security", area: "chat", text: "An encrypted DM only opens if it was sealed with the key your app already has for the person it says it's from." },
+      { kind: "fixed", area: "settings", text: "Linking a browser or desktop no longer hangs on the pictures. The new device has a They match button, and you approve on the other one." },
+      { kind: "fixed", area: "chat", text: "A file the server couldn't make a preview of shows as a download card." },
+      { kind: "fixed", area: "settings", text: "The owl in the tour waves properly now. Until you've joined a server, the Direct messages button tells you why it can't open yet." },
+    ],
+  },
+  {
     version: "1.16.9-beta.1",
     date: "2026-12-14",
     channel: "beta",
@@ -6289,6 +6303,20 @@ export const app: ReleaseLine[] = [
  * So a reader here is usually somebody deciding whether to pull a new image.
  */
 export const server: ReleaseLine[] = [
+  {
+    version: "1.13.6",
+    date: "2026-12-15",
+    line: "Emoji from other servers, bridged Discord pictures and game icons load through your own server, so nobody else learns your address. Upgrading needs no config changes. Thanks to Tom Gullberg for sponsoring this release.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Emoji from other servers load through your server. The server they came from no longer sees who is reading." },
+      { kind: "changed", area: "servers", text: "Discord pictures in bridged channels and game icons on member cards load through your server, not from Discord or a public CDN." },
+      { kind: "fixed", area: "chat", text: "A file the server couldn't make a preview of is offered as a download instead of failing." },
+      { kind: "changed", area: "chat", text: "Direct message keys are checked against the member they claim to belong to before the server stores them." },
+      { kind: "fixed", area: "voice", text: "A member only shows as connected to voice when someone in the same call reports seeing them." },
+      { kind: "fixed", area: "servers", text: "Server settings only take a server icon made by the icon upload or the Discord bridge." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
   {
     version: "1.13.6-beta.1",
     date: "2026-12-14",
