@@ -88,6 +88,8 @@ export interface ReleaseLine {
   /** A picture for the app's What's new, under public/. Defaults to the post's image. The modal
       is about 414px wide, so crop to the one feature rather than a whole window. */
   image?: string;
+  /** Who paid for this release, shown as its own thanks line. */
+  sponsor?: string;
 }
 
 /**
@@ -178,7 +180,8 @@ export const app: ReleaseLine[] = [
   {
     version: "1.16.9",
     date: "2026-12-15",
-    line: "Emoji look the same on every computer, flags included, and pictures from other places load through your server. Thanks to Tom Gullberg for sponsoring this release.",
+    line: "Emoji look the same on every computer, flags included, and pictures from other places load through your server.",
+    sponsor: "Tom Gullberg",
     changes: [
       { kind: "new", area: "chat", text: "Emoji in messages, reactions, the picker and autocomplete are drawn from Gryt's own set, so they look the same on every computer. That includes country flags, which Windows used to show as two letters." },
       { kind: "new", area: "settings", text: "Appearance has an Emoji style setting. Pick System to get your computer's emoji back." },
@@ -6306,7 +6309,8 @@ export const server: ReleaseLine[] = [
   {
     version: "1.13.6",
     date: "2026-12-15",
-    line: "Emoji from other servers, bridged Discord pictures and game icons load through your own server, so nobody else learns your address. Upgrading needs no config changes. Thanks to Tom Gullberg for sponsoring this release.",
+    line: "Emoji from other servers, bridged Discord pictures and game icons load through your own server, so nobody else learns your address. Upgrading needs no config changes.",
+    sponsor: "Tom Gullberg",
     changes: [
       { kind: "changed", area: "chat", text: "Emoji from other servers load through your server. The server they came from no longer sees who is reading." },
       { kind: "changed", area: "servers", text: "Discord pictures in bridged channels and game icons on member cards load through your server, not from Discord or a public CDN." },
@@ -6321,7 +6325,8 @@ export const server: ReleaseLine[] = [
     version: "1.13.6-beta.1",
     date: "2026-12-14",
     channel: "beta",
-    line: "Beta: emoji from other servers, bridged Discord pictures and game icons now load through your own server, so nobody else learns your address. Thanks to Tom Gullberg for sponsoring this release.",
+    line: "Beta: emoji from other servers, bridged Discord pictures and game icons now load through your own server, so nobody else learns your address.",
+    sponsor: "Tom Gullberg",
     changes: [
       { kind: "changed", area: "chat", text: "Emoji from other servers load through your server. The server they came from no longer sees who is reading." },
       { kind: "changed", area: "servers", text: "Discord pictures in bridged channels and game icons on member cards load through your server, not from Discord or a public CDN." },

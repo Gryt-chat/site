@@ -178,6 +178,11 @@ function LineOnly({ line }: { line: ReleaseLine }) {
         </div>
         {/* The line above everything, security included, as in the app's modal. */}
         {areas && <p className={styles.headline}>{line.line}</p>}
+        {line.sponsor && (
+          <p className={styles.sponsor}>
+            Thanks to <strong>{line.sponsor}</strong> for sponsoring this release.
+          </p>
+        )}
         <div className={styles.meta}>
           <time dateTime={new Date(line.date).toISOString()}>
             {monthDayYear(line.date)}

@@ -28,6 +28,8 @@
     "test:citations": "node --test scripts/rehype-citations.test.ts",
     "test:sponsor-goal": "node --test scripts/fetch-sponsor-goal.test.ts",
     "test:sponsors": "node --test scripts/fetch-sponsors.test.ts",
+    "test:sponsor-thanks": "node --test scripts/check-sponsor-thanks.test.ts",
+    "check:sponsor-thanks": "node scripts/check-sponsor-thanks.ts",
     "test:support-search": "node --test scripts/check-support-search.test.ts",
     "test:hydration": "node scripts/check-hydration.ts",
     "generate:banners": "node scripts/generate-repo-banners.ts"

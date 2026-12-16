@@ -54,7 +54,9 @@ assert.equal(
   "changelog.json and releases.ts disagree on how many app releases there are",
 );
 assert.equal(data.app[0].version, source.app[0].version, "the newest release does not match");
-assert.equal(data.app[0].line, source.app[0].line, "the newest line does not match");
+const newest = source.app[0];
+const expectedLine = newest.sponsor ? `${newest.line} Thanks to ${newest.sponsor} for sponsoring this release.` : newest.line;
+assert.equal(data.app[0].line, expectedLine, "the newest line does not match");
 
 // A release with prose is marked, so a caller can link at it rather than the index.
 const withNote = data.app.find((e) => e.note);
