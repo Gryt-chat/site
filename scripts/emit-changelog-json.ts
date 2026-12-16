@@ -19,6 +19,7 @@ export interface EmittedLine {
   channel?: string;
   post?: string;
   image?: string;
+  sponsor?: string;
   note?: boolean;
 }
 
@@ -61,12 +62,13 @@ for (const surface of SURFACES) {
   lines[surface] = list.map((entry) => ({
     version: entry.version,
     date: entry.date,
-    line: entry.sponsor ? `${entry.line} Thanks to ${entry.sponsor} for sponsoring this release.` : entry.line,
+    line: entry.line,
     // Each change's kind and area, where somebody has split the release up. The client
     // groups by both; anything without changes falls back to showing the line.
     ...(entry.changes?.length ? { changes: entry.changes } : {}),
     ...(entry.channel ? { channel: entry.channel } : {}),
     ...(entry.post ? { post: entry.post } : {}),
+    ...(entry.sponsor ? { sponsor: entry.sponsor } : {}),
     ...(imageFor(entry) ? { image: imageFor(entry) } : {}),
     // Whether /changelog/<version> has prose to read, so a caller can decide
     // between linking there and linking at the index.
