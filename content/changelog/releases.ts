@@ -8915,4 +8915,13 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.0",
+    date: "2026-12-16",
+    line: "The first GrytRS release, for Windows, macOS and Linux.",
+    changes: [
+      { kind: "new", area: "settings", text: "Windows has an installer, macOS on Apple silicon a zip, and Linux an AppImage." },
+      { kind: "new", area: "settings", text: "It updates itself on Windows and macOS. On Linux it doesn't yet, so download each new version from GitHub." },
+    ],
+  },
 ];
