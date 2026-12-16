@@ -8916,6 +8916,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.2",
+    date: "2026-12-16",
+    line: "Checking for updates works again, and noise suppression goes by its real name.",
+    changes: [
+      { kind: "fixed", area: "settings", text: "Checking for updates no longer fails. 1.0.0 and 1.0.1 can't update themselves, so download 1.0.2 by hand once, and it updates itself after that." },
+      { kind: "changed", area: "voice", text: "Settings call it noise suppression instead of RNNoise, since GrytRS uses DeepFilterNet3. The latency panel shows the delay GrytRS really adds, about 40 ms for noise suppression." },
+    ],
+  },
+  {
     version: "1.0.1",
     date: "2026-12-16",
     line: "Linux updates itself now, sliders and meters keep up with your screen, and dropdowns fit the window.",
