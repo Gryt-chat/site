@@ -8916,6 +8916,27 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.1",
+    date: "2026-12-16",
+    line: "Linux updates itself now, sliders and meters keep up with your screen, and dropdowns fit the window.",
+    changes: [
+      { kind: "new", area: "settings", text: "The Linux AppImage updates itself, like Windows and macOS. Download 1.0.1 by hand once, and it updates itself after that." },
+      { kind: "new", area: "voice", text: "The microphone list starts with Default, like the speaker list, and both mark the device your system uses." },
+      { kind: "changed", area: "voice", text: "Best quality turns auto gain on, and new installs start with it on. If you picked Best quality before, it shows Custom until you pick it again." },
+      { kind: "changed", area: "settings", text: "Sliders, audio meters and the ring around whoever's speaking move at your screen's refresh rate." },
+      { kind: "changed", area: "settings", text: "The phone sign-in QR code is bigger, and clicking it makes it bigger still." },
+      { kind: "new", area: "servers", text: "The invite field on the welcome page has a clear button." },
+      { kind: "new", area: "settings", text: "Double-click a field to select everything in it." },
+      { kind: "fixed", area: "settings", text: "Dropdowns open upward when there's no room below, and long ones scroll instead of running off the window. That includes the member menu in Roles." },
+      { kind: "fixed", area: "settings", text: "Dragging a settings slider doesn't stutter any more, and the handle no longer gets cut off at either end." },
+      { kind: "fixed", area: "settings", text: "The theme library shows Gryt and Gryt Rounded in their own colours." },
+      { kind: "fixed", area: "chat", text: "The emoji picker opens and scrolls smoothly, and its category bar follows where you are." },
+      { kind: "fixed", area: "servers", text: "Roles in server settings and the theme library scroll smoothly." },
+      { kind: "fixed", area: "settings", text: "The app opens in front of other windows after an install." },
+      { kind: "fixed", area: "settings", text: "Bug reports and feedback from GrytRS are labelled as GrytRS." },
+    ],
+  },
+  {
     version: "1.0.0",
     date: "2026-12-16",
     line: "The first GrytRS release, for Windows, macOS and Linux.",
