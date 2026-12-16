@@ -8921,6 +8921,7 @@ export const grytrs: ReleaseLine[] = [
     line: "Checking for updates works again, and noise suppression goes by its real name.",
     changes: [
       { kind: "fixed", area: "settings", text: "Checking for updates no longer fails. 1.0.0 and 1.0.1 can't update themselves, so download 1.0.2 by hand once, and it updates itself after that." },
+      { kind: "new", area: "settings", text: "Press F2 to see the app's log. Copy puts it on your clipboard, so you can paste the exact error into a bug report." },
       { kind: "changed", area: "voice", text: "Settings call it noise suppression instead of RNNoise, since GrytRS uses DeepFilterNet3. The latency panel shows the delay GrytRS really adds, about 40 ms for noise suppression." },
     ],
   },
