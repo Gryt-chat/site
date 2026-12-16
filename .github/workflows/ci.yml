@@ -65,7 +65,7 @@ jobs:
       - run: yarn test:sponsor-thanks
       - run: yarn check:sponsor-thanks
         env:
-          GITHUB_SPONSORS_TOKEN: ${{ secrets.GITHUB_SPONSORS_TOKEN }}
+          GITHUB_SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
       - run: yarn test:support-search
 
       # tsc -b, the image optimiser, vite build, the blog prerender and the meta check. The
