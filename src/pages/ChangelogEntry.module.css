@@ -66,6 +66,16 @@
   margin-bottom: 16px;
 }
 
+.sponsor {
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.sponsor strong {
+  font-weight: 600;
+}
+
 .meta {
   display: flex;
   align-items: center;

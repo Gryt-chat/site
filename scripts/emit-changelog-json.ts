@@ -61,7 +61,7 @@ for (const surface of SURFACES) {
   lines[surface] = list.map((entry) => ({
     version: entry.version,
     date: entry.date,
-    line: entry.line,
+    line: entry.sponsor ? `${entry.line} Thanks to ${entry.sponsor} for sponsoring this release.` : entry.line,
     // Each change's kind and area, where somebody has split the release up. The client
     // groups by both; anything without changes falls back to showing the line.
     ...(entry.changes?.length ? { changes: entry.changes } : {}),
