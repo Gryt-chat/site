@@ -8916,6 +8916,22 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.6",
+    date: "2026-12-17",
+    line: "Right-click a conversation to pin, mute or hide it, and member cards show pronouns and bios.",
+    changes: [
+      { kind: "new", area: "chat", text: "Right-click a conversation in Messages to pin it, mark it read, change its notifications or hide it. Pins stay put after a restart." },
+      { kind: "new", area: "chat", text: "Click someone's avatar in the chat to open their card. Cards now show pronouns, bio and status." },
+      { kind: "changed", area: "notifications", text: "A muted conversation shows a crossed-out bell and no unread count." },
+      { kind: "changed", area: "chat", text: "Leaving a group asks first." },
+      { kind: "fixed", area: "chat", text: "When a conversation isn't encrypted, the reason is right when this device has no key yet or two people share one." },
+      { kind: "fixed", area: "chat", text: "Read more, under the privacy note in a conversation, opens the security page." },
+      { kind: "fixed", area: "voice", text: "If you lose the right to talk, use your camera or share your screen during a call, GrytRS turns it off and tells you. Before, a camera or share kept running." },
+      { kind: "fixed", area: "chat", text: "A link preview with a big picture is sized to the picture, and a reply no longer starts a new block of messages." },
+      { kind: "fixed", area: "servers", text: "The ring around the selected server has the same rounded corners as in the web app." },
+    ],
+  },
+  {
     version: "1.0.5",
     date: "2026-12-17",
     line: "Text fields get word moves and undo, the chat keeps your place, and invites say who sent them.",
