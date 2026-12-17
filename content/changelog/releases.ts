@@ -8916,6 +8916,19 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.3",
+    date: "2026-12-17",
+    line: "A direct message to someone on another of your servers reaches them now, and a Windows update starts the new version.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "A direct message with someone on another of your servers opens on their server, so what you send reaches them. Before, it went to the server you were looking at." },
+      { kind: "changed", area: "chat", text: "When you've sent too much too fast, pressing Enter keeps your text in the box until the countdown ends. Before, it sent a message that failed." },
+      { kind: "fixed", area: "settings", text: "Installing an update on Windows closes the running GrytRS first, so the new version is the one that opens." },
+      { kind: "changed", area: "settings", text: "What it pays for opens the page about sponsoring, and Show sponsors next to it opens the list of sponsors." },
+      { kind: "fixed", area: "servers", text: "The welcome card only shows before you've joined a server." },
+      { kind: "fixed", area: "servers", text: "What's new for a server this app hosts says which version it runs. It used to say 0.0.0." },
+    ],
+  },
+  {
     version: "1.0.2",
     date: "2026-12-16",
     line: "Checking for updates works again, and noise suppression goes by its real name.",
