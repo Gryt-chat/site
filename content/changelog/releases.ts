@@ -8916,6 +8916,24 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.5",
+    date: "2026-12-17",
+    line: "Text fields get word moves and undo, the chat keeps your place, and invites say who sent them.",
+    changes: [
+      { kind: "new", area: "chat", text: "Text fields move and delete a word at a time, jump to either end and undo with the keys your system uses. On a Mac that's Option and Command, elsewhere Ctrl." },
+      { kind: "fixed", area: "chat", text: "The chat keeps your place. A refresh no longer throws you to the top, and reading older messages no longer pulls you down to the newest." },
+      { kind: "fixed", area: "chat", text: "Scrolling down after you jump to an old message loads the newer ones again." },
+      { kind: "new", area: "chat", text: "Click the quote on a reply to jump to the message it answers." },
+      { kind: "fixed", area: "chat", text: "Link previews keep their size while the picture loads, so the chat doesn't jump, and pictures stop downloading again every five minutes." },
+      { kind: "new", area: "servers", text: "An invite says who sent it and when it runs out. A code that doesn't work anymore says why." },
+      { kind: "new", area: "servers", text: "A server icon can be a video, like an avatar. Changing the icon in server settings opens the cropper." },
+      { kind: "changed", area: "servers", text: "The owner tour only starts by itself on a server you've just created. Show me around in server settings still opens it." },
+      { kind: "fixed", area: "settings", text: "The profile button in the corner shows your avatar instead of the owl." },
+      { kind: "fixed", area: "settings", text: "Linking a computer from your phone finishes instead of saying it was cancelled. The approval screen has a Copy code button." },
+      { kind: "changed", area: "settings", text: "On Windows the mouse wheel glides to a stop instead of jumping a fixed step per notch." },
+    ],
+  },
+  {
     version: "1.0.4",
     date: "2026-12-17",
     line: "Windows can shut down with GrytRS open, and a failed sign-in tells you why.",
