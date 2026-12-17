@@ -8916,6 +8916,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.4",
+    date: "2026-12-17",
+    line: "Windows can shut down with GrytRS open, and a failed sign-in tells you why.",
+    changes: [
+      { kind: "fixed", area: "settings", text: "Windows can restart or shut down with GrytRS open. Before, GrytRS could hold it up." },
+      { kind: "changed", area: "settings", text: "When sign-in fails, the message says why. Error messages also go to the log you open with F2." },
+      { kind: "fixed", area: "settings", text: "Clicking anywhere on your avatar opens the account menu, not just the middle of it." },
+      { kind: "changed", area: "settings", text: "The downloads say what they are. The Windows installer ends in -setup.exe, and the Windows zip and Linux tar.gz, which run without installing, end in -portable." },
+    ],
+  },
+  {
     version: "1.0.3",
     date: "2026-12-17",
     line: "A direct message to someone on another of your servers reaches them now, and a Windows update starts the new version.",
