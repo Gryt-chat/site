@@ -8916,6 +8916,20 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.9",
+    date: "2026-12-18",
+    line: "Cupertino follows macOS 26 more closely, and its message box floats over the chat.",
+    changes: [
+      { kind: "changed", area: "settings", text: "Cupertino uses the greys from Apple's Music app, and the open channel gets a grey highlight with bold text, like Apple's sidebars. If you already use it, pick it again to get the new colours." },
+      { kind: "changed", area: "settings", text: "Switches in Cupertino are the size of the ones in System Settings, and an off switch shows its track." },
+      { kind: "changed", area: "chat", text: "In Cupertino the message box floats on glass, and messages scroll under it." },
+      { kind: "changed", area: "settings", text: "Settings and other dialogs in Cupertino are dark panels, not see-through glass." },
+      { kind: "new", area: "settings", text: "Themes can set the row height, the highlight on the open channel and the switch size." },
+      { kind: "fixed", area: "settings", text: "Glass only catches the light along its top edge, so there's no bright line along the bottom." },
+      { kind: "fixed", area: "settings", text: "Cupertino's in-between greys don't have a brown tint anymore." },
+    ],
+  },
+  {
     version: "1.0.8",
     date: "2026-12-18",
     line: "A Cupertino theme makes the app look like macOS, and voice on a Mac uses the mic and speaker you pick.",
