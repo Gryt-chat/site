@@ -8916,6 +8916,32 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.7",
+    date: "2026-12-18",
+    line: "Every channel keeps its own draft, and invites sign you in with your Gryt account.",
+    changes: [
+      { kind: "new", area: "chat", text: "Each channel and DM keeps its own unsent message while the app is open." },
+      { kind: "new", area: "chat", text: "Double-click selects a word and triple-click selects the line, in every text box." },
+      { kind: "new", area: "chat", text: "In the message box, Up and Down jump to the start or end, :name: turns into that emoji, and the box folds back down when you click away." },
+      { kind: "new", area: "chat", text: "Click a mention to open that person's card. Bots get a tag, and blocking someone hides their messages." },
+      { kind: "new", area: "notifications", text: "Answer a friend request right on its toast. The Friends tab counts the requests waiting on you." },
+      { kind: "new", area: "servers", text: "Hover a server in the rail to see its card." },
+      { kind: "new", area: "voice", text: "A screen share with sound says so on its tile, and a share nobody is watching wears the sharer's colour." },
+      { kind: "new", area: "voice", text: "Hover a mic the server muted to see who muted it." },
+      { kind: "new", area: "voice", text: "Hide chat and Show chat are in the call bar while you watch a stream." },
+      { kind: "changed", area: "chat", text: "Deleting a message asks first, and reactions follow the server's permissions." },
+      { kind: "changed", area: "servers", text: "Locked voice channels show a lock, and member cards show the moderation options." },
+      { kind: "changed", area: "notifications", text: "Unread badges look like the web app's, and single digits are round." },
+      { kind: "changed", area: "settings", text: "An update removes app versions older than the one before it." },
+      { kind: "fixed", area: "servers", text: "Joining from an invite signs in with your Gryt account, so a server that needs one lets you in." },
+      { kind: "fixed", area: "servers", text: "Retry reconnects after a server turned you away, and right-click works on every server in the rail." },
+      { kind: "fixed", area: "servers", text: "Copy invite link says why when the server has no public address." },
+      { kind: "fixed", area: "chat", text: "Mark as read clears unread threads too, and the open channel on a hidden server stays unread." },
+      { kind: "fixed", area: "voice", text: "The call bubble shows who you're calling, and a camera error offers Try again and Open settings." },
+      { kind: "fixed", area: "settings", text: "Middle-click scrolls on Windows, and the mouse wheel stops at the ends of a list." },
+    ],
+  },
+  {
     version: "1.0.6",
     date: "2026-12-17",
     line: "Right-click a conversation to pin, mute or hide it, and member cards show pronouns and bios.",
