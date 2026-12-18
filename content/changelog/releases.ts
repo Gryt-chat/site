@@ -8916,6 +8916,24 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.8-beta.1",
+    date: "2026-12-18",
+    channel: "beta",
+    line: "Beta: a Cupertino theme that makes the app look like macOS, and voice on a Mac uses the mic and speaker you pick.",
+    changes: [
+      { kind: "new", area: "settings", text: "Cupertino is a theme after Apple's own apps, with Messages-style chat bubbles, a sidebar that runs to the window edge and capsule buttons." },
+      { kind: "new", area: "settings", text: "Dialogs, menus and popups are frosted glass on themes that turn glass on." },
+      { kind: "changed", area: "settings", text: "Buttons and menu items act when you let go, like the rest of the system, so you can slide off one to cancel." },
+      { kind: "changed", area: "chat", text: "Link previews pulse while they load, and their pictures fade in." },
+      { kind: "changed", area: "servers", text: "Making a server asks before starting the owner tour, and doesn't open server settings anymore." },
+      { kind: "fixed", area: "voice", text: "On a Mac, voice uses the mic and speaker you pick instead of always the system default." },
+      { kind: "fixed", area: "voice", text: "Your own avatar lights up when you talk." },
+      { kind: "fixed", area: "voice", text: "Picking a sound on either the connect or the disconnect row sets the instrument for both." },
+      { kind: "fixed", area: "voice", text: "Voice stops retrying when the server can't offer a UDP connection." },
+      { kind: "fixed", area: "chat", text: "Scrolling up in a channel loads older messages." },
+    ],
+  },
+  {
     version: "1.0.7",
     date: "2026-12-18",
     line: "Every channel keeps its own draft, and invites sign you in with your Gryt account.",
