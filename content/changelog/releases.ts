@@ -6307,6 +6307,17 @@ export const app: ReleaseLine[] = [
  */
 export const server: ReleaseLine[] = [
   {
+    version: "1.13.7",
+    date: "2026-12-19",
+    line: "Pasting an emoji.gg creator link brings in all of their emoji again, not just the first page. Upgrading needs no config changes.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "Importing from an emoji.gg creator link lists every emoji they've uploaded. It had stopped after the first 24." },
+      { kind: "fixed", area: "servers", text: "Deleting a role only moves its members to a role ranked below yours." },
+      { kind: "fixed", area: "servers", text: "A channel can't take an id that belongs to a direct message, and search keeps the two apart." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
+  {
     version: "1.13.6",
     date: "2026-12-15",
     line: "Emoji from other servers, bridged Discord pictures and game icons load through your own server, so nobody else learns your address. Upgrading needs no config changes.",
