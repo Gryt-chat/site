@@ -8916,10 +8916,9 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
-    version: "1.0.8-beta.1",
+    version: "1.0.8",
     date: "2026-12-18",
-    channel: "beta",
-    line: "Beta: a Cupertino theme that makes the app look like macOS, and voice on a Mac uses the mic and speaker you pick.",
+    line: "A Cupertino theme makes the app look like macOS, and voice on a Mac uses the mic and speaker you pick.",
     changes: [
       { kind: "new", area: "settings", text: "Cupertino is a theme after Apple's own apps, with Messages-style chat bubbles, a sidebar that runs to the window edge and capsule buttons." },
       { kind: "new", area: "settings", text: "Dialogs, menus and popups are frosted glass on themes that turn glass on." },
