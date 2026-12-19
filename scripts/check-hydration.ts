@@ -63,6 +63,7 @@ const PAGES = [
   "/invite?host=example.com&code=abc123",
   "/auth/callback?code=abc&state=def",
   "/auth/callback/",
+  "/auth/callback?signed_in=1",
   "/this-page-does-not-exist",
 ];
 
