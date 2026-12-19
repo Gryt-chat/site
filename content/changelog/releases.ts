@@ -8927,6 +8927,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.10",
+    date: "2026-12-19",
+    line: "Make your own app icon, put a picture behind a glass theme, and glass blurs smoothly.",
+    changes: [
+      { kind: "new", area: "settings", text: "Pick the app icon under Settings > Display. There are eight styles in every theme's colours, glass owls included, and you can make your own from colours and a background pattern." },
+      { kind: "new", area: "settings", text: "Glass themes can show a picture of yours behind the whole window. Messages, link previews and the member list turn to glass over it." },
+      { kind: "changed", area: "settings", text: "Glass blurs smoothly instead of looking blocky, and the hover bar on messages, dropdowns, tabs and the chat title are glass too." },
+      { kind: "changed", area: "settings", text: "In Cupertino the sidebar runs to the window edge on Windows and Linux too, and What's New opens as a sheet." },
+      { kind: "fixed", area: "chat", text: "The mouse wheel scrolls only the box under the pointer, not the page around it as well." },
+      { kind: "fixed", area: "chat", text: "Menus stay inside the window, the chat scrollbar stops above the message box, and text sits in the middle of text fields." },
+      { kind: "new", area: "self-hosting", text: "The Rust server fetches link previews when a message is sent and keeps them, so YouTube thumbnails and page pictures show up right away. Discord avatars, game icons and emoji from other servers load through your server too." },
+      { kind: "changed", area: "self-hosting", text: "The Rust server updates its database when it starts. Going back to an older version after that needs a backup from before the update." },
+    ],
+  },
+  {
     version: "1.0.9",
     date: "2026-12-18",
     line: "Cupertino follows macOS 26 more closely, and its message box floats over the chat.",
