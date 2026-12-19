@@ -71,6 +71,18 @@ export function AuthCallbackPage() {
     return () => clearTimeout(timer);
   }, [valid, handingOver, params]);
 
+  if (hydrated && params.get("signed_in") === "1") {
+    return (
+      <main className={styles.page}>
+        <div className={styles.panel}>
+          <GrytLogo size={44} className={styles.logo} />
+          <h1 className={styles.title}>You&rsquo;re signed in</h1>
+          <p className={styles.body}>You can close this tab and go back to Gryt.</p>
+        </div>
+      </main>
+    );
+  }
+
   if (hydrated && !valid) {
     return (
       <main className={styles.page}>
