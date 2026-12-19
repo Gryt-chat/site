@@ -8927,6 +8927,25 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.11",
+    date: "2026-12-19",
+    line: "Test your mic during a call, the call bar shows your mic level, and Add server knows you're signed in.",
+    changes: [
+      { kind: "new", area: "voice", text: "Test microphone works during a call too, and plays you back so you can hear how you sound." },
+      { kind: "new", area: "voice", text: "The call bar shows your mic level and where the noise gate sits, like the meter in Settings." },
+      { kind: "fixed", area: "voice", text: "The connect sound plays the instrument you picked instead of marimba." },
+      { kind: "fixed", area: "voice", text: "Discord members in a bridged voice channel show their Discord picture." },
+      { kind: "new", area: "servers", text: "Signing in adds the Gryt Cloud servers on your account to the sidebar by itself." },
+      { kind: "fixed", area: "servers", text: "Add server knows you're signed in, so it doesn't ask you to sign in to join." },
+      { kind: "fixed", area: "settings", text: "Clicking Sign in again starts a new sign-in, instead of waiting up to 10 minutes for the one open in your browser." },
+      { kind: "changed", area: "settings", text: "Coloured and selected text is readable in every theme, at WCAG AA contrast." },
+      { kind: "fixed", area: "settings", text: "On Windows and Linux the tray icon follows the app icon you pick, and picking Gryt puts the default back." },
+      { kind: "fixed", area: "settings", text: "Switching tabs in the app icon picker doesn't make the page jump." },
+      { kind: "changed", area: "settings", text: "The update bar moves smoothly while it downloads." },
+      { kind: "fixed", area: "chat", text: "Glass chat bubbles meet their tail without a seam." },
+    ],
+  },
+  {
     version: "1.0.10",
     date: "2026-12-19",
     line: "Make your own app icon, put a picture behind a glass theme, and glass blurs smoothly.",
