@@ -8927,6 +8927,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.17",
+    date: "2026-12-20",
+    line: "Emote and file uploads work again, and a window opened on top of another no longer makes the background flash.",
+    changes: [
+      { kind: "fixed", area: "servers", text: "Importing emotes and uploading bigger files no longer fails after 15 seconds with \"connection forcibly closed\". The app now sends the whole file." },
+      { kind: "fixed", area: "settings", text: "With one window open on top of another, moving the mouse no longer makes the dimmed background flash." },
+      { kind: "fixed", area: "voice", text: "On a GrytRS server, a member who's deafened by the server can't hear anything from the moment they join voice." },
+      { kind: "fixed", area: "chat", text: "On a GrytRS server, mentioning a role in a DM no longer notifies people outside the DM." },
+    ],
+  },
+  {
     version: "1.0.16",
     date: "2026-12-20",
     line: "Emote import copes with big packs, windows that scroll show a scrollbar, and leaving voice no longer leaves an empty seat behind.",
