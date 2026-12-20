@@ -8927,6 +8927,30 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.18",
+    date: "2026-12-20",
+    line: "The server emoji page is a grid you can select across, replies show who and what you answered, and macOS installs a downloaded update when you quit.",
+    changes: [
+      { kind: "new", area: "servers", text: "Server emoji are a grid with the name under each picture. Click or drag to select, Shift-click for a range, rename from the name, and delete with Undo." },
+      { kind: "changed", area: "servers", text: "Uploading emoji opens the same window as importing them from a link." },
+      { kind: "new", area: "chat", text: "A reply shows a line above it with who and what it answers. Click it to glide to that message. Names open the member card." },
+      { kind: "changed", area: "chat", text: "Hovering a message highlights the whole row, and its buttons sit at the top right so they don't cover the reply line." },
+      { kind: "fixed", area: "chat", text: "The emoji picker scrolls smoothly." },
+      { kind: "fixed", area: "chat", text: "The autocomplete list follows the highlighted row and shows a scrollbar." },
+      { kind: "fixed", area: "chat", text: "Emoji sent one after another sit next to each other." },
+      { kind: "changed", area: "voice", text: "Hovering the call bubble in the left rail shows its card, and clicking it takes you back to the call." },
+      { kind: "changed", area: "voice", text: "Dragging the voice panel is smooth and snaps into place, and the panels around it follow." },
+      { kind: "fixed", area: "voice", text: "A voice channel's bitrate limit now applies to you too." },
+      { kind: "fixed", area: "voice", text: "Joining voice too quickly ends right away and tells you how long to wait." },
+      { kind: "fixed", area: "voice", text: "On Windows, sounds play while the mic is in exclusive mode, and a pinned call window stays on top." },
+      { kind: "new", area: "settings", text: "On macOS, a downloaded update installs when you quit." },
+      { kind: "fixed", area: "settings", text: "The Linux AppImage updates itself again." },
+      { kind: "fixed", area: "settings", text: "Windows opened on top of each other stack in the order you opened them, and buttons that delete something are red." },
+      { kind: "fixed", area: "notifications", text: "A plain @name mention notifies that person, the same way the server pings them." },
+      { kind: "fixed", area: "servers", text: "Refreshing no longer undoes a sign-out or a newer sign-in." },
+    ],
+  },
+  {
     version: "1.0.17",
     date: "2026-12-20",
     line: "Emote and file uploads work again, and a window opened on top of another no longer makes the background flash.",
