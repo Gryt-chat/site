@@ -8927,6 +8927,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.14",
+    date: "2026-12-20",
+    line: "Voice has much less delay, Windows gets an exclusive mode for headsets, and unsent channel messages survive a restart.",
+    changes: [
+      { kind: "changed", area: "voice", text: "Voice has less delay. On a Mac the app now passes audio along in 2.5 ms steps, and 10 ms everywhere else, instead of 20 ms." },
+      { kind: "new", area: "voice", text: "On Windows, Exclusive mode in voice settings lets Gryt take the mic and speaker you picked for itself, for the lowest delay. If another app is using them, it stays in normal mode." },
+      { kind: "new", area: "chat", text: "Text you've typed in a channel but not sent comes back after a restart." },
+      { kind: "fixed", area: "settings", text: "The app uses less memory over time, since pictures you haven't seen in a while are dropped from the cache." },
+      { kind: "changed", area: "settings", text: "The app checks for updates when you come back to its window, at most every five minutes." },
+      { kind: "fixed", area: "settings", text: "On Windows, updates now update the launcher too, and opening a gryt: link just after an update no longer rolls it back." },
+      { kind: "fixed", area: "settings", text: "Turning off an add-on permission also stops what the add-on was already listening to." },
+      { kind: "fixed", area: "settings", text: "Pictures you pick for your profile, banner or background are checked before they open, so a broken file can't freeze the app." },
+    ],
+  },
+  {
     version: "1.0.13",
     date: "2026-12-20",
     line: "Voice stays at full volume on a Mac with headphones or a display, emote import gets its own window, and the Mac app comes as a DMG.",
