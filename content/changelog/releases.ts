@@ -8927,6 +8927,19 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.16",
+    date: "2026-12-20",
+    line: "Emote import copes with big packs, windows that scroll show a scrollbar, and leaving voice no longer leaves an empty seat behind.",
+    changes: [
+      { kind: "fixed", area: "servers", text: "Emote import stays smooth with big packs. A link shows up to 300 emotes you don't have yet and skips names the server already has, so you can import a big pack in rounds." },
+      { kind: "changed", area: "servers", text: "Closing the emote import window while a link is loading cancels it. An import that has started keeps going." },
+      { kind: "fixed", area: "servers", text: "On Windows, when a server turns down an emote upload, you see the server's reason instead of \"connection forcibly closed\"." },
+      { kind: "new", area: "settings", text: "Windows, dropdowns and lists that scroll show a scrollbar, and it stays inside rounded corners." },
+      { kind: "fixed", area: "settings", text: "The update bar moves smoothly while a download runs." },
+      { kind: "fixed", area: "voice", text: "Leaving voice is never turned down for being too fast, and a join that's turned down no longer leaves an empty seat behind." },
+    ],
+  },
+  {
     version: "1.0.15",
     date: "2026-12-20",
     line: "New messages glide in smoothly, the send button counts down while you're slowed down, and Windows no longer stutters when a message arrives.",
