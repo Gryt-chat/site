@@ -172,7 +172,7 @@ RUN printf '%s\n' \
   '    #' \
   '    # $uri/index.html, not $uri/: that 301d /blog to /blog/, and every canonical, link' \
   '    # and sitemap entry says /blog. A trailing slash is 301d to the bare path above.' \
-  '    location ~ ^/(.+)/$ { return 301 /$1$is_args$args; }' \
+  '    location ~ ^/([^/].*)/$ { return 301 /$1$is_args$args; }' \
   '    location / {' \
   '      add_header Cache-Control "public, max-age=600, must-revalidate";' \
   '      try_files $uri $uri/index.html =404;' \
