@@ -8928,7 +8928,7 @@ export const images: ReleaseLine[] = [
 export const grytrs: ReleaseLine[] = [
   {
     version: "1.0.12",
-    date: "2026-12-19",
+    date: "2026-12-20",
     line: "After you sign in, the browser tab shows a proper signed-in page.",
     changes: [
       { kind: "changed", area: "settings", text: "After you sign in, the browser tab shows Gryt's signed-in page instead of a plain one on a local address." },
