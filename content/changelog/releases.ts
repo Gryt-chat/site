@@ -8927,6 +8927,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.15",
+    date: "2026-12-20",
+    line: "New messages glide in smoothly, the send button counts down while you're slowed down, and Windows no longer stutters when a message arrives.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "New messages glide in smoothly, including your own, and fade in once instead of twice." },
+      { kind: "new", area: "chat", text: "While you're slowed down for sending too fast, the send button shows the seconds left." },
+      { kind: "fixed", area: "settings", text: "On Windows, the window no longer freezes for a moment when a message arrives in the background." },
+      { kind: "fixed", area: "voice", text: "On Windows, Exclusive mode works with mics that have more than two inputs, and falls back to normal mode if it can't." },
+    ],
+  },
+  {
     version: "1.0.14",
     date: "2026-12-20",
     line: "Voice has much less delay, Windows gets an exclusive mode for headsets, new messages fade in, and unsent channel messages survive a restart.",
