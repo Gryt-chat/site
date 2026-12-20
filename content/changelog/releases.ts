@@ -8927,6 +8927,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.13",
+    date: "2026-12-20",
+    line: "Voice stays at full volume on a Mac with headphones or a display, emote import gets its own window, and the Mac app comes as a DMG.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "On a Mac, voice plays at full volume through headphones, a display or anything other than the built-in speakers, and doesn't fade away when another app starts a call." },
+      { kind: "fixed", area: "voice", text: "When someone's audio stalls for a moment, the gap is filled in instead of cutting out." },
+      { kind: "changed", area: "voice", text: "The voice channel you're in lights up in the card's accent colour when you hover it." },
+      { kind: "new", area: "servers", text: "Importing emotes opens its own window, and the grid shows how far each one has got and why any failed." },
+      { kind: "fixed", area: "servers", text: "Imported emotes keep the names they came with, and uploads that drop are tried again." },
+      { kind: "fixed", area: "chat", text: "SVG pictures only load images from the web, never files on your computer." },
+      { kind: "new", area: "settings", text: "The Mac app installs from a DMG, and the update bar says when the app has to be in Applications to update." },
+      { kind: "fixed", area: "settings", text: "The window comes to the front after an update restarts it." },
+    ],
+  },
+  {
     version: "1.0.12",
     date: "2026-12-20",
     line: "After you sign in, the browser tab shows a proper signed-in page.",
