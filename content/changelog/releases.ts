@@ -6307,6 +6307,23 @@ export const app: ReleaseLine[] = [
  */
 export const server: ReleaseLine[] = [
   {
+    version: "1.13.8",
+    date: "2026-12-21",
+    line: "Webhooks, bots and channel rules follow your rank and the channels you can see, and files with an emoji in the name download fine. Upgrading needs no config changes.",
+    changes: [
+      { kind: "fixed", area: "servers", text: "Reading, changing or deleting a webhook needs you to see its channel, and creating or moving one needs Send messages there." },
+      { kind: "fixed", area: "servers", text: "A wrong webhook token doesn't count against the webhook's rate limit anymore. Webhook requests are limited to 120 a minute per address." },
+      { kind: "fixed", area: "servers", text: "Changing or removing a bot, and replacing a member's identity, needs a rank above theirs." },
+      { kind: "fixed", area: "servers", text: "Editing channel or folder rules can't touch a role at or above yours, or allow a permission you don't have." },
+      { kind: "changed", area: "servers", text: "With bot joins set to request, up to 50 bots can wait for approval. A new one is turned away after that." },
+      { kind: "fixed", area: "servers", text: "Fetching the member list leaves out voice channels you can't see, the same as the live list." },
+      { kind: "fixed", area: "chat", text: "Files with an emoji or a line break in the name download, and names outside ASCII keep their letters." },
+      { kind: "fixed", area: "chat", text: "New forum topics go through the profanity filter, and the filter leaves mentions, roles and channel links alone." },
+      { kind: "fixed", area: "self-hosting", text: "Metrics labels for unmatched routes no longer include the request path." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
+  {
     version: "1.13.7",
     date: "2026-12-19",
     line: "Pasting an emoji.gg creator link brings in all of their emoji again, not just the first page. Upgrading needs no config changes.",
@@ -8926,6 +8943,14 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.19",
+    date: "2026-12-21",
+    line: "On a GrytRS server, metrics labels for unmatched routes no longer include the request path.",
+    changes: [
+      { kind: "fixed", area: "self-hosting", text: "On a GrytRS server, metrics labels for unmatched routes no longer include the request path." },
+    ],
+  },
   {
     version: "1.0.18",
     date: "2026-12-20",
