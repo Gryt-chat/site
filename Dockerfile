@@ -171,7 +171,9 @@ RUN printf '%s\n' \
   '    # crawlers as a duplicate of the home page.' \
   '    #' \
   '    # $uri/index.html, not $uri/: that 301d /blog to /blog/, and every canonical, link' \
-  '    # and sitemap entry says /blog. /blog/ still works, and its canonical says /blog.' \
+  '    # and sitemap entry says /blog. A trailing slash is 301d to the bare path above.' \
+  '    # $1 is decoded: a backslash in it sends the 301 off-site, and a newline splits the header.' \
+  '    location ~ ^/([\w-][\w./-]*)/$ { return 301 /$1$is_args$args; }' \
   '    location / {' \
   '      add_header Cache-Control "public, max-age=600, must-revalidate";' \
   '      try_files $uri $uri/index.html =404;' \
