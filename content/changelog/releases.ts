@@ -8415,6 +8415,15 @@ export const server: ReleaseLine[] = [
  */
 export const voice: ReleaseLine[] = [
   {
+    version: "1.1.3",
+    date: "2026-12-22",
+    line: "Sitting alone in a voice channel no longer drops you, and people from a linked Discord channel keep their names when the server reconnects.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Someone alone or muted in a voice channel stays connected in the apps with Gryt's own voice engine." },
+      { kind: "fixed", area: "voice", text: "People from a linked Discord voice channel keep their names when the Gryt server reconnects to the voice server." },
+    ],
+  },
+  {
     version: "1.1.2",
     date: "2026-12-11",
     line: "Calls are steadier, and video and screen shares follow permissions and deafen.",
@@ -8943,6 +8952,33 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.20",
+    date: "2026-12-22",
+    line: "Pictures and videos open in a separate process, so a broken file doesn't close the app. Your call layout and smiley settings are still there after a restart.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Pictures, videos and audio from a server open in a separate process. A file that can't be read shows as broken and the app keeps running." },
+      { kind: "fixed", area: "chat", text: "Jumping to a message in a group DM goes to that message, and Delete removes one that failed to send." },
+      { kind: "fixed", area: "chat", text: "In mini mode, clicking the sender's name opens their member card." },
+      { kind: "new", area: "chat", text: "The member card names the voice channel someone is in." },
+      { kind: "fixed", area: "notifications", text: "Direct messages you missed while offline count as unread, but they don't each notify you when you reconnect." },
+      { kind: "new", area: "voice", text: "When the window is too narrow for the call and the chat, a button in the voice header opens the channel's text chat." },
+      { kind: "fixed", area: "voice", text: "The tile layout and the two-person layout you pick are kept after a restart and when you switch servers." },
+      { kind: "fixed", area: "voice", text: "Hotkeys for mute, deafen and disconnect don't fire while you're typing a message." },
+      { kind: "fixed", area: "voice", text: "When the server ends your call, the app stops there and doesn't show \"reconnecting\"." },
+      { kind: "fixed", area: "voice", text: "eSports mode turns the noise gate off too, and your own gate is back when you turn eSports off." },
+      { kind: "new", area: "servers", text: "Servers with a certificate from your own certificate authority work once your computer trusts it." },
+      { kind: "fixed", area: "servers", text: "If the app can't read your saved sign-in, it doesn't join as a guest on a server that takes accounts." },
+      { kind: "changed", area: "servers", text: "The message box says so when a server is read-only." },
+      { kind: "fixed", area: "settings", text: "Smiley settings are kept after a restart." },
+      { kind: "fixed", area: "settings", text: "On Linux, glass themes draw solid dialogs and sheets instead of see-through ones." },
+      { kind: "fixed", area: "settings", text: "On Windows, opening the app twice at the same moment gives you one window." },
+      { kind: "fixed", area: "settings", text: "An add-on that was stopped for using too much time stays off." },
+      { kind: "changed", area: "self-hosting", text: "On a GrytRS server, a voice channel's text chat is for the people in the call, and it stays closed when text in voice is off." },
+      { kind: "fixed", area: "self-hosting", text: "On a GrytRS server, long videos no longer hold up avatars, emoji and pictures waiting behind them." },
+      { kind: "fixed", area: "self-hosting", text: "On a GrytRS server, SERVER_DISCOVERABLE=false always keeps the server off the local network list." },
+    ],
+  },
   {
     version: "1.0.19",
     date: "2026-12-21",
