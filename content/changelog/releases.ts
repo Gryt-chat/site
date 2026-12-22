@@ -9008,6 +9008,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.25",
+    date: "2026-12-22",
+    line: "A DM theme change doesn't notify you anymore, and a server's own emoji show as pictures in reactions.",
+    changes: [
+      { kind: "changed", area: "chat", text: "When someone changes a DM's theme, the chat says so. It doesn't send a notification, play a sound or mark the chat unread." },
+      { kind: "fixed", area: "chat", text: "A server's own emoji show as pictures in reactions, in the buttons over a message and in its right-click menu. They used to show as :name:." },
+      { kind: "fixed", area: "chat", text: "The typing line shows the person's own picture." },
+      { kind: "fixed", area: "chat", text: "Typing in a search box or a settings field doesn't tell others you're typing." },
+      { kind: "fixed", area: "servers", text: "Importing an emoji whose name is taken gives it a free name, like christmas_2. \"Replaces old\" updates as you rename." },
+    ],
+  },
+  {
     version: "1.0.24",
     date: "2026-12-22",
     line: "On Windows, other people's voices no longer break up when only Exclusive mic is on.",
