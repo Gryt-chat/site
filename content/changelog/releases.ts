@@ -8971,6 +8971,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.23",
+    date: "2026-12-22",
+    line: "On Windows you can now choose whether calls take your mic, your output or both for themselves. Every call also saves a report you can look at afterwards.",
+    changes: [
+      { kind: "changed", area: "voice", text: "On Windows, exclusive mode is now two switches in Settings → Audio: Exclusive output and Exclusive mic. Keep the mic shared if you also talk in a game's own voice chat." },
+      { kind: "changed", area: "voice", text: "If you already had exclusive mode on, only the output stays exclusive. Turn on Exclusive mic if you want the mic too." },
+      { kind: "new", area: "voice", text: "GrytRS saves a report on your computer when a call ends and keeps the newest 30. Open call reports in the latency panel takes you to the folder." },
+      { kind: "new", area: "voice", text: "The latency panel estimates how long your voice takes to reach the other person. On a Mac with its built-in speakers, the estimate leaves out the mic and speaker." },
+    ],
+  },
+  {
     version: "1.0.22",
     date: "2026-12-22",
     line: "Encrypted DMs no longer fill up with \"Update Gryt to read it\", and in a call you can see who's connected and who's speaking.",
