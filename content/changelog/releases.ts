@@ -8971,6 +8971,14 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.24",
+    date: "2026-12-22",
+    line: "On Windows, other people's voices no longer break up when only Exclusive mic is on.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "With Exclusive mic on and Exclusive output off, some mics made the sound in your speakers break up during a call on Windows." },
+    ],
+  },
+  {
     version: "1.0.23",
     date: "2026-12-22",
     line: "On Windows you can now choose whether calls take your mic, your output or both for themselves. Every call also saves a report you can look at afterwards.",
