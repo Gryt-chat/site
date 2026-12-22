@@ -182,6 +182,7 @@ export const app: ReleaseLine[] = [
     date: "2026-12-22",
     channel: "beta",
     line: "Beta: give a DM its own theme, and the whole app wears it while you're in that chat.",
+    sponsor: "a private sponsor",
     changes: [
       { kind: "new", area: "chat", text: "A DM's info panel has a Theme row, with colours, patterns, the app's own themes and one you build yourself. Everyone in the chat sees the theme you pick, and it follows your light or dark mode. The server needs 1.13.9." },
       { kind: "new", area: "settings", text: "Settings > Chat has \"Show conversation themes\". Turn it off and every chat uses your own colours." },
