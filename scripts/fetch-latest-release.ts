@@ -9,10 +9,10 @@ const OUT = join(here, "..", "src", "data", "latestRelease.json");
 
 const RELEASES = "https://api.github.com/repos/Gryt-chat/gryt/releases?per_page=30";
 
-/** A release goes public when its first build is done. Until the Mac one is too, the page offers the release before it. */
-const PLATFORMS = [".exe", ".dmg", ".AppImage"];
+/** A release goes public when its first build is done. Until it has all of these, the page offers the release before it. */
+const FILES = ["x64.exe", "x64-slim.exe", "arm64.dmg", "arm64-slim.dmg", "x86_64.AppImage", "x86_64-slim.AppImage"];
 const complete = (r: { draft: boolean; prerelease: boolean; assets?: { name: string }[] }) =>
-  !r.draft && !r.prerelease && PLATFORMS.every((end) => r.assets?.some((a) => a.name.endsWith(end)));
+  !r.draft && !r.prerelease && FILES.every((end) => r.assets?.some((a) => a.name.endsWith(end)));
 
 /** Long enough for a slow morning, short enough not to stall a release. */
 const TIMEOUT_MS = 8000;
