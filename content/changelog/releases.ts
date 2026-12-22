@@ -186,6 +186,7 @@ export const app: ReleaseLine[] = [
       { kind: "new", area: "chat", text: "A DM's info panel has a Theme row, with colours, patterns, the app's own themes and one you build yourself. Both of you see the theme you pick, and it follows your light or dark mode. The server needs 1.13.9." },
       { kind: "new", area: "settings", text: "Settings > Chat has \"Show conversation themes\". Turn it off and every chat uses your own colours." },
       { kind: "new", area: "chat", text: "The DM says who changed its theme. That line doesn't send a notification or mark the chat unread." },
+      { kind: "changed", area: "chat", text: "A reaction with a custom emoji that's been deleted from the server shows a red cross instead of the emoji's name." },
       { kind: "fixed", area: "voice", text: "When someone's connection drops and they're back within 5 seconds, the leave and join sounds don't play." },
       { kind: "changed", area: "voice", text: "Picking an instrument for Connect sound or Disconnect sound sets both. A sound you uploaded stays." },
       { kind: "fixed", area: "chat", text: "Searching with only a before: date finds messages." },
