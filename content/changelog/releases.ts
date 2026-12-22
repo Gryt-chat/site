@@ -8980,7 +8980,6 @@ export const grytrs: ReleaseLine[] = [
       { kind: "fixed", area: "voice", text: "Other people in a call no longer look stuck connecting, and the ring lights up when they speak." },
       { kind: "fixed", area: "voice", text: "The mini voice controls show the server's own picture. A server without an icon used to get a random owl." },
       { kind: "fixed", area: "voice", text: "The handle for resizing the call no longer shows on top of menus and dialogs." },
-      { kind: "changed", area: "voice", text: "Mic volume starts at 100% on a new install, up from 50%. If you've already set yours, it stays." },
       { kind: "changed", area: "voice", text: "A bug report from a call now says how much audio was late or missing." },
       { kind: "fixed", area: "settings", text: "On Windows, hover follows the pointer while the page is still scrolling." },
     ],
