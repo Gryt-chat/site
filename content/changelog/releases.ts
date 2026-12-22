@@ -8971,6 +8971,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.22",
+    date: "2026-12-22",
+    line: "Encrypted DMs no longer fill up with \"Update Gryt to read it\", and in a call you can see who's connected and who's speaking.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "In 1.0.21, encrypted DMs showed \"sent an end-to-end encrypted message. Update Gryt to read it\" for every message. Those lines are gone." },
+      { kind: "fixed", area: "chat", text: "The reaction bar stays put when you move the pointer up to it." },
+      { kind: "fixed", area: "voice", text: "Other people in a call no longer look stuck connecting, and the ring lights up when they speak." },
+      { kind: "fixed", area: "voice", text: "The mini voice controls show the server's own picture. A server without an icon used to get a random owl." },
+      { kind: "fixed", area: "voice", text: "The handle for resizing the call no longer shows on top of menus and dialogs." },
+      { kind: "changed", area: "voice", text: "Mic volume starts at 100% on a new install, up from 50%. If you've already set yours, it stays." },
+      { kind: "changed", area: "voice", text: "A bug report from a call now says how much audio was late or missing." },
+      { kind: "fixed", area: "settings", text: "On Windows, hover follows the pointer while the page is still scrolling." },
+    ],
+  },
+  {
     version: "1.0.21",
     date: "2026-12-22",
     line: "Give a DM its own theme, and the whole app wears it while you're in that chat.",
