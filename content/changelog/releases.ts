@@ -178,6 +178,24 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.10",
+    date: "2026-12-22",
+    line: "Give a DM its own theme, and the whole app wears it while you're in that chat.",
+    sponsor: "a private sponsor",
+    changes: [
+      { kind: "new", area: "chat", text: "A DM's info panel has a Theme row, with colours, patterns, the app's own themes and one you build yourself. Both of you see the theme you pick, and it follows your light or dark mode. The server needs 1.13.9." },
+      { kind: "new", area: "settings", text: "Settings > Chat has \"Show conversation themes\". Turn it off and every chat uses your own colours." },
+      { kind: "new", area: "chat", text: "The DM says who changed its theme. That line doesn't send a notification or mark the chat unread." },
+      { kind: "fixed", area: "voice", text: "When someone's connection drops and they're back within 5 seconds, the leave and join sounds don't play." },
+      { kind: "changed", area: "voice", text: "Picking an instrument for Connect sound or Disconnect sound sets both. A sound you uploaded stays." },
+      { kind: "fixed", area: "chat", text: "Searching with only a before: date finds messages." },
+      { kind: "fixed", area: "settings", text: "A backup file that only holds your seed restores properly." },
+      { kind: "fixed", area: "settings", text: "If you close the window to the tray right after starting the app, it stays closed." },
+      { kind: "changed", area: "settings", text: "The tour opens the profile menu and shows you where to send feedback and report bugs." },
+      { kind: "fixed", area: "self-hosting", text: "If the app crashed while hosting a server, the next start stops what was left running, so your server can start again." },
+    ],
+  },
+  {
     version: "1.16.10-beta.1",
     date: "2026-12-22",
     channel: "beta",
@@ -6324,6 +6342,25 @@ export const app: ReleaseLine[] = [
  * So a reader here is usually somebody deciding whether to pull a new image.
  */
 export const server: ReleaseLine[] = [
+  {
+    version: "1.13.9",
+    date: "2026-12-22",
+    line: "DMs can have their own theme, and a voice channel's chat follows its Text in voice setting. Upgrading needs no config changes.",
+    changes: [
+      { kind: "new", area: "chat", text: "The server stores a theme for each DM, so both people see it. Setting one needs app 1.16.10." },
+      { kind: "fixed", area: "voice", text: "With Text in voice off, a voice channel's chat is closed for reading and writing. With it on, you have to be in the call to write there." },
+      { kind: "fixed", area: "voice", text: "Leaving a voice channel always works, even right after joining and leaving many times." },
+      { kind: "fixed", area: "chat", text: "Uploaded files keep letters like å and ø in their names." },
+      { kind: "fixed", area: "chat", text: "The profanity filter also runs when you edit a message." },
+      { kind: "fixed", area: "chat", text: "Search results and their total leave out people you've blocked." },
+      { kind: "fixed", area: "servers", text: "An invite typed with other capital letters gives you the invite's role." },
+      { kind: "fixed", area: "servers", text: "Pending reports stay on the list until someone handles them, even with more than 100 newer ones." },
+      { kind: "fixed", area: "servers", text: "If replacing an emoji fails, the old picture stays." },
+      { kind: "fixed", area: "servers", text: "Changing only a bot's rank keeps its permissions." },
+      { kind: "fixed", area: "self-hosting", text: "SERVER_DISCOVERABLE=false also works on a server that already has a database." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
   {
     version: "1.13.8",
     date: "2026-12-21",
