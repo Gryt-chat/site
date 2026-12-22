@@ -178,6 +178,23 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.10-beta.1",
+    date: "2026-12-22",
+    channel: "beta",
+    line: "Beta: give a DM its own theme, and the whole app wears it while you're in that chat.",
+    changes: [
+      { kind: "new", area: "chat", text: "A DM's info panel has a Theme row, with colours, patterns, the app's own themes and one you build yourself. Everyone in the chat sees the theme you pick, and it follows your light or dark mode. The server needs 1.13.9." },
+      { kind: "new", area: "settings", text: "Settings > Chat has \"Show conversation themes\". Turn it off and every chat uses your own colours." },
+      { kind: "fixed", area: "voice", text: "When someone's connection drops and they're back within 5 seconds, the leave and join sounds don't play." },
+      { kind: "changed", area: "voice", text: "Picking an instrument for Connect sound or Disconnect sound sets both. A sound you uploaded stays." },
+      { kind: "fixed", area: "chat", text: "Searching with only a before: date finds messages." },
+      { kind: "fixed", area: "settings", text: "A backup file that only holds your seed restores properly." },
+      { kind: "fixed", area: "settings", text: "If you close the window to the tray right after starting the app, it stays closed." },
+      { kind: "changed", area: "settings", text: "The tour opens the profile menu and shows you where to send feedback and report bugs." },
+      { kind: "fixed", area: "self-hosting", text: "If the app crashed while hosting a server, the next start stops what was left running, so your server can start again." },
+    ],
+  },
+  {
     version: "1.16.9",
     date: "2026-12-15",
     line: "Emoji look the same on every computer, flags included, and pictures from other places load through your server.",
@@ -8952,6 +8969,17 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.21",
+    date: "2026-12-22",
+    line: "Give a DM its own theme, and the whole app wears it while you're in that chat.",
+    changes: [
+      { kind: "new", area: "chat", text: "A DM's info panel has a Theme row, with colours, patterns and the app's own themes. Everyone in the chat sees the theme you pick, and it follows your light or dark mode. The server needs 1.13.9." },
+      { kind: "new", area: "chat", text: "The Custom theme has its own editor for bubble colours, background and pattern, with a light and dark preview." },
+      { kind: "new", area: "settings", text: "Settings > Chat has \"Show conversation themes\". Turn it off and every chat uses your own colours." },
+      { kind: "new", area: "self-hosting", text: "A GrytRS server stores DM themes too." },
+    ],
+  },
   {
     version: "1.0.20",
     date: "2026-12-22",
