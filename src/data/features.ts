@@ -63,6 +63,7 @@ export const featureLines: FeatureLine[] = [
   {
     version: '1.16',
     features: [
+      { area: 'chat', month: 'Dec 2026', title: 'A theme for each DM', text: 'Give a DM its own colours and pattern, or build your own. Both of you see it, and the whole app wears it while you’re in that chat.' },
       { area: 'chat', month: 'Dec 2026', title: 'Emoji that look the same everywhere', text: 'Gryt draws emoji from its own set, flags included, so everyone sees the same picture. Switch back to your system’s emoji in Appearance.' },
       { area: 'voice', month: 'Dec 2026', title: 'Pick the join and leave sounds', text: 'Choose from 24 instruments, from a marimba and a music box to a tuba, for when someone joins or leaves your channel.' },
       { area: 'voice', month: 'Dec 2026', title: 'Choose how sharp your share is', text: 'Pick the resolution and frame rate for your camera and screen share.' },
