@@ -8977,10 +8977,13 @@ export const grytrs: ReleaseLine[] = [
     changes: [
       { kind: "fixed", area: "chat", text: "In 1.0.21, encrypted DMs showed \"sent an end-to-end encrypted message. Update Gryt to read it\" for every message. Those lines are gone." },
       { kind: "fixed", area: "chat", text: "The reaction bar stays put when you move the pointer up to it." },
+      { kind: "fixed", area: "chat", text: "The message sound no longer plays twice for one channel message." },
+      { kind: "fixed", area: "chat", text: "Friend requests show the person's picture and the server's icon. A person whose picture isn't known yet still gets an owl." },
       { kind: "fixed", area: "voice", text: "Other people in a call no longer look stuck connecting, and the ring lights up when they speak." },
       { kind: "fixed", area: "voice", text: "The mini voice controls show the server's own picture. A server without an icon used to get a random owl." },
       { kind: "fixed", area: "voice", text: "The handle for resizing the call no longer shows on top of menus and dialogs." },
       { kind: "changed", area: "voice", text: "A bug report from a call now says how much audio was late or missing." },
+      { kind: "changed", area: "voice", text: "New installs start with the mic volume at 100%, up from 50%. If you already have a mic volume saved, it stays as it is." },
       { kind: "fixed", area: "settings", text: "On Windows, hover follows the pointer while the page is still scrolling." },
     ],
   },
