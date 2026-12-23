@@ -9019,6 +9019,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.27",
+    date: "2026-12-23",
+    line: "A DM from a new friend shows up right away, and a server can keep its emoji to itself.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "If a DM was held in Filtered because you weren't friends, it moves to Chats when you accept the friend request. It used to stay hidden until you restarted." },
+      { kind: "new", area: "servers", text: "Settings > Uploads has \"Keep this server's custom emoji here\". Other Gryt servers won't load the pictures. People can still save one and upload it somewhere else. The server has to be a GrytRS server." },
+    ],
+  },
+  {
     version: "1.0.26",
     date: "2026-12-23",
     line: "Use emoji from your other servers in GrytRS, where the server allows it.",
