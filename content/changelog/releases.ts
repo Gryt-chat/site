@@ -99,8 +99,8 @@ export interface ReleaseLine {
 export interface SecurityNotice {
   /** Never reused: the app remembers a dismissal by server and id. */
   id: string;
-  /** The component the fix is in. The app only checks `server` so far. */
-  surface: Surface;
+  /** The component the fix is in. The apps check `server`, and `server-rs` on a Rust server. */
+  surface: Surface | "server-rs";
   /** The first release with the fix, e.g. 1.2.3 or 1.2.3-beta.4. */
   fixedIn: string;
   title: string;
