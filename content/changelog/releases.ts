@@ -6345,6 +6345,15 @@ export const app: ReleaseLine[] = [
  */
 export const server: ReleaseLine[] = [
   {
+    version: "1.13.10",
+    date: "2026-12-23",
+    line: "Lines like \"Al changed the theme\" show up right away when you open the chat. Upgrading needs no config changes.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "If you opened a chat just after someone joined, was added or changed the theme, the line saying so could be missing for a while." },
+      { kind: "changed", area: "self-hosting", text: "Nothing to change when you upgrade." },
+    ],
+  },
+  {
     version: "1.13.9",
     date: "2026-12-22",
     line: "DMs can have their own theme, and a voice channel's chat follows its Text in voice setting. Upgrading needs no config changes.",
@@ -9009,6 +9018,17 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.26",
+    date: "2026-12-23",
+    line: "Use emoji from your other servers in GrytRS, where the server allows it.",
+    changes: [
+      { kind: "new", area: "chat", text: "The emoji picker and the : list have emoji from your other servers, when the server you're writing on allows it. The pictures load through that server." },
+      { kind: "changed", area: "chat", text: "A reaction with an emoji that's been deleted from the server shows a red cross instead of the emoji's name. So does another server's emoji in a message, when this server doesn't allow them." },
+      { kind: "changed", area: "servers", text: "Importing an emoji whose name is taken no longer gives it a new name. Tick it to replace the old one, or leave it to skip." },
+      { kind: "fixed", area: "chat", text: "In a one-line text field, long text scrolls so you can see where you're typing." },
+    ],
+  },
   {
     version: "1.0.25",
     date: "2026-12-22",
