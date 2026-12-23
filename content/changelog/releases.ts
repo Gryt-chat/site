@@ -178,6 +178,17 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.11",
+    date: "2026-12-23",
+    line: "Emoji from all your connected servers show up in the picker, where the server allows it.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "The emoji picker shows custom emoji from every server you're connected to. It used to show only the ones whose chat you'd opened since starting the app." },
+      { kind: "changed", area: "chat", text: "The : list offers emoji from your other servers too, after this server's own." },
+      { kind: "fixed", area: "servers", text: "Owners of a GrytRS server no longer see security notices meant for the regular Gryt server. The server has to be on 1.0.5." },
+      { kind: "changed", area: "settings", text: "What's new has more space above the line that thanks a sponsor." },
+    ],
+  },
+  {
     version: "1.16.10",
     date: "2026-12-22",
     line: "Give a DM its own theme, and the whole app wears it while you're in that chat.",
@@ -9018,6 +9029,15 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.28",
+    date: "2026-12-23",
+    line: "Owners of a GrytRS server no longer see security notices that aren't about it.",
+    changes: [
+      { kind: "fixed", area: "servers", text: "Owners of a GrytRS server no longer see security notices meant for the regular Gryt server. The server has to be on 1.0.5." },
+      { kind: "changed", area: "settings", text: "What's new has more space above the line that thanks a sponsor, and the sponsor's name is bold." },
+    ],
+  },
   {
     version: "1.0.27",
     date: "2026-12-23",
