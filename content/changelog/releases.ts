@@ -178,6 +178,17 @@ export const securityNotices: SecurityNotice[] = [
  */
 export const app: ReleaseLine[] = [
   {
+    version: "1.16.12",
+    date: "2026-12-24",
+    line: "A slimmer channel banner, a cropper that shows the circle, and an easier way to change the server's icon.",
+    changes: [
+      { kind: "changed", area: "servers", text: "Click the server's icon in server settings to change it. That page is called Details now." },
+      { kind: "changed", area: "servers", text: "A channel's banner is as slim as the plain header once you scroll, so messages get more room." },
+      { kind: "changed", area: "settings", text: "The cropper shows a circle where the picture is round, and has no empty space around it." },
+      { kind: "fixed", area: "chat", text: "System messages in search say System instead of Someone." },
+    ],
+  },
+  {
     version: "1.16.11",
     date: "2026-12-23",
     line: "Emoji from all your connected servers show up in the picker, where the server allows it.",
@@ -9029,6 +9040,26 @@ export const images: ReleaseLine[] = [
  * What's new reads this list rather than app.
  */
 export const grytrs: ReleaseLine[] = [
+  {
+    version: "1.0.29",
+    date: "2026-12-24",
+    line: "Moving emojis move everywhere, channels get their own icon and picture, and dragging things around feels right.",
+    changes: [
+      { kind: "new", area: "chat", text: "Upload a WebM or MP4 as an emoji. It keeps its own speed, for up to 10 seconds. The server has to be a GrytRS server on 1.0.6." },
+      { kind: "new", area: "servers", text: "Put one of the server's emojis in a channel's name by writing :name:. A moving one plays while you point at the channel or have it open." },
+      { kind: "new", area: "servers", text: "A channel's Look tab lets you pick an icon and put a picture or a video on the banner. The tab now has Save and Cancel. The server has to be a GrytRS server on 1.0.6." },
+      { kind: "changed", area: "servers", text: "Channels and servers stay in line while you drag them, and the others move out of the way. Pull a channel sideways to move it in or out of a folder." },
+      { kind: "changed", area: "servers", text: "Click the server's icon in server settings to change it. That page is called Details now." },
+      { kind: "changed", area: "servers", text: "A channel's banner is as slim as the plain header once you scroll, and its patterns no longer slow the editor down." },
+      { kind: "changed", area: "servers", text: "A video as a server icon only plays while you point at the server or have it open." },
+      { kind: "changed", area: "chat", text: "A picture you send shows its colours while the server checks it. The server has to be a GrytRS server on 1.0.6." },
+      { kind: "changed", area: "settings", text: "The cropper shows a circle where the picture is round, and has no empty space around it." },
+      { kind: "fixed", area: "chat", text: "GIF and WebP emojis move in messages, the input field, the picker and reactions. An emoji you pick shows as a picture in the input field." },
+      { kind: "fixed", area: "chat", text: "The pill for new messages, mentions of people the app hadn't loaded and the names on system messages in search show what they should." },
+      { kind: "fixed", area: "servers", text: "A server with a video as its icon no longer stops you from clicking the other servers." },
+      { kind: "fixed", area: "settings", text: "On Windows, picking a colour from the screen no longer freezes the desktop. It also shows a magnified view under the pointer." },
+    ],
+  },
   {
     version: "1.0.28",
     date: "2026-12-23",
