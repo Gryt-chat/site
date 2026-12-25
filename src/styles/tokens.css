@@ -92,15 +92,10 @@
      step by hand with BETA_ACCENT in the client. */
   --beta: #f2a33c;
 
-  /* The type is not under the `--gryt-` prefix either: @gryt/ui sets Tailwind's
-     own `--font-sans` and `--font-mono`, same two families the site already
-     loaded, with deeper fallback stacks behind them.
-
-     `--font-mono` is missing on purpose. The site's name for it collides with
-     @gryt/ui's, so an alias here would be `--font-mono: var(--font-mono, …)` —
-     a cycle, and a cycle does not fall back, it computes to nothing. Leaving
-     the declaration out lets @gryt/ui's own reach the nineteen CSS modules
-     that ask for `var(--font-mono)` untouched. */
+  /* The same as @gryt/ui's own, set again because Tailwind's defaults load after it and won: the whole
+     site showed the system font. Outside a layer, so nothing in one can beat it. */
+  --font-sans: var(--gryt-font-body, "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--gryt-font-mono, "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace);
   --font: var(--font-sans, "Atkinson Hyperlegible Next", sans-serif);
 
   --radius-sm: var(--gryt-radius-sm, 8px);
