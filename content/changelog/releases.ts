@@ -9041,6 +9041,16 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.33",
+    date: "2026-12-25",
+    line: "Invites get their own card in chat, and a server can have a banner and an invite background.",
+    changes: [
+      { kind: "new", area: "chat", text: "An invite link in a message shows as a card with the server's banner, name, who invited you and an Accept button." },
+      { kind: "new", area: "servers", text: "Server settings has a banner: upload a picture or pick a colour. With neither, the colour comes from the server icon. Needs Rust server 1.0.8." },
+      { kind: "new", area: "servers", text: "Pick one of six backgrounds for your invite page on gryt.chat, or upload your own. They follow the banner colour." },
+    ],
+  },
+  {
     version: "1.0.32",
     date: "2026-12-25",
     line: "An encrypted DM that stayed empty on a new device gets its messages, and shows when they're on the way.",
