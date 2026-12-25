@@ -9041,6 +9041,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.31",
+    date: "2026-12-25",
+    line: "GrytRS is readable in light mode, plays video in more places and has a simpler sign-in screen.",
+    changes: [
+      { kind: "fixed", area: "settings", text: "Light mode had grey text, icons and cards you could hardly read. Every screen has been measured and fixed, and a dark card now works in a light app." },
+      { kind: "fixed", area: "chat", text: "WebM videos and channel banners play on a Mac, and a video in chat shows a picture before you press play." },
+      { kind: "fixed", area: "settings", text: "Editing your card with a pattern no longer slows down or fills up memory, and the pattern list scrolls in its own box again." },
+      { kind: "changed", area: "settings", text: "Signing in from another device shows the code with a Copy code button and where to paste it. The other ways in are one press away." },
+    ],
+  },
+  {
     version: "1.0.30",
     date: "2026-12-25",
     line: "GrytRS can open encrypted DMs older than a month on a new device, and moving avatars move.",
