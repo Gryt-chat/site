@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@gryt/ui";
-import { PiClockFill, PiUsersThreeFill } from "react-icons/pi";
+import { PiClockFill, PiUsersThreeFill, PiWarningCircleFill } from "react-icons/pi";
 import { GrytLogo } from "../components/GrytLogo";
 import { isBlocked } from "../data/blockedInvites";
 import { DEFAULT_COLOUR, iconColour, isColour, sceneUrl, tintOf } from "../lib/inviteScenes";
@@ -36,23 +36,16 @@ function inviteQuery(host: string, code: string): string {
 const deepLink = (host: string, code: string) => `gryt://invite?${inviteQuery(host, code)}`;
 const webLink = (host: string, code: string) => `https://app.gryt.chat/invite?${inviteQuery(host, code)}`;
 
-/**
- * Whether this is a phone, which changes what the page may do. iOS blocks a scheme
- * navigation no tap started, so on a phone the link is behind a button rather than fired.
- */
-function isPhone(): boolean {
-  if (typeof navigator === "undefined") return false;
-  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-}
-
 /** A host with nothing else in it, so it can't smuggle a path or a login into the addresses below. */
 const isHost = (host: string) => /^[a-z0-9.-]+(:\d{1,5})?$|^\[[0-9a-f:]+\](:\d{1,5})?$/i.test(host);
 const onCloud = (host: string) => /\.gryt\.host$/i.test(host);
 
+const CARE = "Make sure you trust who runs it before you join, and be careful what you share.";
+
 function whoRunsIt(host: string): string {
   if (/\.gryt\.chat$/i.test(host)) return `${host} is run by Gryt.`;
-  if (onCloud(host)) return `${host} is run by its owner, on Gryt Cloud.`;
-  return `${host} is run by its owner, not by Gryt.`;
+  if (onCloud(host)) return `${host} is hosted on Gryt Cloud, but we’re not affiliated with it. ${CARE}`;
+  return `We’re not affiliated with ${host}. ${CARE}`;
 }
 
 function expiresLine(at: string | null | undefined): string | null {
@@ -150,11 +143,6 @@ function Message({ title, text }: { title: string; text: string }) {
 function Invite({ host, code }: { host: string; code: string }) {
   const { preview, sent, colour } = useInvite(host, code);
 
-  // On a phone nothing opens until somebody taps, see isPhone.
-  useEffect(() => {
-    if (!isPhone()) window.location.href = deepLink(host, code);
-  }, [host, code]);
-
   const name = preview.name || host;
   const gone = sent.error ? GONE[sent.error] : undefined;
   const expires = expiresLine(sent.expiresAt);
@@ -166,12 +154,15 @@ function Invite({ host, code }: { host: string; code: string }) {
       <main className={styles.side}>
         <ServerIcon host={host} name={name} />
         <div>
-          <p className={styles.who}>{sent.inviter ? `${sent.inviter} invited you` : "You’re invited to"}</p>
+          {!gone && <p className={styles.who}>{sent.inviter ? `${sent.inviter} invited you` : "You’re invited to"}</p>}
           <h1 className={styles.name}>{name}</h1>
         </div>
         {preview.description && <p className={styles.description}>{preview.description}</p>}
         {gone ? (
-          <p className={styles.gone}>{gone}</p>
+          <p className={styles.gone}>
+            <PiWarningCircleFill aria-hidden="true" />
+            {gone}
+          </p>
         ) : (
           <>
             {(preview.members || expires) && (
@@ -203,6 +194,8 @@ function Invite({ host, code }: { host: string; code: string }) {
         <p className={styles.note}>
           {whoRunsIt(host)}{" "}
           <a href={report}>Report this server</a>
+          <br />
+          <Link to="/terms">Terms of Use</Link> · <Link to="/privacy">Privacy Policy</Link>
         </p>
       </main>
       <Background host={host} preview={preview} colour={colour} />
