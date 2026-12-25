@@ -9041,6 +9041,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.30",
+    date: "2026-12-25",
+    line: "GrytRS can open encrypted DMs older than a month on a new device, and moving avatars move.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "On a new device, an encrypted DM older than about 30 days stayed empty and wouldn't send. It told you to compare codes, even when you already had. Your old messages come from your other devices, so have Gryt open on one of them." },
+      { kind: "changed", area: "chat", text: "GIF and WebP avatars move while you point at a message or at someone in the member list. On the profile card and next to a DM they always move. Video avatars do the same." },
+    ],
+  },
+  {
     version: "1.0.29",
     date: "2026-12-24",
     line: "Moving emojis move everywhere, channels get their own icon and picture, and dragging things around feels right.",
