@@ -9041,6 +9041,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.32",
+    date: "2026-12-25",
+    line: "An encrypted DM that stayed empty on a new device gets its messages, and shows when they're on the way.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "If GrytRS had tried to open an encrypted DM before 1.0.30, it could stay empty for good, even after updating. Now it gets into the chat by itself." },
+      { kind: "new", area: "chat", text: "A new device shows when it's getting a DM's messages from your other devices. If none of them is online, it says so and tries again on its own." },
+    ],
+  },
+  {
     version: "1.0.31",
     date: "2026-12-25",
     line: "GrytRS is readable in light mode, plays video in more places and has a simpler sign-in screen.",
