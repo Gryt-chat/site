@@ -9041,6 +9041,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.34",
+    date: "2026-12-25",
+    line: "People who leave voice are gone at once, and field text no longer shakes.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Someone who left a voice channel could still show in it for a while, if they had another device online." },
+      { kind: "fixed", area: "settings", text: "Text in input fields shook when Windows is set to 150% scale." },
+      { kind: "fixed", area: "chat", text: "Go to Server is the main button on an invite card, and an invite that no longer works says so in red." },
+      { kind: "fixed", area: "servers", text: "A channel's Look tab has a button to upload a picture or video for its banner." },
+    ],
+  },
+  {
     version: "1.0.33",
     date: "2026-12-25",
     line: "Invites get their own card in chat, and a server can have a banner and an invite background.",
