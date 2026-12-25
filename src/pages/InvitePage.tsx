@@ -82,7 +82,9 @@ function useInvite(host: string, code: string) {
 }
 
 function Background({ host, preview, colour }: { host: string; preview: ServerPreview; colour: string | null }) {
-  const own = preview.inviteBackground ? `https://${host}/invite-background?v=${encodeURIComponent(preview.inviteBackground)}` : null;
+  const version = preview.inviteBackground;
+  const video = version?.endsWith("-video") ?? false;
+  const own = version ? `https://${host}/invite-background?v=${encodeURIComponent(version)}` : null;
   // We can take a picture down on Gryt Cloud. Anywhere else, whoever visits decides whether to look.
   const [shown, setShown] = useState(false);
   const [scene, setScene] = useState<string | null>(null);
@@ -108,6 +110,15 @@ function Background({ host, preview, colour }: { host: string; preview: ServerPr
     );
   }
   const src = useOwn ? own : scene;
+  if (useOwn && video) {
+    // Without autoplay it stays on its first picture.
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return (
+      <div className={styles.background}>
+        <video key={own} src={own.replace("?", "/video?")} poster={own} autoPlay={!still} preload="auto" muted loop playsInline aria-hidden="true" />
+      </div>
+    );
+  }
   return <div className={styles.background}>{src && <img key={src} src={src} alt="" onError={() => setFailed(true)} />}</div>;
 }
 
