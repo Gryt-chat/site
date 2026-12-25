@@ -132,10 +132,10 @@ export function TermsOfUse() {
         </ul>
         <p>
           An invite link on gryt.chat shows the server&rsquo;s name, description,
-          icon and background. They come straight from that server. We don&rsquo;t
-          check them first, and showing them doesn&rsquo;t mean we approve of the
-          server or have anything to do with it. If an invite shows something
-          illegal, report it to{" "}
+          icon and background. The server&rsquo;s owner chooses them and is
+          responsible for them. Showing an invite doesn&rsquo;t mean we approve of
+          the server. If an invite shows something illegal, report the server
+          to{" "}
           <a href="mailto:contact@gryt.chat">contact@gryt.chat</a>, and we can stop
           showing invites to that server.
         </p>

@@ -51,8 +51,8 @@ const onCloud = (host: string) => /\.gryt\.host$/i.test(host);
 
 function whoRunsIt(host: string): string {
   if (/\.gryt\.chat$/i.test(host)) return `${host} is run by Gryt.`;
-  if (onCloud(host)) return `${host} is run by its owner, on Gryt Cloud. We don’t check its name or pictures first.`;
-  return `${host} is run by its owner, not by Gryt. We don’t check its name or pictures.`;
+  if (onCloud(host)) return `${host} is run by its owner, on Gryt Cloud.`;
+  return `${host} is run by its owner, not by Gryt.`;
 }
 
 function expiresLine(at: string | null | undefined): string | null {
@@ -159,7 +159,7 @@ function Invite({ host, code }: { host: string; code: string }) {
   const gone = sent.error ? GONE[sent.error] : undefined;
   const expires = expiresLine(sent.expiresAt);
   const { hue, chroma } = tintOf(colour ?? DEFAULT_COLOUR);
-  const report = `mailto:contact@gryt.chat?subject=${encodeURIComponent(`Report an invite: ${host}`)}&body=${encodeURIComponent("What’s wrong with it?\n\n")}`;
+  const report = `mailto:contact@gryt.chat?subject=${encodeURIComponent(`Report a server: ${host}`)}&body=${encodeURIComponent("What’s wrong with it?\n\n")}`;
 
   return (
     <div className={styles.page} style={{ "--hue": hue, "--chroma": chroma } as CSSProperties}>
@@ -202,7 +202,7 @@ function Invite({ host, code }: { host: string; code: string }) {
         )}
         <p className={styles.note}>
           {whoRunsIt(host)}{" "}
-          <a href={report}>Report this invite</a>
+          <a href={report}>Report this server</a>
         </p>
       </main>
       <Background host={host} preview={preview} colour={colour} />
