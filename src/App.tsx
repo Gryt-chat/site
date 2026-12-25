@@ -174,7 +174,7 @@ function ScrollAndTitle() {
   return null;
 }
 
-const chromeHiddenRoutes = new Set(["/auth/callback"]);
+const chromeHiddenRoutes = new Set(["/auth/callback", "/invite"]);
 
 export default function App() {
   const hideChrome = chromeHiddenRoutes.has(usePathname());

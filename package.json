@@ -24,6 +24,7 @@
     "test:link-underline": "node scripts/check-link-underline.ts",
     "test:changelog-lines": "node --test scripts/check-changelog-lines.test.ts",
     "test:detect-os": "node --test scripts/check-detect-os.test.ts",
+    "test:blocked-invites": "node --test scripts/check-blocked-invites.test.ts",
     "test:sitemap": "node --test scripts/check-sitemap.test.ts",
     "test:citations": "node --test scripts/rehype-citations.test.ts",
     "test:sponsor-goal": "node --test scripts/fetch-sponsor-goal.test.ts",

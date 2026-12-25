@@ -253,7 +253,7 @@ export const STATIC_PAGES: StaticPage[] = [
     title: "Terms of Use",
     description:
       "The terms covering the services we operate. Community servers set their own on top of these.",
-    updated: "2026-11-11",
+    updated: "2026-12-25",
   },
   {
     path: "privacy",
