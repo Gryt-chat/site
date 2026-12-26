@@ -9041,6 +9041,16 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.38",
+    date: "2026-12-26",
+    line: "See which servers have people in voice.",
+    changes: [
+      { kind: "new", area: "voice", text: "A server icon gets a small people badge while somebody is in one of its voice channels." },
+      { kind: "fixed", area: "voice", text: "Clicking the server icon in the call controls takes you to the call, also when you have another server open." },
+      { kind: "fixed", area: "chat", text: "Pointing at a channel no longer leaves a stray dot or line by its icon and name." },
+    ],
+  },
+  {
     version: "1.0.37",
     date: "2026-12-26",
     line: "Try a shared theme straight from chat.",
