@@ -9041,6 +9041,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.36",
+    date: "2026-12-26",
+    line: "A new channel type for pages you read, like rules or a guide.",
+    changes: [
+      { kind: "new", area: "servers", text: "Readme channels hold pages instead of chat, with a front page, a contents list and banners. Needs Rust server 1.0.10." },
+      { kind: "new", area: "servers", text: "Pages are written like chat messages, with a live view beside them. Links, files, polls, mentions and emoji all work." },
+      { kind: "new", area: "servers", text: "A rules page can ask new members to agree before they write or join voice." },
+      { kind: "fixed", area: "servers", text: "An MP4 server icon could blink instead of playing on Windows." },
+    ],
+  },
+  {
     version: "1.0.35",
     date: "2026-12-26",
     line: "Server banners and invite backgrounds can be a video, and you edit them right on the invite.",
