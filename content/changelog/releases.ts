@@ -9049,6 +9049,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.42",
+    date: "2026-12-26",
+    line: "Sign out is back, and the reaction picker opens where you click.",
+    changes: [
+      { kind: "changed", area: "settings", text: "The menu on your profile picture always shows Switch account, even with one account on your PC." },
+      { kind: "fixed", area: "settings", text: "Sign out is back in the menu on your profile picture. With one account on your PC there was no way to sign out." },
+      { kind: "fixed", area: "chat", text: "The reaction picker opens next to the button you clicked. On a tall message it used to end up at the top of the window." },
+      { kind: "fixed", area: "chat", text: "The bar that shows when you hover a message is no longer hidden under link cards." },
+    ],
+  },
+  {
     version: "1.0.41",
     date: "2026-12-26",
     line: "One way out of a server, and who reacted to a message.",
