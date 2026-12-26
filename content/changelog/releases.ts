@@ -9058,7 +9058,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "new", area: "settings", text: "Server settings > Details has Save and Revert. Nothing you change there is sent until you press Save." },
       { kind: "fixed", area: "settings", text: "Picking a banner colour no longer deletes the banner picture straight away." },
       { kind: "changed", area: "settings", text: "The banner colour sits next to the chat banner instead of at the top of the page." },
-      { kind: "changed", area: "settings", text: "Clicking outside server settings no longer closes it." },
+      { kind: "changed", area: "settings", text: "Server settings no longer closes when you click outside it, and asks first if Details has changes you haven't saved." },
     ],
   },
   {
