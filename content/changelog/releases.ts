@@ -9049,6 +9049,16 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.40",
+    date: "2026-12-26",
+    line: "Switch between several accounts on one PC.",
+    changes: [
+      { kind: "new", area: "settings", text: "Have more than one account and switch between them from the menu on your profile picture. Each has its own servers and messages, and only the one you're using is online." },
+      { kind: "changed", area: "settings", text: "What's new opens by itself the first time a new version starts. It waits until a crash report is closed, and it's still in the menu on your profile picture." },
+      { kind: "changed", area: "chat", text: "Mentions in messages have a bit more room around them." },
+    ],
+  },
+  {
     version: "1.0.39",
     date: "2026-12-26",
     line: "Back in your call after an update or a crash.",
