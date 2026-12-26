@@ -9049,6 +9049,19 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.45",
+    date: "2026-12-26",
+    line: "The server banner shows in the channel list, and the voice view slides smoothly again.",
+    changes: [
+      { kind: "new", area: "servers", text: "A server's banner shows behind its name at the top of the channel list." },
+      { kind: "fixed", area: "voice", text: "Opening and closing the voice view no longer stutters next to a busy chat." },
+      { kind: "changed", area: "voice", text: "Dragging the voice view's handle follows your mouse straight away instead of catching up." },
+      { kind: "fixed", area: "servers", text: "Clicking the server name again closes its menu." },
+      { kind: "fixed", area: "chat", text: "A readme channel with one rules page shows that page in the channel list, with the badge asking new members to agree." },
+      { kind: "fixed", area: "settings", text: "Readme and forum channels no longer offer a poster, since neither shows one." },
+    ],
+  },
+  {
     version: "1.0.44",
     date: "2026-12-26",
     line: "Server settings, roles and your profile wait for Save.",
