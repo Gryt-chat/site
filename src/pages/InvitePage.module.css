@@ -157,7 +157,8 @@
   background: oklch(0.24 calc(var(--chroma) * 0.25) var(--hue));
 }
 
-.background img {
+.background img,
+.background video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -242,7 +243,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .background img {
+  .background img,
+.background video {
     animation: none;
   }
 }
