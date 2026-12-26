@@ -30,6 +30,10 @@ export function TermsOfUse() {
           <li>
             <strong>community.gryt.chat</strong>, the Gryt server we run
           </li>
+          <li>
+            <strong>Gryt Cloud</strong>, the Gryt servers we host for other
+            people, at addresses ending in <strong>gryt.host</strong>
+          </li>
         </ul>
         <p>
           Gryt Chat is a personal project operated by Sivert from Norway. By
@@ -114,7 +118,10 @@ export function TermsOfUse() {
         <h2>Servers we do not run</h2>
         <p>
           Every Gryt server other than <strong>community.gryt.chat</strong> is
-          operated by an independent third party. When you connect to one:
+          operated by an independent third party. A Gryt Cloud server is run by
+          its owner on our machines, and the{" "}
+          <a href="#gryt-cloud">Gryt Cloud</a> section below also applies to it.
+          When you connect to a server we do not run:
         </p>
         <ul>
           <li>
@@ -155,6 +162,94 @@ export function TermsOfUse() {
           . You retain ownership of any content you create or upload through the
           service. By using the service, you do not grant us any rights to your
           content beyond what is necessary to operate the authentication service.
+        </p>
+
+        <h2 id="gryt-cloud">Gryt Cloud</h2>
+        <p>
+          On Gryt Cloud we host a Gryt server for you. These rules apply on top
+          of the rest of these Terms.
+        </p>
+
+        <h3>The owner</h3>
+        <p>
+          Whoever orders a server is its owner and enters into a binding
+          agreement with us. You must give your real full name and keep your
+          contact details correct. The owner is responsible for how the server is
+          used and for moderating it.
+        </p>
+
+        <h3>What isn&rsquo;t allowed</h3>
+        <p>You may not use a Gryt Cloud server to store, share or arrange:</p>
+        <ul>
+          <li>Anything illegal under Norwegian law.</li>
+          <li>
+            Sexual content involving anyone under 18, in any form.
+          </li>
+          <li>Threats, terrorism, or calls for violence.</li>
+          <li>
+            Intimate or private pictures of someone who hasn&rsquo;t agreed to it.
+          </li>
+          <li>Malware, phishing, spam, or attacks on other people or systems.</li>
+          <li>
+            Attempts to get at other customers&rsquo; servers, or to get around the
+            limits of your plan.
+          </li>
+        </ul>
+
+        <h3>What we can see and check</h3>
+        <p>
+          The servers run on our machines, so we can read what is on them
+          that isn&rsquo;t end-to-end encrypted: channel messages, uploaded files,
+          names, profile pictures, and the server&rsquo;s own pictures and
+          descriptions. We may check this for illegal content, with or without a
+          report, and may use automated tools and AI to do it. A person decides
+          what happens after a check.
+        </p>
+        <p>
+          We do not check direct messages. The{" "}
+          <a href="/privacy#gryt-cloud">Privacy Policy</a> says what we store and
+          who processes it.
+        </p>
+
+        <h3>What we do about it</h3>
+        <p>
+          If a server breaks these rules or the law, we may remove content, pause
+          the server, or close it. In serious cases we do that right away.
+          We may report illegal content to the police, along with the
+          owner&rsquo;s name and the information needed to investigate it. We tell the
+          owner what we did and why, unless the law or the police say we
+          can&rsquo;t.
+        </p>
+        <p>
+          To report a server, email{" "}
+          <a href="mailto:contact@gryt.chat">contact@gryt.chat</a>.
+        </p>
+
+        <h3>Paying and cancelling</h3>
+        <ul>
+          <li>
+            A paid plan renews every month or every year until you cancel it.
+          </li>
+          <li>
+            You can cancel at any time. The server keeps running until the end of
+            the period you paid for, and we don&rsquo;t refund the days that are left.
+          </li>
+          <li>
+            If you cancel within 14 days of first buying a plan, you get all of
+            your money back.
+          </li>
+          <li>
+            If a payment fails, the server works as normal for 7 days and is
+            read-only for the next 7. After that it is paused.
+          </li>
+          <li>
+            A paused or cancelled server is kept for 30 days, so you can renew it
+            or download your data. Then we delete it.
+          </li>
+        </ul>
+        <p>
+          None of this limits the rights you have as a consumer under Norwegian
+          law.
         </p>
 
         <h2>The Gryt Cloud waitlist offer</h2>

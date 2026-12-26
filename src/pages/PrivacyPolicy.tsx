@@ -33,6 +33,10 @@ export function PrivacyPolicy() {
           <li>
             <strong>community.gryt.chat</strong>, the Gryt server we run
           </li>
+          <li>
+            <strong>Gryt Cloud</strong>, the Gryt servers we host for other
+            people, at addresses ending in <strong>gryt.host</strong>
+          </li>
         </ul>
 
         <p>
@@ -40,7 +44,8 @@ export function PrivacyPolicy() {
           third-party servers. When you connect to one, that server is run by its
           own operator, who controls how your data is processed and stored.
           Contact that operator for their privacy practices. This policy does not
-          cover them.
+          cover them. Servers on Gryt Cloud are different, because we host them:
+          see <a href="#gryt-cloud">Gryt Cloud</a> below.
         </p>
         <p>
           <strong>community.gryt.chat</strong> is the exception: we run it, so
@@ -177,6 +182,32 @@ export function PrivacyPolicy() {
           If you would rather send none of this, email{" "}
           <a href="mailto:sivert@gryt.chat">sivert@gryt.chat</a> instead of
           using the form.
+        </p>
+
+        <h3 id="gryt-cloud">Gryt Cloud</h3>
+        <p>
+          <strong>If you own a server on Gryt Cloud,</strong> we store your name,
+          email address, plan, and the history of your orders and payments.
+          Payments go through{" "}
+          <a href="https://stripe.com/privacy">Stripe</a>. Stripe handles your
+          card details, and we never see the full card number.
+        </p>
+        <p>
+          <strong>If you are a member of one,</strong> the server stores what any
+          Gryt server stores: your membership and role, your nickname and avatar,
+          the messages you send, and the files you upload. The owner decides who
+          can see it and how long it is kept. It is stored on machines we run, and
+          backups are kept for 30 days. When a server is cancelled, we delete it
+          after 30 days.
+        </p>
+        <p>
+          <strong>What we can read and check.</strong> We can read everything on
+          these servers that isn&rsquo;t end-to-end encrypted. We may check channel
+          messages and pictures for illegal content, with or without a report. A
+          check can use automated tools, including an AI service run by Anthropic,
+          which then processes the messages being checked. We log each check. A
+          person decides what happens next, and we may give the police what they
+          need to investigate a crime. We do not check direct messages.
         </p>
 
         <h3>The Gryt Cloud waitlist</h3>
