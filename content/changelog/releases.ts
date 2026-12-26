@@ -9041,6 +9041,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.35",
+    date: "2026-12-26",
+    line: "Server banners and invite backgrounds can be a video, and you edit them right on the invite.",
+    changes: [
+      { kind: "new", area: "servers", text: "Upload an MP4 or WebM as the server banner or the invite background. Needs Rust server 1.0.9." },
+      { kind: "changed", area: "servers", text: "Server settings, Details: change the name, icon, description, banner and background on the invite itself, with recommended sizes." },
+      { kind: "new", area: "servers", text: "A channel banner can hide its text and shade, and you can set the shade and a gradient's angle. Needs Rust server 1.0.9." },
+      { kind: "changed", area: "servers", text: "Opening an invite shows the same card as in chat. If you're already a member, you go straight to the server." },
+      { kind: "fixed", area: "servers", text: "GIF and WebP server icons move in the server list, and so do server emojis in the open channel's name." },
+    ],
+  },
+  {
     version: "1.0.34",
     date: "2026-12-25",
     line: "People who leave voice are gone at once, and field text no longer shakes.",
