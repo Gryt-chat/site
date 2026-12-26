@@ -9049,6 +9049,19 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.39",
+    date: "2026-12-26",
+    line: "Back in your call after an update or a crash.",
+    changes: [
+      { kind: "new", area: "voice", text: "If GrytRS updates, restarts or crashes while you're in a call, it puts you back in it when it opens, muted or not as you were. Quitting the app yourself doesn't." },
+      { kind: "new", area: "settings", text: "After a crash, the bug report opens with the crash log filled in. You choose whether to send it." },
+      { kind: "new", area: "chat", text: "The row of reactions on a message ends with a + to add another." },
+      { kind: "changed", area: "settings", text: "What's new is in the menu on your profile picture, with a dot when there's something you haven't read. It no longer pops up after an update." },
+      { kind: "changed", area: "settings", text: "The tray always shows the app icon, and custom app icons fill the square on Windows and Linux." },
+      { kind: "fixed", area: "chat", text: "Clicking in the chat closes the emoji picker." },
+    ],
+  },
+  {
     version: "1.0.38",
     date: "2026-12-26",
     line: "See which servers have people in voice.",
