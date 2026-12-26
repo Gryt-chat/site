@@ -9055,6 +9055,7 @@ export const grytrs: ReleaseLine[] = [
     changes: [
       { kind: "new", area: "chat", text: "Hovering a reaction shows the emoji's name and a list of who reacted." },
       { kind: "new", area: "servers", text: "Leaving a server warns you about the private messages you have there." },
+      { kind: "new", area: "settings", text: "Custom app icons have Apple's smoothed corners, and a Corners slider sets how round they are." },
       { kind: "changed", area: "servers", text: "The server menu has one way out instead of two. Leaving a server that's offline takes it off your sidebar right away." },
       { kind: "changed", area: "settings", text: "With only one account on your PC, the menu on your profile picture shows Add account instead of Switch account." },
       { kind: "fixed", area: "settings", text: "The first account you add is no longer listed twice." },
