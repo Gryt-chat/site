@@ -9051,10 +9051,14 @@ export const grytrs: ReleaseLine[] = [
   {
     version: "1.0.43",
     date: "2026-12-26",
-    line: "The emoji picker stays on top, and emoji that are still loading show a circle.",
+    line: "Server details get Save and Revert, and the emoji picker stays on top.",
     changes: [
       { kind: "fixed", area: "chat", text: "The emoji picker no longer has the voice panel's handle showing through it." },
       { kind: "changed", area: "chat", text: "Server emoji that are still loading show a circle in the picker, in reactions and in messages instead of an empty space." },
+      { kind: "new", area: "settings", text: "Server settings > Details has Save and Revert. Nothing you change there is sent until you press Save." },
+      { kind: "fixed", area: "settings", text: "Picking a banner colour no longer deletes the banner picture straight away." },
+      { kind: "changed", area: "settings", text: "The banner colour sits next to the chat banner instead of at the top of the page." },
+      { kind: "changed", area: "settings", text: "Clicking outside server settings no longer closes it." },
     ],
   },
   {
