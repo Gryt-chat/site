@@ -9041,6 +9041,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.37",
+    date: "2026-12-26",
+    line: "Try a shared theme straight from chat.",
+    changes: [
+      { kind: "new", area: "settings", text: "A theme link in chat shows a card with a picture of the theme. Preview puts it on the whole app, and you can save it or go back." },
+      { kind: "fixed", area: "servers", text: "Looping MP4 icons and banners could blink the first time they started over on Windows." },
+    ],
+  },
+  {
     version: "1.0.36",
     date: "2026-12-26",
     line: "A new channel type for pages you read, like rules or a guide.",
