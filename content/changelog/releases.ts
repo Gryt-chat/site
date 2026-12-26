@@ -8777,6 +8777,14 @@ export const voice: ReleaseLine[] = [
  */
 export const images: ReleaseLine[] = [
   {
+    version: "1.6.2",
+    date: "2026-12-26",
+    line: "Video uploads in Original quality work again.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "With Video uploads set to Original, the media worker refused every video. It now takes them. Until you update, Balanced and Small work." },
+    ],
+  },
+  {
     version: "1.6.1",
     date: "2026-11-30",
     line: "The media worker leaves uploads that are still being checked alone until they pass.",
