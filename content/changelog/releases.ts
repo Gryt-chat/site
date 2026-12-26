@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.46",
+    date: "2026-12-26",
+    line: "Animated avatars play while people talk, and the server list scrolls.",
+    changes: [
+      { kind: "new", area: "voice", text: "An animated avatar plays in the voice view and the channel list while that person is talking." },
+      { kind: "fixed", area: "servers", text: "With lots of servers, the list on the left scrolls instead of running under the call controls." },
+    ],
+  },
+  {
     version: "1.0.45",
     date: "2026-12-26",
     line: "The server banner shows in the channel list, and the voice view slides smoothly again.",
