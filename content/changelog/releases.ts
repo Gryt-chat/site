@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.43",
+    date: "2026-12-26",
+    line: "The emoji picker stays on top, and emoji that are still loading show a circle.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "The emoji picker no longer has the voice panel's handle showing through it." },
+      { kind: "changed", area: "chat", text: "Server emoji that are still loading show a circle in the picker, in reactions and in messages instead of an empty space." },
+    ],
+  },
+  {
     version: "1.0.42",
     date: "2026-12-26",
     line: "Sign out is back, and the reaction picker opens where you click.",
