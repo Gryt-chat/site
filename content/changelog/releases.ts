@@ -9049,6 +9049,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.0.44",
+    date: "2026-12-26",
+    line: "Server settings, roles and your profile wait for Save.",
+    changes: [
+      { kind: "changed", area: "settings", text: "Uploads, Chat and Joining in server settings wait for Save too. One Save sends all four Settings pages." },
+      { kind: "changed", area: "settings", text: "The role editor has Save and Revert. Permissions, name, colour and new-member defaults change all at once when you press Save." },
+      { kind: "changed", area: "settings", text: "A new role is made when you press Save instead of when you click out of its name." },
+      { kind: "changed", area: "settings", text: "Your profile has Save and Revert for your nickname and activity." },
+      { kind: "changed", area: "settings", text: "Settings no longer closes when you click outside it, and asks first if your profile has changes you haven't saved." },
+    ],
+  },
+  {
     version: "1.0.43",
     date: "2026-12-26",
     line: "Server details get Save and Revert, and the emoji picker stays on top.",
