@@ -9049,6 +9049,31 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.0",
+    date: "2026-12-27",
+    line: "Readme channels get a proper editor, servers can share a theme, and Gryt deafens you when you step away.",
+    changes: [
+      { kind: "new", area: "servers", text: "Owners can pick a theme in Server settings › Overview. Members are asked once whether to wear it, and only its colours change. Your fonts, corners and light or dark mode stay yours." },
+      { kind: "new", area: "settings", text: "Settings › Theme has a Server themes section: ask for each server, always use them, or never. Right-click a server to turn its theme on or off." },
+      { kind: "new", area: "voice", text: "In a call, Gryt deafens you and marks you AFK after 30 minutes with no input and a quiet mic. On Windows it also does it when the computer locks or goes to sleep. Your next click or key brings you back." },
+      { kind: "new", area: "servers", text: "Pick a colour for the server banner and the invite background when there's no picture." },
+      { kind: "new", area: "chat", text: "Nine new DM themes in three sets: couples, friends and games." },
+      { kind: "new", area: "chat", text: "Drag readme pages to reorder them, or pull one sideways to put it under the page above." },
+      { kind: "changed", area: "chat", text: "The readme front page shows its pages as cards, two to a row. Rule cards get a number badge." },
+      { kind: "changed", area: "chat", text: "Rules pages are a list now: one row per rule, with its description, and an Add rule button." },
+      { kind: "changed", area: "chat", text: "The page editor has the same format buttons as chat, plus code block, table and divider." },
+      { kind: "fixed", area: "chat", text: "Up, Down, Tab and the bold, italic and strikethrough shortcuts work in the page editor." },
+      { kind: "new", area: "chat", text: "Readme banners can be videos, and show a placeholder while they load." },
+      { kind: "fixed", area: "servers", text: "A new server banner shows straight away instead of after a restart." },
+      { kind: "fixed", area: "servers", text: "The banner in the channel list lines up with the channels and plays its video." },
+      { kind: "new", area: "chat", text: "Pictures and videos under Shared files in a DM open in the viewer." },
+      { kind: "fixed", area: "chat", text: "Embedded players show up when they're partly on screen, not only when all of it is." },
+      { kind: "fixed", area: "chat", text: "Dragging a file over a readme page no longer shows the chat's drop zone." },
+      { kind: "fixed", area: "chat", text: "In the Bubbles style, DM themes with a gradient show a bubble behind your own messages." },
+      { kind: "changed", area: "servers", text: "Right-clicking the channel list only offers adding channels, folders, separators and spacers." },
+    ],
+  },
+  {
     version: "1.0.46",
     date: "2026-12-26",
     line: "Animated avatars play while people talk, and the server list scrolls.",
