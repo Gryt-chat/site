@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.4",
+    date: "2026-12-27",
+    line: "Twitch cards get a proper loading state, and bios drop Twitch's tagline.",
+    changes: [
+      { kind: "changed", area: "chat", text: "While a Twitch card loads, it shows a shimmering placeholder instead of looking like an offline channel." },
+      { kind: "fixed", area: "chat", text: "Twitch bios no longer end with \"streams live on Twitch! Check out their videos…\"." },
+    ],
+  },
+  {
     version: "1.1.3",
     date: "2026-12-27",
     line: "Twitch cards show the channel's banner and keep up with the stream, and linking a new device works again.",
