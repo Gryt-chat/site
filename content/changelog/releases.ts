@@ -9049,6 +9049,29 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.6",
+    date: "2026-12-27",
+    line: "100 painted backgrounds, themes from your own pictures, and new chat bubbles.",
+    changes: [
+      { kind: "new", area: "chat", text: "Make a theme from your own picture. Add a light one, a dark one or both, and Gryt picks colours that go with them. If you only add one, it makes the other. The server needs this version too." },
+      { kind: "new", area: "servers", text: "Give your whole server a theme made from pictures, under Server settings. Members are asked if they want to see it." },
+      { kind: "new", area: "chat", text: "Copy a prompt for an image generator that gives you a matching day and night picture for a theme." },
+      { kind: "new", area: "chat", text: "55 more painted backgrounds, so there are 100 to pick from. All of them are a lot sharper." },
+      { kind: "new", area: "chat", text: "Add or remove attachments when you edit a message. The server needs this version too." },
+      { kind: "changed", area: "chat", text: "Bubbles have a new look, in channels as well as in direct messages." },
+      { kind: "changed", area: "chat", text: "The background fills the whole chat, behind the message box too." },
+      { kind: "changed", area: "chat", text: "Lines like \"joined the server\" are small and centred in every layout." },
+      { kind: "changed", area: "chat", text: "Direct messages in the list show only the face and the name." },
+      { kind: "changed", area: "chat", text: "Shared pictures in a direct message open inside Gryt, and other shared files take you to their message." },
+      { kind: "fixed", area: "chat", text: "Links, grey text and buttons are easier to read in chats with a theme." },
+      { kind: "fixed", area: "chat", text: "The direct messages button shows how many messages and friend requests are waiting." },
+      { kind: "fixed", area: "chat", text: "Conversations from your other servers show their unread count in the list." },
+      { kind: "fixed", area: "servers", text: "A server's icon shows new messages while you're in your direct messages." },
+      { kind: "fixed", area: "chat", text: "The bar with reactions and replies shows up on every message you point at, not only the last one." },
+      { kind: "fixed", area: "chat", text: "Emoji no longer show a brown dot while they load." },
+    ],
+  },
+  {
     version: "1.1.5",
     date: "2026-12-27",
     line: "45 painted backgrounds for your chats, and linking a device shows every step.",
