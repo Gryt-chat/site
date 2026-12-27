@@ -9049,6 +9049,22 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.5",
+    date: "2026-12-27",
+    line: "45 painted backgrounds for your chats, and linking a device shows every step.",
+    changes: [
+      { kind: "new", area: "chat", text: "Pick one of 45 painted backgrounds for a direct message. The whole app takes its colours while that chat is open. They're made with AI for now, and we're working with an artist to replace them. The server needs this version too." },
+      { kind: "changed", area: "chat", text: "The theme picker shows the pictures at a proper size, and colour themes show a small chat." },
+      { kind: "changed", area: "chat", text: "When somebody changes the theme, the chat says which one they picked." },
+      { kind: "changed", area: "settings", text: "Linking a device shows what's done, what's happening and what's left, on both devices. It asks before you quit halfway." },
+      { kind: "changed", area: "chat", text: "Link cards lose the coloured line on their left side." },
+      { kind: "fixed", area: "servers", text: "The tour of your server isn't offered again on your other devices once you've seen it. The server needs this version too." },
+      { kind: "fixed", area: "chat", text: "A © or ™ in a message stays a letter instead of turning into an emoji." },
+      { kind: "fixed", area: "settings", text: "Settings and Server settings close when you click outside them." },
+      { kind: "fixed", area: "servers", text: "Closing Server settings no longer asks about unsaved changes you didn't make." },
+    ],
+  },
+  {
     version: "1.1.4",
     date: "2026-12-27",
     line: "Twitch cards get a proper loading state, and bios drop Twitch's tagline.",
