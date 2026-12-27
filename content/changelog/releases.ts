@@ -9049,6 +9049,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.3",
+    date: "2026-12-27",
+    line: "Twitch cards show the channel's banner and keep up with the stream, and linking a new device works again.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Twitch cards show more. An offline channel shows its banner, bio, followers and when it last streamed. A live one shows how long it's been on. The server needs this version too." },
+      { kind: "changed", area: "chat", text: "A Twitch card catches a stream going live or offline within a couple of minutes." },
+      { kind: "new", area: "chat", text: "A link to a Twitch channel that doesn't exist gets a card saying so." },
+      { kind: "fixed", area: "settings", text: "Linking a new device no longer stops with a message that the sign-in is too old." },
+      { kind: "fixed", area: "settings", text: "When you open Link a new device, you can type the code straight away. Escape closes it instead of Settings." },
+    ],
+  },
+  {
     version: "1.1.2",
     date: "2026-12-27",
     line: "See readme pages as they'll look while you edit them, and Twitch links get a card of their own.",
