@@ -9049,6 +9049,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.2",
+    date: "2026-12-27",
+    line: "See readme pages as they'll look while you edit them, and Twitch links get a card of their own.",
+    changes: [
+      { kind: "new", area: "chat", text: "The page editor has a Live view. Headings, bold, lists, quotes and code look like they will on the page, and the markdown marks only show on the line you're on. Switch to Markdown next to the title for the plain text with the preview beside it." },
+      { kind: "changed", area: "chat", text: "People editing a page with you show as their avatars, ringed in their cursor colour. Name tags on light cursor colours use dark text." },
+      { kind: "new", area: "chat", text: "Twitch channel links get their own card. A live channel shows the stream picture, viewer count, title and game. An offline one is a single row. Click to watch in the card." },
+      { kind: "fixed", area: "chat", text: "Links you click inside an embedded player open in your browser instead of a folder window." },
+    ],
+  },
+  {
     version: "1.1.1",
     date: "2026-12-27",
     line: "Edit a readme page together, and build a DM theme from a picture.",
