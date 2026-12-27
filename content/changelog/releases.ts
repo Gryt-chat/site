@@ -9049,6 +9049,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.1",
+    date: "2026-12-27",
+    line: "Edit a readme page together, and build a DM theme from a picture.",
+    changes: [
+      { kind: "new", area: "chat", text: "Several people can edit a readme page at once. You see where the others are typing, and Publish saves the page as it is right then. The server needs this version too. On older servers the editor works like before." },
+      { kind: "new", area: "chat", text: "Ctrl+Z in the page editor only undoes your own typing, never somebody else's." },
+      { kind: "new", area: "chat", text: "Closing the editor keeps unpublished changes for whoever opens it next. The page says Unpublished changes until somebody publishes, and Discard changes puts the published page back." },
+      { kind: "new", area: "chat", text: "DM themes can be built from a picture. Gryt picks the bubble colours from it and fades it in behind the messages, in light and dark mode." },
+      { kind: "fixed", area: "voice", text: "When you're deafened, the server stops passing on your mic too." },
+    ],
+  },
+  {
     version: "1.1.0",
     date: "2026-12-27",
     line: "Readme channels get a proper editor, servers can share a theme, and Gryt deafens you when you step away.",
