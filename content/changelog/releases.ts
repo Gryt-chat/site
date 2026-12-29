@@ -9049,6 +9049,22 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.15",
+    date: "2026-12-29",
+    line: "Your friends are in the message list, and a small window behaves more like the phone app.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Friends you haven't written to are listed under your chats. The Friends button is gone, and friend requests have their own row." },
+      { kind: "new", area: "chat", text: "Add somebody as a friend from the panel beside your chat with them." },
+      { kind: "new", area: "servers", text: "In a small window, the server page shows the server's banner, and a click on its name opens the server menu." },
+      { kind: "changed", area: "settings", text: "In a small window, the tabs at the bottom slide from one to the next." },
+      { kind: "changed", area: "chat", text: "The reaction bar shows when you point at the message itself, not at the picture or name beside it." },
+      { kind: "new", area: "settings", text: "The log you open with F2 is ready to type in, and shows its commands in a menu. Arrow keys, Enter and Tab work." },
+      { kind: "fixed", area: "chat", text: "Message on somebody's card opens the chat when you've never written to them. Before, nothing happened." },
+      { kind: "fixed", area: "chat", text: "Pictures, videos, invites and the reaction bar no longer run off the edge of a small window." },
+      { kind: "fixed", area: "chat", text: "Going back to the message list in a small window no longer keeps the last chat's theme." },
+    ],
+  },
+  {
     version: "1.1.14",
     date: "2026-12-29",
     line: "Record voice messages on a Mac, and a fix for a window that stayed dimmed.",
