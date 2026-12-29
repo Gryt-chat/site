@@ -9061,6 +9061,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "changed", area: "servers", text: "Servers you host on your computer run in a program of their own. Gryt downloads it the first time." },
       { kind: "changed", area: "chat", text: "Theme pictures are downloaded when you use them, and 19 themes have a new picture." },
       { kind: "changed", area: "chat", text: "The side panels leave the chat its width. When there's no room, they open on top of it." },
+      { kind: "changed", area: "servers", text: "The pages in a page channel only show in the channel list while you're in it." },
       { kind: "changed", area: "settings", text: "The window can be as narrow as a phone." },
       { kind: "changed", area: "chat", text: "Pins in a direct message are in its info panel. The button at the top is gone." },
       { kind: "changed", area: "chat", text: "The notice about encryption only shows in a direct message when the other person doesn't encrypt." },
