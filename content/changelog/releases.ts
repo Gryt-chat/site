@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.10",
+    date: "2026-12-29",
+    line: "In a narrow window, your servers and channels share one drawer.",
+    changes: [
+      { kind: "changed", area: "servers", text: "When the window is narrow, the server list hides too, so the chat gets the whole width. Open both from the button by the channel name, or from the left edge." },
+      { kind: "changed", area: "servers", text: "The channel list always shows names. The version with only icons is gone." },
+    ],
+  },
+  {
     version: "1.1.9",
     date: "2026-12-29",
     line: "The chat grows and shrinks smoothly between mini mode and the full window.",
