@@ -9049,6 +9049,32 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.7",
+    date: "2026-12-29",
+    line: "Message requests, a much smaller download, and noise suppression you install when you want it.",
+    changes: [
+      { kind: "new", area: "chat", text: "Somebody who isn't your friend can send you one message. You decide if you accept it, delete it or block them. The server needs this version too." },
+      { kind: "new", area: "chat", text: "Add or remove files when you edit a message in an encrypted chat." },
+      { kind: "new", area: "chat", text: "Lines like \"joined the server\" show the time." },
+      { kind: "changed", area: "settings", text: "The download is a lot smaller. On a Mac it goes from 134 MB to about 30 MB." },
+      { kind: "changed", area: "voice", text: "Noise suppression isn't in the download any more. You install it in Voice settings, and it's 12 MB." },
+      { kind: "changed", area: "servers", text: "Servers you host on your computer run in a program of their own. Gryt downloads it the first time." },
+      { kind: "changed", area: "chat", text: "Theme pictures are downloaded when you use them, and 19 themes have a new picture." },
+      { kind: "changed", area: "chat", text: "The side panels leave the chat its width. When there's no room, they open on top of it." },
+      { kind: "changed", area: "servers", text: "The pages in a page channel only show in the channel list while you're in it." },
+      { kind: "changed", area: "settings", text: "The window can be as narrow as a phone." },
+      { kind: "changed", area: "chat", text: "Pins in a direct message are in its info panel. The button at the top is gone." },
+      { kind: "changed", area: "chat", text: "The notice about encryption only shows in a direct message when the other person doesn't encrypt." },
+      { kind: "fixed", area: "voice", text: "On a Mac, sharing a Safari window keeps its sound. So does an app that starts playing after you shared it." },
+      { kind: "fixed", area: "chat", text: "Older messages keep loading when you've blocked somebody. The server needs this version too." },
+      { kind: "fixed", area: "chat", text: "A new message no longer shows as unread in the encrypted direct message or group you have open." },
+      { kind: "fixed", area: "chat", text: "Closing the info panel in a direct message no longer leaves a thin strip beside the chat." },
+      { kind: "fixed", area: "chat", text: "The message behind the plus menu no longer lights up when you point at the menu." },
+      { kind: "fixed", area: "chat", text: "Pressing the plus button again closes its menu." },
+      { kind: "fixed", area: "settings", text: "The taskbar and Alt-Tab previews on Windows keep the window's shape after you resize it." },
+    ],
+  },
+  {
     version: "1.1.6",
     date: "2026-12-27",
     line: "100 painted backgrounds, themes from your own pictures, and new chat bubbles.",
