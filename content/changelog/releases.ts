@@ -9049,6 +9049,20 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.8",
+    date: "2026-12-29",
+    line: "Sharing your screen works again.",
+    changes: [
+      { kind: "new", area: "servers", text: "In a narrow window, the drawer on the left has your servers in it too." },
+      { kind: "new", area: "settings", text: "The tray menu has Restart Gryt, for when something breaks. It asks what went wrong when it's back." },
+      { kind: "changed", area: "voice", text: "The list of windows you can share updates as you open and close them." },
+      { kind: "fixed", area: "voice", text: "The Share button sat outside the window picker, so clicking it closed the picker and shared nothing." },
+      { kind: "fixed", area: "voice", text: "A share stays within the server's video limit. Going over it made the picture stop for everyone watching." },
+      { kind: "fixed", area: "voice", text: "People in the call see your share even when you're looking at another server." },
+      { kind: "fixed", area: "voice", text: "Voices catch up when the sound falls behind, instead of staying late and garbled." },
+    ],
+  },
+  {
     version: "1.1.7",
     date: "2026-12-29",
     line: "Message requests, a much smaller download, and noise suppression you install when you want it.",
