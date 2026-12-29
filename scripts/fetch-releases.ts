@@ -26,7 +26,8 @@ async function releasesOf(repo: string) {
     pages.push(...body);
   }
   return pages
-    .filter((r) => !r.draft)
+    // Tags like server-program hold files the app downloads. They aren't versions of anything.
+    .filter((r) => !r.draft && /^v\d/.test(r.tag_name))
     .map((r) => ({ tag: r.tag_name, date: r.published_at, prerelease: r.prerelease }));
 }
 
