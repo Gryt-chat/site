@@ -9049,6 +9049,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.11",
+    date: "2026-12-29",
+    line: "Messages open on your last chat, and one search finds everything.",
+    changes: [
+      { kind: "new", area: "chat", text: "Search finds your chats, people and messages on every server you're connected to. Open it with Ctrl K, or ⌘K on a Mac." },
+      { kind: "changed", area: "chat", text: "The messages page opens on your last chat, and the list shows the last message in each one." },
+      { kind: "changed", area: "chat", text: "Friends, message requests and a chat's themes slide in as pages, like on the phone." },
+      { kind: "fixed", area: "voice", text: "A call with a friend fits in the window. In a narrow window, you can mute and leave a call without opening the drawer." },
+    ],
+  },
+  {
     version: "1.1.10",
     date: "2026-12-29",
     line: "In a narrow window, your servers and channels share one drawer.",
