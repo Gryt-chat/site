@@ -9049,6 +9049,20 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.14",
+    date: "2026-12-29",
+    line: "Record voice messages on a Mac, and a fix for a window that stayed dimmed.",
+    changes: [
+      { kind: "new", area: "chat", text: "On a Mac, record a voice message with the microphone button in a chat with one person." },
+      { kind: "new", area: "voice", text: "In a small window, a call has a button that opens the voice channel's text chat." },
+      { kind: "changed", area: "servers", text: "Server settings are a page with a list in a small window." },
+      { kind: "fixed", area: "settings", text: "The app no longer stays half dimmed after you make a wide window small." },
+      { kind: "fixed", area: "chat", text: "The sound wave in a sent voice message shows as bars instead of a solid block." },
+      { kind: "fixed", area: "voice", text: "Clicking in the call sheet in a small window no longer clicks the channels behind it." },
+      { kind: "fixed", area: "servers", text: "The page for a server that doesn't answer fits in a small window." },
+    ],
+  },
+  {
     version: "1.1.13",
     date: "2026-12-29",
     line: "More of the phone app in a small window, and a list of who you've blocked.",
