@@ -9056,7 +9056,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "new", area: "chat", text: "Somebody who isn't your friend can send you one message. You decide if you accept it, delete it or block them. The server needs this version too." },
       { kind: "new", area: "chat", text: "Add or remove files when you edit a message in an encrypted chat." },
       { kind: "new", area: "chat", text: "Lines like \"joined the server\" show the time." },
-      { kind: "changed", area: "settings", text: "The download is a lot smaller. On a Mac it goes from 134 MB to about 30 MB." },
+      { kind: "changed", area: "settings", text: "The download is a lot smaller. On a Mac it goes from 134 MB to 22 MB." },
       { kind: "changed", area: "voice", text: "Noise suppression isn't in the download any more. You install it in Voice settings, and it's 12 MB." },
       { kind: "changed", area: "servers", text: "Servers you host on your computer run in a program of their own. Gryt downloads it the first time." },
       { kind: "changed", area: "chat", text: "Theme pictures are downloaded when you use them, and 19 themes have a new picture." },
