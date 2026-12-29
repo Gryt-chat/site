@@ -8406,8 +8406,9 @@ export const server: ReleaseLine[] = [
     line: "SVG uploads are refused. An SVG can carry scripts, and the server was serving them from its own address. The server also has an identity key now, and proves it on connect rather than on join.",
   },
   {
-    version: "1.2.0",
+    version: "1.2.0-beta.1",
     date: "2026-08-05",
+    channel: "beta",
     line: "A hand-started server is reachable from the dev client, and warns when it binds to loopback.",
   },
   {
@@ -9048,9 +9049,8 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
-    version: "1.2.0-beta.1",
+    version: "1.1.7",
     date: "2026-12-29",
-    channel: "beta",
     line: "Message requests, a much smaller download, and noise suppression you install when you want it.",
     changes: [
       { kind: "new", area: "chat", text: "Somebody who isn't your friend can send you one message. You decide if you accept it, delete it or block them. The server needs this version too." },
