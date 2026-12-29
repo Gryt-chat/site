@@ -9049,6 +9049,14 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.9",
+    date: "2026-12-29",
+    line: "The chat grows and shrinks smoothly between mini mode and the full window.",
+    changes: [
+      { kind: "changed", area: "chat", text: "Going between mini mode and the full window is one smooth movement." },
+    ],
+  },
+  {
     version: "1.1.8",
     date: "2026-12-29",
     line: "Sharing your screen works again.",
