@@ -9049,6 +9049,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.12",
+    date: "2026-12-29",
+    line: "A small window looks and works like the phone app.",
+    changes: [
+      { kind: "new", area: "settings", text: "A phone-sized window has the phone's tab bar, server page and drawers. Pages slide in, and you can drag them back." },
+      { kind: "changed", area: "settings", text: "In a narrow window, point at either edge to open the sidebar or a chat's info. Call buttons are in the sidebar." },
+      { kind: "changed", area: "chat", text: "A chat's name, picture and buttons at the top look like the phone's, and messages scroll behind them." },
+      { kind: "changed", area: "chat", text: "Messages pass behind the message box, and a chat theme's picture fits between it and the header." },
+      { kind: "changed", area: "settings", text: "Panels grow and shrink instead of popping in and out." },
+      { kind: "fixed", area: "voice", text: "A call fits in a small window, and closes its sheet when you make the window bigger." },
+      { kind: "fixed", area: "settings", text: "Clicking behind an open window like New message no longer opens what's under it." },
+      { kind: "fixed", area: "chat", text: "Search and New message no longer skip a server after you've been in a call." },
+    ],
+  },
+  {
     version: "1.1.11",
     date: "2026-12-29",
     line: "Messages open on your last chat, and one search finds everything.",
