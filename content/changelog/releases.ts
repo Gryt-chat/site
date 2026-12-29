@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.16",
+    date: "2026-12-29",
+    line: "A chat you hide is gone from the list, and emoji are smoother on Windows.",
+    changes: [
+      { kind: "changed", area: "chat", text: "The Hidden section in the message list is gone. If you hide a chat with a friend, they're under Friends. A new message or a search brings the chat back." },
+      { kind: "fixed", area: "chat", text: "On Windows, scrolling no longer stutters when emoji show up for the first time. A new one can be blank for a moment." },
+    ],
+  },
+  {
     version: "1.1.15",
     date: "2026-12-29",
     line: "Your friends are in the message list, and a small window behaves more like the phone app.",
