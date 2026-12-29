@@ -8406,9 +8406,8 @@ export const server: ReleaseLine[] = [
     line: "SVG uploads are refused. An SVG can carry scripts, and the server was serving them from its own address. The server also has an identity key now, and proves it on connect rather than on join.",
   },
   {
-    version: "1.2.0-beta.1",
+    version: "1.2.0",
     date: "2026-08-05",
-    channel: "beta",
     line: "A hand-started server is reachable from the dev client, and warns when it binds to loopback.",
   },
   {
