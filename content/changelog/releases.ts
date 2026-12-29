@@ -9049,6 +9049,23 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.13",
+    date: "2026-12-29",
+    line: "More of the phone app in a small window, and a list of who you've blocked.",
+    changes: [
+      { kind: "new", area: "settings", text: "A small window has the phone's Notifications tab and its You page, with your settings in groups." },
+      { kind: "new", area: "chat", text: "In a small window, click a channel's name to search it, see what's pinned, set its notifications or mark it as read." },
+      { kind: "new", area: "chat", text: "Right-click a chat to mark it as unread." },
+      { kind: "new", area: "settings", text: "Privacy settings list everybody you've blocked, on every server, and you can unblock them there." },
+      { kind: "changed", area: "settings", text: "In a small window, dialogs come up from the bottom like on the phone. Drag one down to close it." },
+      { kind: "changed", area: "chat", text: "Chat info, search and threads open as pages in a small window. You couldn't open chat info or search there before." },
+      { kind: "changed", area: "settings", text: "The Appearance page is faster to draw." },
+      { kind: "fixed", area: "chat", text: "Pressing Escape while replying keeps what you've written." },
+      { kind: "fixed", area: "chat", text: "With a picture theme in light mode, the top of the chat is the same colour as the chat under it." },
+      { kind: "fixed", area: "chat", text: "The emoji picker fits in a small window." },
+    ],
+  },
+  {
     version: "1.1.12",
     date: "2026-12-29",
     line: "A small window looks and works like the phone app.",
