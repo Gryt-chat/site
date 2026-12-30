@@ -9063,6 +9063,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "fixed", area: "voice", text: "Videos in the shared browser stutter less on servers without a graphics card. The server needs an update for this." },
       { kind: "changed", area: "voice", text: "Preset 3 now stops where the member list turns into faces, so the chat keeps its width." },
       { kind: "fixed", area: "chat", text: "GIFs in chat play again, in the message and when you open them." },
+      { kind: "changed", area: "chat", text: "Opening a picture lifts it out of the chat, and closing it sets it back down in its spot." },
       { kind: "fixed", area: "chat", text: "Emoji that wrapped to a new line are drawn again." },
       { kind: "fixed", area: "chat", text: "Scrolling past a server's video banner is smooth again." },
       { kind: "changed", area: "settings", text: "The F2 console is a window you can move and resize. The latest line is at the bottom, and arrow up finds the commands you sent before." },
