@@ -9057,6 +9057,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "changed", area: "voice", text: "The shared browser's address bar searches with Google when you don't type an address. Click outside it to stop typing in it." },
       { kind: "changed", area: "voice", text: "Closing the shared browser's last tab closes the browser, and it has an exit button. If other people are using it, it stays open for them." },
       { kind: "fixed", area: "voice", text: "Resizing the shared browser could leave the page blank. The server needs an update for this." },
+      { kind: "fixed", area: "chat", text: "Errors say what went wrong when the server gives a reason, where some used to say only \"Something went wrong\"." },
     ],
   },
   {
