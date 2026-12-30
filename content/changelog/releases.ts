@@ -9049,6 +9049,18 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.20",
+    date: "2026-12-30",
+    line: "Gryt City moves in behind the shared browser's new tab page.",
+    changes: [
+      { kind: "new", area: "voice", text: "New tabs in the shared browser show a picture from Gryt City. There are ten of them." },
+      { kind: "changed", area: "voice", text: "The shared browser's address bar searches with Google when you don't type an address. Click outside it to stop typing in it." },
+      { kind: "changed", area: "voice", text: "Closing the shared browser's last tab closes the browser, and it has an exit button. If other people are using it, it stays open for them." },
+      { kind: "fixed", area: "voice", text: "Resizing the shared browser could leave the page blank. The server needs an update for this." },
+      { kind: "fixed", area: "chat", text: "Errors say what went wrong when the server gives a reason, where some used to say only \"Something went wrong\"." },
+    ],
+  },
+  {
     version: "1.1.19",
     date: "2026-12-30",
     line: "The shared browser is one of the people in the call, and a server can have several owners.",
