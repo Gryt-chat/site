@@ -9049,6 +9049,27 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.21",
+    date: "2026-12-30",
+    line: "Clearer voices and steadier screen shares.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Voices stay clear when the network delivers them unevenly. They could sound watery even when nothing was lost." },
+      { kind: "fixed", area: "voice", text: "Screen shares try every address a server has, so two people on the same network no longer go the long way round. Their sound is steadier and the picture drops to a low quality less often." },
+      { kind: "fixed", area: "voice", text: "If the way to the server stops working in the middle of a call, voices and shares find another one." },
+      { kind: "fixed", area: "voice", text: "The volume you set on someone's share stays when they or you reconnect." },
+      { kind: "new", area: "voice", text: "The shared browser has a right-click menu and the usual mouse pointers, and shows where a link goes." },
+      { kind: "new", area: "voice", text: "The shared browser has its own volume, 50% until you change it." },
+      { kind: "new", area: "voice", text: "The browser button in the call bar has a menu, where you can stop watching or change the volume." },
+      { kind: "changed", area: "voice", text: "The shared browser has a new tab page with a search field, and more room for the page." },
+      { kind: "new", area: "voice", text: "Tabs in the shared browser open and close with an animation. Pick another one under Animations in its menu, or turn them off." },
+      { kind: "changed", area: "voice", text: "The voice panel's presets have new widths, and there's a third one." },
+      { kind: "fixed", area: "voice", text: "A hidden call comes back as wide as it was." },
+      { kind: "fixed", area: "chat", text: "Looping pictures and chat videos no longer flicker on Windows." },
+      { kind: "changed", area: "settings", text: "The debug panels are solid and stay where you drop them." },
+      { kind: "new", area: "settings", text: "Type connection in the F2 console to see which address your call uses and how fast it answers." },
+    ],
+  },
+  {
     version: "1.1.20",
     date: "2026-12-30",
     line: "Gryt City moves in behind the shared browser's new tab page.",
