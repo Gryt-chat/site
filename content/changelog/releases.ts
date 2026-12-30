@@ -9056,6 +9056,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "new", area: "chat", text: "On Windows, record a voice message with the microphone button in a chat with one person." },
       { kind: "fixed", area: "settings", text: "On Windows, opening a page with big pictures, like About, no longer freezes the app for a moment. A picture drawn small can show up a moment late the first time." },
       { kind: "fixed", area: "chat", text: "The search window says System for the server's own messages. It said Someone." },
+      { kind: "fixed", area: "chat", text: "An emoji that's still loading shows a faint circle again." },
     ],
   },
   {
