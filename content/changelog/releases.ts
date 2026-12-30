@@ -9049,6 +9049,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.19",
+    date: "2026-12-30",
+    line: "The shared browser is one of the people in the call, and a server can have several owners.",
+    changes: [
+      { kind: "changed", area: "voice", text: "The shared browser sits in the call and in the channel list, with the site's icon and title. Make it small and you still hear it, without the picture. It has its own volume." },
+      { kind: "changed", area: "voice", text: "New tabs and address bar for the shared browser, with the rest in one menu. An empty tab shows the last sites you had open." },
+      { kind: "new", area: "voice", text: "The shared browser's page is as big as your window, and you can pick a sharp or a smooth picture. You also see who's watching and who only listens. The server needs an update for this." },
+      { kind: "fixed", area: "voice", text: "On Windows, the shared browser fills the screen in fullscreen. It kept its old size, with the desktop showing around it." },
+      { kind: "fixed", area: "voice", text: "In a narrow window, the call's buttons no longer sit on top of each other." },
+      { kind: "new", area: "servers", text: "The main owner can make other people owners too. Permissions shows what only owners can do. The server needs an update for this." },
+      { kind: "fixed", area: "chat", text: "Clicking beside a picture no longer opens it." },
+      { kind: "fixed", area: "servers", text: "Moving banners and avatars no longer blink or start over, like when a call changes size." },
+    ],
+  },
+  {
     version: "1.1.18",
     date: "2026-12-30",
     line: "Push-to-mute no longer leaves you muted, and voice messages work in channels.",
