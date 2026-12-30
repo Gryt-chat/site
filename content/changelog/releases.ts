@@ -9057,7 +9057,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "fixed", area: "voice", text: "Screen shares try every address a server has, so two people on the same network no longer go the long way round. Their sound is steadier and the picture drops to a low quality less often." },
       { kind: "fixed", area: "voice", text: "If the way to the server stops working in the middle of a call, voices and shares find another one." },
       { kind: "fixed", area: "voice", text: "The volume you set on someone's share stays when they or you reconnect." },
-      { kind: "new", area: "voice", text: "The shared browser has a right-click menu and the usual mouse pointers, and shows where a link goes." },
+      { kind: "new", area: "voice", text: "The shared browser has a right-click menu and the usual mouse pointers, and shows where a link goes. The server needs an update for this." },
       { kind: "new", area: "voice", text: "The shared browser has its own volume, 50% until you change it." },
       { kind: "new", area: "voice", text: "The browser button in the call bar has a menu, where you can stop watching or change the volume." },
       { kind: "changed", area: "voice", text: "The shared browser has a new tab page with a search field, and more room for the page." },
