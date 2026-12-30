@@ -9055,6 +9055,7 @@ export const grytrs: ReleaseLine[] = [
     changes: [
       { kind: "new", area: "settings", text: "Gryt can speak your language. Pick one under Settings → Appearance → Display, and the app downloads it and switches right away. Norwegian is first, and you can help add yours at github.com/Gryt-chat/languages." },
       { kind: "new", area: "settings", text: "On the very first launch the app opens in your computer's language, if Gryt has it." },
+      { kind: "new", area: "settings", text: "Languages that aren't finished show how far they are, and you can help translate them right from the app." },
       { kind: "new", area: "voice", text: "Right-click a tab in the shared browser to reload it, duplicate it, copy its link, bring back a closed tab or close the others. The server needs an update for this." },
       { kind: "new", area: "voice", text: "Drag tabs in the shared browser into another order, and click the speaker on a tab to mute only that one. The server needs an update for this." },
       { kind: "changed", area: "voice", text: "The open tab in the shared browser shows the faces of everybody in it." },
