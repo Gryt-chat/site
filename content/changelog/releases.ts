@@ -9049,6 +9049,23 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.22",
+    date: "2026-12-30",
+    line: "Gryt in your language, and a better shared browser.",
+    changes: [
+      { kind: "new", area: "settings", text: "Gryt can speak your language. Pick one under Settings → Appearance → Display, and the app downloads it and switches right away. Norwegian is first, and you can help add yours at github.com/Gryt-chat/languages." },
+      { kind: "new", area: "voice", text: "Right-click a tab in the shared browser to reload it, duplicate it, copy its link, bring back a closed tab or close the others. The server needs an update for this." },
+      { kind: "new", area: "voice", text: "Drag tabs in the shared browser into another order, and click the speaker on a tab to mute only that one. The server needs an update for this." },
+      { kind: "changed", area: "voice", text: "The open tab in the shared browser shows the faces of everybody in it." },
+      { kind: "fixed", area: "voice", text: "The shared browser played at full volume when the slider said 50%. Half is half now, so it's quieter until you turn it up." },
+      { kind: "fixed", area: "voice", text: "Videos in the shared browser stutter less on servers without a graphics card. The server needs an update for this." },
+      { kind: "changed", area: "voice", text: "Preset 3 now stops where the member list turns into faces, so the chat keeps its width." },
+      { kind: "fixed", area: "chat", text: "Scrolling past a server's video banner is smooth again." },
+      { kind: "changed", area: "settings", text: "The F2 console is a window you can move and resize. The latest line is at the bottom, and arrow up finds the commands you sent before." },
+      { kind: "new", area: "settings", text: "A debug panel for the shared browser shows what holds the picture up. Turn it on under Advanced." },
+    ],
+  },
+  {
     version: "1.1.21",
     date: "2026-12-30",
     line: "Clearer voices and steadier screen shares.",
