@@ -9049,6 +9049,23 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.18",
+    date: "2026-12-30",
+    line: "Push-to-mute no longer leaves you muted, and voice messages work in channels.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Tapping push-to-mute while Gryt was in the background could leave you muted. A tap on push-to-talk could leave you talking." },
+      { kind: "fixed", area: "voice", text: "On Windows, voice keeps going when a speaker or microphone comes or goes, like when a monitor switches input." },
+      { kind: "fixed", area: "voice", text: "The ring around someone talking stays lit until they stop. It used to blink." },
+      { kind: "new", area: "voice", text: "Gryt tells you when it deafens you for being away, and you can turn that off in Voice settings. On Windows, using a controller no longer counts as being away." },
+      { kind: "new", area: "chat", text: "Send voice messages in a server's channels. The server needs an update too." },
+      { kind: "new", area: "voice", text: "Open a browser in a voice channel and use it together, on servers that have turned it on. Roles decide who can open or join one." },
+      { kind: "changed", area: "chat", text: "A channel's banner shows its colours while it loads, and a video banner no longer starts over when you scroll." },
+      { kind: "changed", area: "servers", text: "In a phone-sized window, a server's header is the same height with or without a banner." },
+      { kind: "fixed", area: "servers", text: "Servers no longer look offline when your network has IPv6 that doesn't work." },
+      { kind: "fixed", area: "chat", text: "An emoji that's still loading shows a faint circle again." },
+    ],
+  },
+  {
     version: "1.1.17",
     date: "2026-12-30",
     line: "Record voice messages on Windows, and pages with big pictures open without a hitch.",
