@@ -9062,6 +9062,7 @@ export const grytrs: ReleaseLine[] = [
       { kind: "new", area: "voice", text: "The browser button in the call bar has a menu, where you can stop watching or change the volume." },
       { kind: "changed", area: "voice", text: "The shared browser has a new tab page with a search field, and more room for the page." },
       { kind: "new", area: "voice", text: "Tabs in the shared browser open and close with an animation. Pick another one under Animations in its menu, or turn them off." },
+      { kind: "new", area: "voice", text: "Drag tabs in the shared browser into another order, and click the speaker on a tab to mute only that one. The server needs an update for this." },
       { kind: "changed", area: "voice", text: "The voice panel's presets have new widths, and there's a third one." },
       { kind: "fixed", area: "voice", text: "A hidden call comes back as wide as it was." },
       { kind: "fixed", area: "chat", text: "Looping pictures and chat videos no longer flicker on Windows." },
