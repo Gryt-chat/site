@@ -9049,6 +9049,23 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.27",
+    date: "2026-12-31",
+    line: "Gifs in chat, and background packs that add in seconds.",
+    changes: [
+      { kind: "new", area: "chat", text: "Search for gifs in the emoji picker and post one with a click. Whoever runs the server pastes a GIPHY key under Chat in the server settings first. The searches go through the server, so GIPHY doesn't see who is searching." },
+      { kind: "new", area: "chat", text: "A link to a gif on Tenor, GIPHY or KLIPY shows up as the gif." },
+      { kind: "new", area: "voice", text: "A voice channel shows how long its call has been going." },
+      { kind: "new", area: "voice", text: "Pages in the shared browser show checkboxes, sliders, progress bars, the choice in a drop-down and struck-through text." },
+      { kind: "fixed", area: "voice", text: "Background packs for the shared browser add in seconds. On a small server they could stop halfway, and the message didn't say why." },
+      { kind: "fixed", area: "voice", text: "Browsing pages full of photos uses much less memory." },
+      { kind: "fixed", area: "chat", text: "The member list shows AFK right away." },
+      { kind: "changed", area: "app", text: "Text fields have an edge you can see." },
+      { kind: "changed", area: "app", text: "The console looks like a window, and stays at the latest line until you scroll up." },
+      { kind: "fixed", area: "app", text: "The buttons to minimise, maximise and close no longer show as empty boxes on older versions of Windows." },
+    ],
+  },
+  {
     version: "1.1.26",
     date: "2026-12-31",
     line: "Gryt draws the shared browser's pages itself, for everyone.",
