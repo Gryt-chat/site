@@ -48,7 +48,7 @@ export function Footer() {
           ))}
         </div>
         <div className={styles.colophon}>
-          <span>© 2021–{new Date().getFullYear()} Gryt · AGPL-3.0</span>
+          <span suppressHydrationWarning>© 2021–{new Date().getFullYear()} Gryt · AGPL-3.0</span>
           <ul className={styles.legal}>
             {legal.map((l) => (
               <li key={l.href}><FooterLink link={l} /></li>
