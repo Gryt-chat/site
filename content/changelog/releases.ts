@@ -9060,9 +9060,9 @@ export const grytrs: ReleaseLine[] = [
       { kind: "fixed", area: "voice", text: "Background packs for the shared browser add in seconds. On a small server they could stop halfway, and the message didn't say why." },
       { kind: "fixed", area: "voice", text: "Browsing pages full of photos uses much less memory." },
       { kind: "fixed", area: "chat", text: "The member list shows AFK right away." },
-      { kind: "changed", area: "app", text: "Text fields have an edge you can see." },
-      { kind: "changed", area: "app", text: "The console looks like a window, and stays at the latest line until you scroll up." },
-      { kind: "fixed", area: "app", text: "The buttons to minimise, maximise and close no longer show as empty boxes on older versions of Windows." },
+      { kind: "changed", area: "settings", text: "Text fields have an edge you can see." },
+      { kind: "changed", area: "settings", text: "The console looks like a window, and stays at the latest line until you scroll up." },
+      { kind: "fixed", area: "settings", text: "The buttons to minimise, maximise and close no longer show as empty boxes on older versions of Windows." },
     ],
   },
   {
