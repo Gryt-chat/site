@@ -50,6 +50,7 @@ export interface Milestone {
 /** In progress first, then planned. No dates, on purpose. */
 export const upcoming: UpcomingFeature[] = [
   { area: 'phone', status: 'In progress', title: 'Phone apps in the stores', text: 'Public on the App Store and Google Play, not just for testers.' },
+  { area: 'you', status: 'In progress', title: 'Gryt in your language', text: 'Pick a language in the app, and it downloads and switches right away. Norwegian comes first, and you can help add yours.' },
   { area: 'privacy', status: 'Planned', title: 'Encrypted private channels', text: 'The same encryption as direct messages, for small private groups.' },
   { area: 'servers', status: 'Planned', title: 'Events', text: 'Schedule a game night and let people say they’re coming.' },
   { area: 'hosting', status: 'Planned', title: 'Gryt Cloud', text: 'Your own server, always online. We run it for you, if you’d rather not run one.' },
