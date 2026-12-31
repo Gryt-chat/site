@@ -9049,6 +9049,15 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.26",
+    date: "2026-12-31",
+    line: "The shared browser draws its pages itself, for everyone.",
+    changes: [
+      { kind: "changed", area: "voice", text: "Gryt draws shared pages itself now, without a setting to turn on. Text is sharp at any size, and you can each be in a tab of your own. If a page looks wrong, turn off Draw shared pages in Gryt under Advanced to get the video instead. The server needs to be up to date." },
+      { kind: "fixed", area: "voice", text: "Pictures on rounded cards and round profile pictures keep their shape on shared pages." },
+    ],
+  },
+  {
     version: "1.1.25",
     date: "2026-12-31",
     line: "Private browsers stay private until you share them.",
