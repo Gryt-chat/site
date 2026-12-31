@@ -151,13 +151,13 @@ export function TermsOfUse() {
 
         <h2>Content and intellectual property</h2>
         <p>
-          Gryt Chat is open-source software licensed under the{" "}
+          Gryt Chat&rsquo;s software is licensed under the{" "}
           <a
-            href="https://www.gnu.org/licenses/agpl-3.0.html"
+            href="https://polyformproject.org/licenses/noncommercial/1.0.0"
             target="_blank"
             rel="noreferrer"
           >
-            AGPL-3.0 license
+            PolyForm Noncommercial License 1.0.0
           </a>
           . You retain ownership of any content you create or upload through the
           service. By using the service, you do not grant us any rights to your

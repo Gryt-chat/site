@@ -114,8 +114,8 @@ export function SecurityPolicy() {
 
         <h2>What happens after</h2>
         <p>
-          We fix it, release it, and say what it was. Gryt is open source, so the
-          fix is public the moment it lands and the commit explains itself &mdash;
+          We fix it, release it, and say what it was. Gryt&rsquo;s code is public, so the
+          fix is out the moment it lands and the commit explains itself &mdash;
           which is also why we would rather tell people plainly than let them
           work it out from a diff.
         </p>

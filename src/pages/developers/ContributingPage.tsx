@@ -41,7 +41,7 @@ const ROWS: RowItem[] = [
   },
   {
     name: "Licensing",
-    detail: "AGPL-3.0 for the platform, MIT for the design-system packages. Which is which, and what each asks of you.",
+    detail: "PolyForm Noncommercial for the platform, MIT for the design-system packages. Which is which, and what each asks of you.",
     href: `${DOCS}/about/licensing`,
   },
 ];

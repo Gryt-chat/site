@@ -120,8 +120,8 @@ const PACKAGES: { name: string; licence: string; href: string }[] = [
   { name: "@gryt/ui-native", licence: "MIT", href: `${NPM}/@gryt/ui-native` },
   { name: "@gryt/theme", licence: "MIT", href: `${NPM}/@gryt/theme` },
   { name: "@gryt/owl", licence: "MIT", href: `${NPM}/@gryt/owl` },
-  { name: "@gryt/voice", licence: "AGPL", href: `${NPM}/@gryt/voice` },
-  { name: "@gryt/bot", licence: "AGPL", href: `${NPM}/@gryt/bot` },
+  { name: "@gryt/voice", licence: "PolyForm", href: `${NPM}/@gryt/voice` },
+  { name: "@gryt/bot", licence: "PolyForm", href: `${NPM}/@gryt/bot` },
 ];
 
 export function DevelopersPage() {

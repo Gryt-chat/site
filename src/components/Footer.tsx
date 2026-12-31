@@ -27,7 +27,7 @@ export function Footer() {
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <span className={styles.brand}><GrytLogo size={30} />Gryt</span>
-            <p className={styles.tagline}>Voice, video and text chat you can run yourself. Free and open source.</p>
+            <p className={styles.tagline}>Voice, video and text chat you can run yourself. Free, and the code is public.</p>
             <div className={styles.socials}>
               {SOCIALS.map(({ label, href, Icon, relMe }) => (
                 <a key={label} href={href} aria-label={label} target="_blank" rel={relMe ? "me noreferrer" : "noreferrer"}>
@@ -48,7 +48,7 @@ export function Footer() {
           ))}
         </div>
         <div className={styles.colophon}>
-          <span suppressHydrationWarning>© 2021–{new Date().getFullYear()} Gryt · AGPL-3.0</span>
+          <span suppressHydrationWarning>© 2021–{new Date().getFullYear()} Gryt · PolyForm Noncommercial</span>
           <ul className={styles.legal}>
             {legal.map((l) => (
               <li key={l.href}><FooterLink link={l} /></li>

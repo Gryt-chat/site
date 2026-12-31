@@ -58,9 +58,9 @@ export function VoicePage() {
       </p>
 
       <p className={styles.blockNote}>
-        The package is AGPL. It only makes sense pointed at a Gryt SFU anyway,
-        so the licence is not the thing standing between you and using it — the
-        SFU is a separate Go service and you would be running one.
+        The package is PolyForm Noncommercial, so it&rsquo;s free unless you&rsquo;re
+        making money with it. It only works pointed at a Gryt SFU anyway, and
+        that&rsquo;s a separate Go service you&rsquo;d be running too.
       </p>
 
       <LinkRows items={ROWS} />

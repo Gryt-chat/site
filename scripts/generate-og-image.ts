@@ -259,7 +259,7 @@ const fonts = await loadFonts();
 await write(buildCard({
   label: 'GRYT',
   title: 'Voice, text and video chat you host yourself',
-  sub: 'Open source, and yours to run.',
+  sub: 'Source available, and yours to run.',
   metaLeft: 'gryt.chat',
   metaRight: 'WebRTC · self-hosted',
 }), join(publicDir, 'og-image.png'));
