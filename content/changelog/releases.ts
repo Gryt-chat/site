@@ -9049,6 +9049,26 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.24",
+    date: "2026-12-31",
+    line: "Tab groups, several browsers at once, and livelier cursors.",
+    changes: [
+      { kind: "new", area: "voice", text: "These are for shared pages that Gryt draws itself. Turn on Draw shared pages in Gryt under Advanced. The server needs an update too." },
+      { kind: "new", area: "voice", text: "Put tabs in groups, name them, and open a closed group again later." },
+      { kind: "new", area: "voice", text: "Closing a tab closes it for you. It stays for the others until everyone has closed it, or you can close it for everyone." },
+      { kind: "new", area: "voice", text: "A private browser remembers its groups and tabs. When you open it again they're back, and only the tab you're in is loaded." },
+      { kind: "new", area: "voice", text: "A server can have several shared browsers open at once." },
+      { kind: "new", area: "voice", text: "Find words on a page, zoom, save bookmarks and look through the history." },
+      { kind: "new", area: "voice", text: "Other people's cursors turn into a hand over buttons and links, and a click gives off sparks. You see them on the new tab too." },
+      { kind: "new", area: "voice", text: "Pages use the site's own fonts, and cookie boxes, maps and other parts from another site are shown." },
+      { kind: "changed", area: "voice", text: "Sound and AV1 videos come straight from the site." },
+      { kind: "changed", area: "voice", text: "A shared page is the same size for everyone, 1920 wide, and your window only scales it. It used to change with whoever was using it, and could turn into the phone version of a site." },
+      { kind: "changed", area: "voice", text: "Charts, maps and 3D graphics on a page are sharp, in every tab." },
+      { kind: "fixed", area: "voice", text: "Videos no longer stop after two seconds when nothing else in the window moves." },
+      { kind: "fixed", area: "voice", text: "Clicks land where you point when the page has another shape than your window." },
+    ],
+  },
+  {
     version: "1.1.23",
     date: "2026-12-31",
     line: "The shared browser draws pages itself, and everybody gets their own tab.",
