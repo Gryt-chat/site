@@ -9062,6 +9062,8 @@ export const grytrs: ReleaseLine[] = [
       { kind: "new", area: "voice", text: "Other people's cursors turn into a hand over buttons and links, and a click gives off sparks. You see them on the new tab too." },
       { kind: "new", area: "voice", text: "Pages use the site's own fonts, and cookie boxes, maps and other parts from another site are shown." },
       { kind: "changed", area: "voice", text: "Sound and AV1 videos come straight from the site." },
+      { kind: "changed", area: "voice", text: "A shared page is the same size for everyone, 1920 wide, and your window only scales it. It used to change with whoever was using it, and could turn into the phone version of a site." },
+      { kind: "changed", area: "voice", text: "Charts, maps and 3D graphics on a page are sharp, in every tab." },
       { kind: "fixed", area: "voice", text: "Videos no longer stop after two seconds when nothing else in the window moves." },
       { kind: "fixed", area: "voice", text: "Clicks land where you point when the page has another shape than your window." },
     ],
