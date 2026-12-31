@@ -87,7 +87,7 @@ function Row({ item }: { item: RowItem }) {
  */
 export interface PackageItem {
   name: string;
-  licence: "MIT" | "AGPL";
+  licence: "MIT" | "PolyForm";
   detail: string;
   install: string;
   href: string;

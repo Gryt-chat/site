@@ -98,7 +98,7 @@ export function Why() {
         <p className={styles.eyebrow}>Why Gryt</p>
         <h2 className={styles.h2}>A different way to run a chat</h2>
         <p className={styles.sub}>
-          Free and open source, with nobody selling ads on it. <Link to="/features">See every feature</Link>.
+          Free to use, the code is public, and nobody's selling ads on it. <Link to="/features">See every feature</Link>.
         </p>
         <div className={styles.why}>
           {WHY.map(([title, text]) => (

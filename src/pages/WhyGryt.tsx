@@ -107,7 +107,7 @@ export function WhyGryt() {
           key, and no server calls us to check it. Signing in changes that.
           Login goes through <code>auth.gryt.chat</code>, and a separate
           service at <code>id.gryt.chat</code> gives you the certificate that
-          servers check. Both are open source, and you can run both yourself.
+          servers check. The code for both is public, and you can run both yourself.
         </p>
       </Answer>
 
