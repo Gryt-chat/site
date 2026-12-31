@@ -9049,6 +9049,20 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.25",
+    date: "2026-12-31",
+    line: "Private browsers stay private until you share them.",
+    changes: [
+      { kind: "changed", area: "voice", text: "Nobody sees your private browser until you show it. Pick No, Watch or Use for each person, or for everyone in the call. Others can ask to watch. The server needs an update for this." },
+      { kind: "new", area: "voice", text: "Open a browser in incognito. It starts empty, and everything in it is deleted when it closes." },
+      { kind: "new", area: "voice", text: "A public browser keeps its tabs, bookmarks and history for next time. Sign-ins are still deleted. What it keeps isn't encrypted on the server, so use incognito for anything you don't want kept." },
+      { kind: "changed", area: "voice", text: "On pages Gryt draws itself, things that move glide instead of jumping, and spinners spin." },
+      { kind: "changed", area: "voice", text: "Those pages also have Gryt's own scrollbar, and use much less data. The video of the page is only fetched when something on it needs it." },
+      { kind: "fixed", area: "voice", text: "Opening and closing browsers many times in a row no longer locks everyone out for a minute." },
+      { kind: "fixed", area: "voice", text: "A browser you open again right after closing it comes back as you left it." },
+    ],
+  },
+  {
     version: "1.1.24",
     date: "2026-12-31",
     line: "Tab groups, several browsers at once, and livelier cursors.",
