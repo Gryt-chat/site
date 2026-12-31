@@ -9049,6 +9049,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.26",
+    date: "2026-12-31",
+    line: "Gryt draws the shared browser's pages itself, for everyone.",
+    changes: [
+      { kind: "changed", area: "voice", text: "You don't have to turn on a setting to get sharp shared pages any more. Text is sharp at any size, and you can each be in a tab of your own. If a page looks wrong, turn off Draw shared pages in Gryt under Advanced to get a video of it instead. The server needs an update for this." },
+      { kind: "new", area: "voice", text: "Pick the pictures behind a new tab. Whoever runs the server can add their own, or download packs like Gryt City, Pirates and Nordic Fantasy, under Browser in the server settings." },
+      { kind: "new", area: "voice", text: "Boxes and frames that scroll on a page have scrollbars, and you can see what's selected inside frames." },
+      { kind: "fixed", area: "voice", text: "Pictures on rounded cards and round profile pictures keep their shape." },
+      { kind: "fixed", area: "voice", text: "Drawings a site won't let others copy now show up on the page." },
+      { kind: "fixed", area: "voice", text: "Long videos on YouTube's dark page no longer switch the whole page to video." },
+      { kind: "fixed", area: "voice", text: "If the server stops sending a page, the video takes over. Before, an old page stayed on screen." },
+      { kind: "fixed", area: "voice", text: "Password fields always show dots." },
+    ],
+  },
+  {
     version: "1.1.25",
     date: "2026-12-31",
     line: "Private browsers stay private until you share them.",
