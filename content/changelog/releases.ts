@@ -9049,6 +9049,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.23",
+    date: "2026-12-31",
+    line: "The shared browser draws pages itself, and everybody gets their own tab.",
+    changes: [
+      { kind: "new", area: "voice", text: "Gryt can draw the shared browser's pages itself, so text is sharp at any size. Turn on Draw shared pages in Gryt under Advanced. It's still being built, so some pages look wrong. The server needs an update for this." },
+      { kind: "new", area: "voice", text: "With that on, you can be in one tab while someone else is in another, and you each scroll on your own. The tabs show who is where." },
+      { kind: "new", area: "voice", text: "Everybody can hover the page at the same time." },
+      { kind: "new", area: "voice", text: "Videos play from the site's own data, up to 1080p, and several can play at once. You hear every tab, and muting one is only for you." },
+      { kind: "new", area: "voice", text: "Someone further up or down the page shows as their picture at the edge. Click it to go to where they are." },
+      { kind: "new", area: "voice", text: "Hide everybody's cursors from the shared browser's menu, for when you watch a video." },
+      { kind: "changed", area: "voice", text: "Your cursor takes its color from your profile picture, or you pick your own." },
+      { kind: "changed", area: "voice", text: "Cursors lean and swing a little as they move." },
+    ],
+  },
+  {
     version: "1.1.22",
     date: "2026-12-31",
     line: "Gryt in your language, and a better shared browser.",
