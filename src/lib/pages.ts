@@ -22,7 +22,7 @@ export interface AliasPage {
 
 // Bumped whenever a card's design changes, so Discord's cache (keyed by URL) fetches
 // the new image instead of the old one. index.html carries the same number by hand.
-export const OG_IMAGE_VERSION = '2';
+export const OG_IMAGE_VERSION = '3';
 
 export const STATIC_PAGES: StaticPage[] = [
   {
