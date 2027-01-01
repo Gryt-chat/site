@@ -9049,6 +9049,14 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.29",
+    date: "2027-01-01",
+    line: "A newly linked computer keeps its private messages.",
+    changes: [
+      { kind: "fixed", area: "chat", text: "A computer you've just linked keeps its private messages when you restart Gryt. If it had no servers from before, the first restart used to clear them there. Your other devices kept theirs." },
+    ],
+  },
+  {
     version: "1.1.28",
     date: "2027-01-01",
     line: "The shared browser reacts at once, and you can keep favorite gifs.",
