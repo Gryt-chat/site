@@ -9049,6 +9049,24 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.30",
+    date: "2027-01-01",
+    line: "The shared browser scrolls, types and reacts on your own computer.",
+    changes: [
+      { kind: "changed", area: "voice", text: "Update the app to use the shared browser on a server with the newest version. Older apps draw some pages wrong there." },
+      { kind: "new", area: "voice", text: "You can add, change and remove the shortcuts on the shared browser's new tab. The star in the address bar saves a page there." },
+      { kind: "new", area: "voice", text: "Roles decide who can click, go to addresses, change tabs, edit favorites and clear data in a public browser. In your own private browser you choose that for the people you let in." },
+      { kind: "changed", area: "voice", text: "Cards, pictures and buttons in the shared browser react as soon as you point at them, and their fades are smooth. Pages that scroll in a box no longer wait for the server." },
+      { kind: "changed", area: "voice", text: "The shared browser's menu is much shorter, and minimize, fullscreen and close are on the tab row." },
+      { kind: "changed", area: "voice", text: "Choose how large everyone's cursors are on your screen, and whether they have names. Click your own picture in the shared browser to find it." },
+      { kind: "changed", area: "voice", text: "The history of a private browser is only shown to the one who opened it." },
+      { kind: "fixed", area: "voice", text: "Letters no longer flash while you type in the shared browser, and a new tab no longer flashes white." },
+      { kind: "fixed", area: "voice", text: "A page that asks for a passkey no longer freezes in the shared browser. Pick another way to sign in there." },
+      { kind: "fixed", area: "voice", text: "Opening a voice channel without a text chat no longer shows an error." },
+      { kind: "fixed", area: "settings", text: "Gryt asks before it links a Mac to another identity than the one in your iCloud Keychain." },
+    ],
+  },
+  {
     version: "1.1.29",
     date: "2027-01-01",
     line: "A newly linked computer keeps its private messages.",
