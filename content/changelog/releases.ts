@@ -9049,6 +9049,25 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.28",
+    date: "2027-01-01",
+    line: "The shared browser reacts at once, and you can keep favorite gifs.",
+    changes: [
+      { kind: "new", area: "chat", text: "Right-click a gif to add it to your favorites. They come first in the picker, and follow you between your devices on that server." },
+      { kind: "new", area: "voice", text: "A tab in the shared browser shows a spinner while its page loads." },
+      { kind: "changed", area: "voice", text: "Buttons and links in the shared browser react the moment you or somebody else points at them or presses them, and letters show as you type." },
+      { kind: "changed", area: "voice", text: "Pages in the shared browser fill the window whatever its shape, without grey bars. With several people in a tab, the lowest window decides." },
+      { kind: "changed", area: "voice", text: "The channel list marks the browser tab when that's what you're looking at, and not the chat behind it." },
+      { kind: "fixed", area: "voice", text: "Icons, buttons, headings and shadows on YouTube and other sites look right in the shared browser." },
+      { kind: "fixed", area: "voice", text: "What you do in the shared browser right after joining the call no longer gets lost." },
+      { kind: "fixed", area: "voice", text: "Opening the shared browser no longer says that text chat is disabled." },
+      { kind: "fixed", area: "chat", text: "A gif shows as soon as you post it, and the gifs in the picker load evenly." },
+      { kind: "changed", area: "chat", text: "Bold, links, code and lists look finished while you write the message." },
+      { kind: "changed", area: "self-hosting", text: "A new server prints a setup code in its log. Join with it as the invite code to become the owner, or join from the same machine." },
+      { kind: "changed", area: "self-hosting", text: "Update the app before the server. On a 1.1.25 server, app 1.1.27 and older gets signed out after about half an hour." },
+    ],
+  },
+  {
     version: "1.1.27",
     date: "2026-12-31",
     line: "Gifs in chat, and background packs that add in seconds.",
