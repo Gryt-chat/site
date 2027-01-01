@@ -9049,6 +9049,19 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.31",
+    date: "2027-01-01",
+    line: "Typing in the shared browser keeps up, and films go on when you come back to their tab.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "What you type in the shared browser stays on the screen when the server is slow. It used to disappear and come back. Fields with several lines still wait for the server." },
+      { kind: "fixed", area: "voice", text: "A video in the shared browser no longer stands still when you come back to its tab." },
+      { kind: "fixed", area: "voice", text: "Somebody who joins a screen share sees it at once, also when nothing on that screen moves. On Windows and Mac they could look at an empty tile until something changed." },
+      { kind: "fixed", area: "voice", text: "A voice channel without a text chat no longer opens an empty page when you put the call away." },
+      { kind: "fixed", area: "voice", text: "The edge of the call follows your mouse when you drag it." },
+      { kind: "fixed", area: "voice", text: "The letters in the shared browser's address field keep their size when you click it." },
+    ],
+  },
+  {
     version: "1.1.30",
     date: "2027-01-01",
     line: "The shared browser scrolls, types and reacts on your own computer.",
