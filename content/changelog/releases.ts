@@ -9054,6 +9054,9 @@ export const grytrs: ReleaseLine[] = [
     line: "A newly linked computer keeps its private messages.",
     changes: [
       { kind: "fixed", area: "chat", text: "A computer you've just linked keeps its private messages when you restart Gryt. If it had no servers from before, the first restart used to clear them there. Your other devices kept theirs." },
+      { kind: "changed", area: "voice", text: "The shared browser takes much less of the server's processor while a page stands still." },
+      { kind: "fixed", area: "voice", text: "What you do right after opening the shared browser isn't lost any more." },
+      { kind: "fixed", area: "voice", text: "Drawings with another site's picture in them no longer stay black in a shared browser tab that's in the background." },
     ],
   },
   {
