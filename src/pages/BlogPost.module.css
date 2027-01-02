@@ -7,6 +7,7 @@
  * unreadable.
  */
 .page {
+  position: relative;
   --measure: 68ch;
   max-width: 760px;
   margin: 0 auto;
@@ -125,6 +126,14 @@
 .prose h3 {
   max-width: var(--measure);
   text-wrap: balance;
+  scroll-margin-top: 150px;
+}
+
+@media (min-width: 1240px) {
+  .prose h2,
+  .prose h3 {
+    scroll-margin-top: 104px;
+  }
 }
 
 .prose strong {
