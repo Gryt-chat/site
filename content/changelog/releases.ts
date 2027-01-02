@@ -9049,6 +9049,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.34",
+    date: "2027-01-02",
+    line: "You can talk on servers that haven't moved to the Rust version, and their owners see that it's time to upgrade.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Voice works on most servers that still run the older version. Camera and screen sharing need the new one, and Gryt says so when you try." },
+      { kind: "new", area: "servers", text: "If you run a server on a version that's no longer supported, a bar says so and links to the upgrade guide." },
+      { kind: "fixed", area: "voice", text: "A DM call says why when it can't start on a server." },
+      { kind: "fixed", area: "voice", text: "With Lay out shared pages in Gryt turned on, text cut off after a few lines and boxes with a set shape get the right height." },
+    ],
+  },
+  {
     version: "1.1.33",
     date: "2027-01-02",
     line: "Pages in the shared browser use their own fonts, and removing a device can't remove the wrong one.",
