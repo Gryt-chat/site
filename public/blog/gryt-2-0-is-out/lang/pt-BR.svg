@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="60" viewBox="0 0 264 60" role="img" aria-label="Brazilian Portuguese: 0% translated" font-family="Lexend, -apple-system, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<style>@media (prefers-color-scheme: light) { [fill="#1a1d24"] { fill: #f7f8fb } [stroke="#1a1d24"] { stroke: #f7f8fb } [fill="#2b303d"] { fill: #cbcfda } [stroke="#2b303d"] { stroke: #cbcfda } [fill="#363c4a"] { fill: #dadde6 } [stroke="#363c4a"] { stroke: #dadde6 } [fill="#e0e0e6"] { fill: #1f2129 } [stroke="#e0e0e6"] { stroke: #1f2129 } [fill="#9a9ca3"] { fill: #5b5d65 } [stroke="#9a9ca3"] { stroke: #5b5d65 } [fill="#b4b6bd"] { fill: #5b5d65 } [stroke="#b4b6bd"] { stroke: #5b5d65 } [fill="#93e0a7"] { fill: #006e27 } [stroke="#93e0a7"] { stroke: #006e27 } [fill="#c3c1ff"] { fill: #5246a7 } [stroke="#c3c1ff"] { stroke: #5246a7 } [stroke="#968ff8"] { stroke: #8179e0 } }</style>
+<rect x=".5" y=".5" width="263" height="59" rx="16" fill="#1a1d24" stroke="#2b303d"/>
+<path d="M26 12H58a16 16 0 0 1 16 16v4a16 16 0 0 1 -16 16H14a4 4 0 0 1 -4 -4V28a16 16 0 0 1 16 -16z" fill="#363c4a"/>
+<text x="42" y="35" font-size="14" fill="#e0e0e6" font-weight="600" text-anchor="middle">Oi!</text>
+<text x="86" y="23" font-size="13" fill="#e0e0e6" font-weight="600">Português (Brasil)</text>
+<text x="86" y="38" font-size="11" fill="#9a9ca3" >Brazilian Portuguese</text>
+<text x="252" y="38" font-size="11" fill="#9a9ca3" text-anchor="end">0%</text>
+<rect x="86" y="46" width="166" height="4" rx="2" fill="#363c4a"/>
+
+</svg>

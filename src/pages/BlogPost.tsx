@@ -2,13 +2,17 @@ import { lazy, Suspense, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { NotFound } from './NotFound'
 import { MdChevronLeft } from 'react-icons/md'
-import { Chip } from '@gryt/ui'
+import { BarChart, Chip, DotPlot, DumbbellChart, Histogram, PairedBarChart, PieChart, SlopeChart, StackedBarChart, StatTile, Timeline } from '@gryt/ui'
 import { getNeighbours, getPost } from '../lib/blog'
 import { monthDayYear } from '../lib/formatDate'
 import { pageTitle } from '../lib/title'
 import { PiArrowSquareOut } from 'react-icons/pi'
 import { LightboxImage } from '../components/Lightbox'
 import { PostNav } from '../components/PostNav'
+import { LatencyBars, LatencyPairs, LatencySpread } from '../components/LatencyChart'
+import { VoicePath } from '../components/VoicePath'
+import { AudioClip, AudioClips } from '../components/AudioClip'
+import { Toc } from '../components/Toc'
 import styles from './BlogPost.module.css'
 import type { ComponentPropsWithoutRef } from 'react'
 
@@ -64,7 +68,7 @@ function MermaidWrapper(props: { chart: string }) {
   )
 }
 
-const components = { a: MdxLink, img: MdxImage, Image: MdxImage, Mermaid: MermaidWrapper }
+const components = { a: MdxLink, img: MdxImage, Image: MdxImage, Mermaid: MermaidWrapper, LatencyBars, LatencyPairs, LatencySpread, VoicePath, BarChart, PairedBarChart, PieChart, StatTile, DumbbellChart, DotPlot, Histogram, Timeline, SlopeChart, StackedBarChart, AudioClip, AudioClips, Toc }
 
 export function BlogPost() {
   const { slug } = useParams<{ slug: string }>()

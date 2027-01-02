@@ -1,0 +1,302 @@
+/* Hallmark · component: table of contents · genre: atmospheric-technical · theme: site tokens
+ * states: default · hover · focus · current · read · open · reduced-motion
+ */
+
+/* Wide windows: a rail in the right gutter, beside the 760px column. */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 16px);
+    width: 208px;
+  }
+
+  .bar {
+    display: none;
+  }
+}
+
+.railInner {
+  position: sticky;
+  top: 112px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.railInner p.label {
+  max-width: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+.track {
+  position: relative;
+  border-left: 2px solid var(--border);
+}
+
+.marker {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: top;
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marker[data-still] {
+  transition: opacity 150ms linear;
+}
+
+/* Doubled up to beat the post's own `.prose ol` and `.prose li` rules. */
+.rail ol.railList,
+.bar ol.sheetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.rail ol.railList > li,
+.bar ol.sheetList > li {
+  margin: 0;
+}
+
+/* Nav, not running text: read by position, so no underline. */
+.railLink,
+.sheetLink {
+  display: block;
+  text-decoration: none;
+  color: var(--text-dimmer);
+  transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.railLink {
+  font-size: 13.5px;
+  line-height: 1.4;
+  padding: 6px 0 6px 14px;
+  text-wrap: pretty;
+}
+
+.railLink[data-read],
+.sheetLink[data-read] {
+  color: var(--text-dim);
+}
+
+.railLink:hover,
+.sheetLink:hover {
+  color: var(--text);
+}
+
+.railLink[aria-current],
+.sheetLink[aria-current] {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.railLink:focus-visible,
+.sheetLink:focus-visible,
+.barButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.top,
+.sheetTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.top {
+  margin: 20px 0 0 16px;
+  padding: 4px 0;
+  font-size: 13.5px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.top[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.top:hover,
+.sheetTop:hover {
+  color: var(--text);
+}
+
+.top:hover svg {
+  transform: translateY(-2px);
+}
+
+.top svg {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.top:focus-visible,
+.sheetTop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.sheetTop {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Narrow windows: a bar under the navbar that names the section you're in. */
+.bar {
+  position: sticky;
+  top: 80px;
+  z-index: 50;
+  margin: 0 0 32px;
+}
+
+.barBox,
+.sheet {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-raised) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+.barButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 16px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.barText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.barLabel {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.barTitle {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barCount {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.caret {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar[data-open] .caret {
+  transform: rotate(180deg);
+}
+
+.barButton:hover .caret {
+  color: var(--text);
+}
+
+.progress {
+  display: block;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Floats over the post, so opening it doesn't move what you're reading. */
+.sheet {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheetLink {
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 10px 16px;
+}
+
+.sheetLink[aria-current] {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  .caret,
+  .top,
+  .top svg,
+  .railLink,
+  .sheetLink {
+    transition: none;
+  }
+}

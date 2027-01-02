@@ -1,0 +1,738 @@
+---
+title: "Gryt 2.0 Is Out"
+description: A new desktop app, ported to Rust. Gryt's own voice and video, a browser the whole call can use, smaller downloads and quicker updates.
+author: Sivert
+date: 2027-01-01
+image: /blog/gryt-2-0-is-out/og.png
+tags:
+  - releases
+  - voice
+  - licensing
+---
+
+{/* DRAFT for Sivert. Notes in these blocks are for review and get deleted before publishing.
+    The date is a placeholder. The og.png doesn't exist yet. */}
+
+Gryt 2.0 is a new desktop app. The one you've been using since the first release runs on
+Electron, so every copy of Gryt comes with its own Chrome. 2.0 doesn't. The desktop app, the
+server, the SFU and the image worker have all been ported to Rust, and voice and video run on
+Gryt's own engine instead of WebRTC.
+
+It still looks like Gryt. If you're on the old app, it walks you through moving over the next
+time you open it, and your servers, messages and settings come with you.
+
+## No more Electron
+
+![The Electron logo tipping into a trash can, with an arrow to the Rust logo on an app icon, surrounded by sparkles.](/blog/gryt-2-0-is-out/banner-draws-itself.webp)
+
+The old app was a website in a window. Electron starts a browser, the browser starts a renderer,
+a GPU process and a few helpers, and all of them stay running. Most of the old download was that
+browser. Gryt's own code was a couple of megabytes of it.
+
+The new app draws itself. It runs on GPUI, the UI framework from the Zed editor, from a fork of
+our own. GPUI only draws when something asks it to, so when nothing on screen is changing, the app
+doesn't draw at all. When something moves, it's on springs we wrote for Gryt, at your screen's
+refresh rate.
+
+GPUI didn't have everything Gryt needed, so the fork adds it:
+
+- **Liquid glass.** Panels and chat bubbles bend and blur what's behind them, and catch the light
+  at the edge. On Windows and Mac.
+- **Frosted blur** behind menus, dialogs and cards, also on Windows and Mac.
+- **Video under the interface.** Video sits on its own layer under the app and shows through, so a
+  240 fps screen share doesn't redraw the whole window.
+- **Smooth scrolling.** A wheel notch glides instead of jumping, and the end of a list stretches
+  and springs back. On Windows, spinning the wheel harder scrolls faster, and middle-click
+  autoscroll works like it does in a browser.
+- **Emoji that look the way you're used to.** Apple's emoji at the size browsers draw them on Mac,
+  and full-colour emoji on Windows 11. New ones are drawn in the background, so scrolling past
+  them doesn't stutter.
+- **Sharp small pictures.** Avatars and server icons stay crisp when they're drawn small.
+- **Scaling whole panels**, which the grow and pop-in animations use.
+- **Page zoom** for the whole window, like in a browser.
+- **Mixed text sizes on one line**, for mentions and headers.
+
+There's more, mostly fixes. All of it is in the [fork's repository](https://github.com/Gryt-chat/zed-gpui).
+
+Here's how much memory the two use on the same computer, signed in to the same servers, first
+sitting idle and then in a voice call with a camera on and someone sharing their screen:
+
+{/* GRAPH 1: Memory idle and in a call, Electron 1.16.x vs GrytRS 2.0. MB, private working set
+    summed over every process the app runs. Needs measurement: plan sections 1 and 2. The only
+    reading so far is a first, unfair one from 2026-11-18 (about 448 MB against about 56 MB idle),
+    a dev build on a different server and uptime, so it can't be published until the rerun. */}
+
+<PairedBarChart
+  orientation="vertical"
+  title="Memory"
+  caption="Private working set, every process the app runs, same computer and servers. The call has a camera on and one screen share."
+  unit="MB"
+  labels={["Old app", "Gryt 2.0"]}
+  placeholder
+  rows={[
+    { label: "Idle", before: 448, after: 56 },
+    { label: "In a call", before: 620, after: 140 }
+  ]}
+/>
+
+{/* GRAPH 3: CPU, idle and in a call, Electron vs GrytRS. Two small charts side by side, one per
+    state, same axis. Needs measurement: plan section 3. Don't write a sentence claiming lower
+    CPU in a call until it's measured: the Rust client redraws the whole window at 60 fps in a
+    call today (docs/RENDER.md), so this one could go either way. */}
+
+<PairedBarChart
+  title="CPU use"
+  caption="Share of one core, averaged over five minutes."
+  unit="%"
+  labels={["Old app", "Gryt 2.0"]}
+  placeholder
+  rows={[
+    { label: "Idle", before: 2, after: 0.5 },
+    { label: "In a call", before: 12, after: 9 }
+  ]}
+/>
+
+{/* GRAPH 4 (optional): time from double-click to a usable window. Needs measurement: plan
+    section 7. Drop the graph if the difference is small. */}
+
+<BarChart
+  orientation="vertical"
+  title="Time to a usable window"
+  caption="From double-click to the server list, warm start."
+  unit="s"
+  placeholder
+  rows={[
+    { label: "Old app", value: 3.1 },
+    { label: "Gryt 2.0", value: 0.6, highlight: true }
+  ]}
+/>
+
+{/* GRAPH 4b: time to open a big channel and a big server, and frame rate. Needs measurement:
+    plan section 9. Seeded test server, same data for both apps. */}
+
+<BarChart
+  orientation="vertical"
+  title="Opening a busy channel"
+  caption="A channel with 50,000 messages, from the click to the latest messages on screen."
+  unit="s"
+  placeholder
+  rows={[
+    { label: "Old app", value: 1.4 },
+    { label: "Gryt 2.0", value: 0.15, highlight: true }
+  ]}
+/>
+
+<BarChart
+  orientation="vertical"
+  title="Opening a big server"
+  caption="A server with 300 channels, from the click to the channel list on screen."
+  unit="s"
+  placeholder
+  rows={[
+    { label: "Old app", value: 0.9 },
+    { label: "Gryt 2.0", value: 0.1, highlight: true }
+  ]}
+/>
+
+<PairedBarChart
+  orientation="vertical"
+  title="Frames per second"
+  caption="Average frame rate on a 144 Hz screen. Higher is smoother."
+  unit="fps"
+  placeholder
+  labels={["Old app", "Gryt 2.0"]}
+  rows={[
+    { label: "Scrolling a long channel", before: 90, after: 144 },
+    { label: "Resizing the window", before: 40, after: 144 },
+    { label: "Call with four cameras", before: 60, after: 144 }
+  ]}
+/>
+
+## Smaller downloads, quicker updates
+
+![The old Gryt app icon with an Electron badge, large and grey, labelled Old, 155 MB, next to the new one with a Rust badge, much smaller and bright violet, labelled New, 25 MB and Installs in under 1 s, under the words 83% smaller.](/blog/gryt-2-0-is-out/banner-updates.webp)
+
+The Windows setup is 25 MB. The Electron one is 155 MB, or 110 MB for the slim build that leaves
+out the built-in server. On a Mac the download is 23 MB, and the Linux AppImage is 35 MB.
+
+{/* Real file sizes from the GitHub releases, no measuring needed. */}
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center', margin: '24px 0' }}>
+  <StatTile label="Windows download" value={25} before={155} better="lower" unit="MB" delta="84% smaller" />
+  <StatTile label="Mac download" value={23} before={155} better="lower" unit="MB" delta="85% smaller" />
+  <StatTile label="Linux download" value={35} before={155} better="lower" unit="MB" delta="77% smaller" />
+</div>
+
+Two things that used to come in every download are separate now, and only arrive if you use
+them. Noise suppression is one (more on that below). The other is the server program, which you
+only need if you host a server from the app. It's about 25 MB, and the app fetches it the first
+time you host one.
+
+{/* GRAPH 5a: what the download is made of. PLACEHOLDER: the split of the old 155 MB is a guess.
+    Measure it from the unpacked installer (plan section 4) before this ships, or drop it. */}
+
+<StackedBarChart
+  orientation="vertical"
+  title="What's in the download"
+  caption="The old app shipped a browser, the server and noise suppression in every download. Gryt's own code was about 2 MB of it, the thin sliver on top. Gryt 2.0 fetches the server and noise suppression only if you use them."
+  unit="MB"
+  placeholder
+  series={["Browser engine", "Built-in server", "Noise suppression", "Gryt's own code"]}
+  rows={[
+    { label: "Old app", values: [120, 25, 8, 2] },
+    { label: "Gryt 2.0", values: [0, 0, 0, 25] }
+  ]}
+/>
+
+Updates come as a compressed archive of their own. The app downloads one in the background and
+unpacks it next to the version you're running. Installing it is a switch from one folder to the
+other, and it happens when you choose to restart or the next time you quit. The app opens again on
+the same server. If it ever restarts while you're in a call, after a crash for example, it puts
+you back in that call with your mute and deafen as they were.
+
+{/* CLAIM, needs measurement before it goes in (plan section 5):
+    "Installing an update takes under a second." Measure the switch and restart on Windows, macOS
+    and Linux. If it holds, put the sentence here. */}
+
+{/* GRAPH 6: Update download size and time to install, Electron vs GrytRS. Two separate charts,
+    never one with two axes. Needs measurement: plan section 5. */}
+
+<BarChart
+  orientation="vertical"
+  title="Update download"
+  caption="A typical minor update."
+  unit="MB"
+  placeholder
+  rows={[
+    { label: "Old app", value: 150 },
+    { label: "Gryt 2.0", value: 12, highlight: true }
+  ]}
+/>
+
+<BarChart
+  orientation="vertical"
+  title="Installing an update"
+  caption="From pressing restart to the app open again on the same server."
+  unit="s"
+  placeholder
+  rows={[
+    { label: "Old app", value: 14 },
+    { label: "Gryt 2.0", value: 0.8, highlight: true }
+  ]}
+/>
+
+Every update is signed, and the app refuses one that isn't, or one that's older than what you
+have. If a new version fails to start twice in a row, the next start goes back to the one before
+it and skips the broken one.
+
+## Voice and video on Gryt's own engine
+
+![Two owls in headsets, one violet and one amber, each with a glowing line running from its microphone into a small server between them.](/blog/gryt-2-0-is-out/banner-voice.webp)
+
+WebRTC is gone from the desktop app. It's what browsers use for calls, and it's what Gryt used
+from the very first call in 2024. It does a lot, and most of that is for cases Gryt doesn't have.
+
+Voice now goes straight over UDP, encrypted packet by packet, and each packet carries 2.5 ms of
+sound. Your microphone is read every 2.5 ms on a Mac. Windows can't go below 10 ms while apps share the
+sound card, so Windows and Linux read it every 10 ms. If your network blocks UDP, voice and video
+fall back to a WebSocket and keep working, with a bit more delay.
+
+{/* CHECK: depends on release order */}
+The phone apps run on the same engine, and they come out the same day as 2.0. There's more on them
+further down. Everyone in a call has to be on the new engine to hear each other, so someone still on
+the old phone app can chat with you but won't hear you in a call.
+{/* /CHECK */}
+
+{/* Sivert: the web app isn't covered here. Add a line once it's clear what it runs at launch. */}
+
+Here's the delay from one person's mouth to another person's ear, on the same server and the
+same network:
+
+{/* GRAPH 7: Mouth-to-ear voice latency, Electron vs GrytRS, noise suppression off for both.
+    Show the spread (median and 95th percentile per app), not one average. A second panel with
+    noise suppression on for both. Needs measurement: plan section 6. Don't write "lower latency"
+    in the text until this exists. */}
+
+<PairedBarChart
+  orientation="vertical"
+  title="Mic to ear, WebRTC against Gryt's own connection"
+  caption="Medians from a beep test, a few minutes per run. One machine with a local voice server, two clients with the voice server on the same network, and over the internet. Totals include 20 to 40 ms that the measuring itself costs, on both. From our voice engine post."
+  unit="ms"
+  labels={["Gryt (old)", "Gryt (new)"]}
+  rows={[
+    { label: "One machine", before: 105, after: 80 },
+    { label: "Same network", before: 94, after: 79 },
+    { label: "Over the internet", before: 102, after: 75 }
+  ]}
+/>
+
+<BarChart
+  orientation="vertical"
+  unit="ms"
+  title="Over the internet, from the beep leaving to it being heard"
+  caption="The internet run above, without the time the measuring takes."
+  rows={[
+    { label: "WebRTC", value: 79 },
+    { label: "Own connection", value: 52, highlight: true }
+  ]}
+/>
+
+<BarChart
+  orientation="vertical"
+  unit="ms"
+  title="Audio in each packet"
+  caption="WebRTC's default frame size against the smallest one Opus has, which Gryt uses. The frame size is a delay paid on every packet."
+  rows={[
+    { label: "WebRTC default", value: 20 },
+    { label: "Gryt", value: 2.5, highlight: true }
+  ]}
+/>
+
+{/* GRAPH 7b: every beep, not just the median. PLACEHOLDER: made-up samples shaped like the
+    runs above. Replace with the raw beep-test samples from plan section 6. */}
+
+<DotPlot
+  title="Every beep, over the internet"
+  caption="Each dot is one beep from the internet run, without the time the measuring takes."
+  unit="ms"
+  placeholder
+  rows={[
+    { label: "WebRTC", samples: [77, 94, 78, 92, 81, 80, 82, 82, 74, 92, 78, 82, 81, 76, 80, 84, 76, 73, 74, 80, 79, 87, 78, 74, 70, 84, 88, 81, 83, 75, 73, 76, 85, 80, 90, 79, 78, 78, 81, 80] },
+    { label: "Own connection", samples: [52, 56, 47, 54, 54, 50, 60, 45, 52, 55, 52, 52, 43, 48, 59, 48, 57, 47, 61, 55, 58, 55, 66, 54, 54, 54, 58, 57, 50, 52, 51, 71, 50, 60, 60, 51, 50, 54, 53, 48], highlight: true }
+  ]}
+/>
+
+<Histogram
+  title="How often each delay came up"
+  caption="Gryt's own connection over the internet. Most beeps land within a few milliseconds of the median."
+  unit="ms"
+  placeholder
+  bins={12}
+  values={[60, 51, 52, 49, 53, 52, 48, 43, 62, 51, 52, 55, 58, 48, 53, 50, 53, 45, 53, 49, 49, 54, 53, 54, 53, 50, 50, 49, 63, 53, 56, 50, 53, 55, 49, 50, 55, 50, 55, 50, 55, 51, 59, 52, 51, 47, 45, 50, 52, 55, 46, 49, 48, 49, 47, 53, 49, 44, 43, 48, 61, 64, 54, 44, 51, 50, 54, 62, 60, 52, 48, 52, 52, 51, 56, 52, 63, 57, 65, 54, 55, 55, 52, 54, 61, 50, 60, 56, 70, 56, 49, 56, 55, 56, 53, 53, 50, 58, 60, 65, 50, 51, 58, 57, 54, 49, 56, 52, 49, 54, 58, 55, 59, 56, 51, 55, 54, 56, 57, 51]}
+  marks={[
+    { value: 53, label: "median" },
+    { value: 63, label: "95th percentile" }
+  ]}
+/>
+
+Noise suppression adds about 40 ms on its own. eSports mode turns it off, along with the noise
+gate, if you'd rather have the lowest delay.
+
+Video uses the same engine. Screen shares and cameras are encoded as H.264 or HEVC, on the
+graphics card where there is one. On Windows, a game can be shared at up to 240 fps. If a share
+can't keep up, it drops down a size and goes back up when the connection recovers. The sender's
+bitrate also follows what the people watching ask for.
+
+{/* CHECK: 240 fps is verified on Windows only, from grytrs #965 ("Send a game share at its full
+    240 fps", a 240 Hz screen capturing a game). No Mac or Linux source. */}
+
+## Noise suppression got a bigger model
+
+![A violet owl in a headset talks on a camera tile while a teal owl behind it vacuums up a barking dog's woof, a fan and keyboard keys. Below, RNNoise is crossed out and DeepFilterNet3 sits next to it.](/blog/gryt-2-0-is-out/banner-noise.webp)
+
+The old app used RNNoise, which is small and quick. 2.0 uses DeepFilterNet3, a much bigger model,
+which does a better job on keyboards and fans.
+
+Here's the same recording three times, with a dog, a fan and typing mixed in: first as it is, then
+through each app's own noise suppression.
+
+<AudioClips>
+  <AudioClip label="No noise suppression" src="/blog/gryt-2-0-is-out/audio/noise-off.m4a" />
+  <AudioClip label="Old app (RNNoise)" src="/blog/gryt-2-0-is-out/audio/noise-rnnoise.m4a" />
+  <AudioClip label="Gryt 2.0 (DeepFilterNet3)" src="/blog/gryt-2-0-is-out/audio/noise-deepfilternet.m4a" />
+</AudioClips>
+
+{/* SOURCES: all from Wikimedia Commons, decoded from Commons' own MP3 versions of each file.
+    Speech (30.4-38.1 s): https://commons.wikimedia.org/wiki/File:Birds_and_All_Nature_1898-08_11_various.ogg
+      LibriVox recording, read by Joe Selah. Public domain (CC-PD-Mark, PD-old-70-expired).
+    Dog (20.9-21.4 s and 22.2-22.7 s): https://commons.wikimedia.org/wiki/File:Viltspar_hund_med_skank.oga
+      Public domain (PD-self).
+    Fan (24.0-31.7 s): https://commons.wikimedia.org/wiki/File:Table_ventilator.ogg
+      Public domain (PD-author, from PDsounds.org).
+    Typing (20.0-27.7 s): https://commons.wikimedia.org/wiki/File:Typing_medium_speed.ogg
+      Public domain (PD-author, from PDsounds.org).
+    Processing: RNNoise is @shiguredo/rnnoise-wasm 2025.1.5 run the way the old app's worker runs it,
+    and DeepFilterNet3 is the released gryt_denoise library with the model GrytRS downloads. All three
+    are matched to -20 LUFS.
+    No claim about people talking in the background: DeepFilterNet3 was trained on the DNS4 dataset
+    (https://arxiv.org/html/2305.08227), whose noise set had every clip with speech in it removed
+    (https://arxiv.org/html/2202.13288). A cafeteria-crowd test showed both models removing babble,
+    DeepFilterNet3 by about 3 dB more, the same margin as the fan and typing clip. */}
+
+The model is a separate download, about 12 MB. Gryt asks before it downloads it, and calls
+work without it.
+
+## Shared browser
+
+![A browser window with a Cabin trip tab group holding a Cabins tab that plays sound, a muted Map tab and a Playlist tab. Three cursors named Mira, Noor and Kai point at different parts of a cabin page.](/blog/gryt-2-0-is-out/banner-browser.webp)
+
+You can browse the web with your friends now, right inside the call.
+
+We didn't slap a browser in a window and call it a day. Chromium still draws the pages, on the
+server. Everything around it is ours, written in Rust: the tabs and tab groups, the sound for each
+tab, and the way Gryt draws the page right in the app. That keeps it sharp and quick to respond.
+
+The first version streamed a Linux browser as video and passed everyone's clicks and hovers along.
+It worked, but a browser is built for one mouse, so only one person could really use it at a time.
+Now everyone has their own cursor with their own name on it, right on the page, and you can each
+open your own tab.
+
+{/* CHECK: Chromium has one mouse per tab (hover.rs People.mover). Confirm how two people on the same tab share it before publishing. */}
+
+You open a browser from a voice channel, and everyone in the call sees the same page. You can mute
+a tab on its own. There are bookmarks, history, find and zoom, and a permission for who may open
+one.
+
+{/* SCREENSHOT: the shared browser in a call, with two or three named cursors on the page. */}
+
+A browser can be private or public. A private one uses your own saved logins and history, and
+only you control it unless you let others in. Anyone in the channel can still watch it. What it
+keeps is encrypted. A public one belongs to the channel. Its tabs, bookmarks and history are there
+next time, and sign-ins are deleted when it closes. Either kind can be opened in incognito, which
+saves nothing.
+
+The browser runs on the server, so whoever runs the server decides whether it's on. It's off
+until they turn it on. Pages can't reach the server itself or anything on its local network.
+
+The server sends the app a description of the page, and the app draws it from that. If a page
+looks wrong, there's a setting to go back to video.
+
+## More of it is yours to change
+
+![A violet owl app icon between a round teal version and a square amber version, next to a painter's palette and brush.](/blog/gryt-2-0-is-out/banner-yours.webp)
+
+Themes can change the shape of things now, as well as the colours. The first theme that does is
+Cupertino, with rounded buttons and switches like a Mac's.
+
+Some smaller ones:
+
+- The app icon can take your theme's colours, and there's a builder for making your own.
+- Make the window narrow and it switches to the phone app's layout.
+- The emoji picker has a GIF tab, with search and favourites. The server owner adds the key for it.
+- Your tile layout in calls is still there after a restart.
+- If you only take messages from friends, a stranger can still send you one message request,
+  text only. You accept it, delete it or block them.
+
+## Picture themes
+
+![A chat window with a painted dusk landscape behind the messages, peach and pink bubbles taking their colours from the sky, and next to it three tall theme cards: a night forest, the same dusk painting with a glowing ring around it, and a dashed card with a photo icon and a plus, labelled 100 painted and Your own.](/blog/gryt-2-0-is-out/banner-themes.webp)
+
+A chat can have a painting behind it now. There are 100 painted chat themes, each with a light and
+a dark version, and they're twice as sharp as when we first added them. The header, the message box
+and your bubbles take their colours from the picture. The bubbles share one gradient down the whole
+chat, so a bubble's colour shifts a little as you scroll.
+
+{/* CHECK with Sivert: the picker's own note says these are made with AI for now, and that an
+    artist is going to replace them (dm_theme.rs ART_NOTE). Say that here too, or leave it to the app? */}
+The paintings are made with AI for now, and the app says so. We're working with an artist to
+replace them.
+
+The app only carries small previews. It downloads the full picture when you use a theme, so the
+paintings don't make the download any bigger.
+
+In a DM, the theme belongs to the conversation, so you both see it. You pick one from the chat's
+info panel. You can also wear a painting as the theme for the whole app, from Settings: its colours
+go everywhere, and the picture shows behind your chats. If you'd rather see every chat in your own
+colours, there's a switch that turns conversation themes off.
+
+You can make a chat theme from your own pictures too. Choose **Make a theme** and give it a picture
+for light mode and one for dark. If you only have one, the app makes the other from it. It picks the
+bubble and background colours from the pictures and keeps the text on them readable. Theme pictures
+aren't end-to-end encrypted, unlike the pictures you send in a DM, and the app tells you that when
+you pick one. Only the people in the chat can fetch them.
+
+A server can have a theme with a picture as well. Anyone who can manage the server picks one or
+makes one in server settings, and it shows behind every channel there. Each member is asked the
+first time whether to wear it, and can say yes, not on this server, or never. A server theme only
+brings its colours and its picture. Your fonts, corners and light or dark mode stay yours, and your
+DMs keep their own look.
+
+Glass themes, like Cupertino, can put a picture behind the whole window. You set it in
+**Settings › Appearance › Display**, with a slider for how strong it is, and it stays on that
+computer. The sidebar, the member list and the message bubbles turn to glass over it. Linux doesn't
+get this yet, since glass doesn't draw there.
+
+In every chat, messages now slide behind the message box instead of stopping at a hard line, the
+way they do on the phone apps. A theme's picture sits between the header and the box, so you see
+all of it.
+
+## Language support
+
+![Three owls with speech bubbles saying hello in seven languages: Hei, Hello, Olá, Hola, 你好, こんにちは and Bonjour.](/blog/gryt-2-0-is-out/banner-languages.webp)
+
+You can use Gryt in another language now. Pick one in Settings, and the app downloads it and
+switches. A finished translation reaches people without a new version of the app, since the apps
+fetch languages on their own.
+
+Norwegian is the first one done. Portuguese (Brazil) and Simplified Chinese are waiting for
+translators, and here's where each one stands:
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center', margin: '24px 0' }}>
+  <a href="https://github.com/Gryt-chat/languages/blob/main/nb.po"><img src="/blog/gryt-2-0-is-out/lang/nb.svg" width="264" height="60" alt="Norwegian, 99% translated" /></a>
+  <a href="https://github.com/Gryt-chat/languages/blob/main/pt-BR.po"><img src="/blog/gryt-2-0-is-out/lang/pt-BR.svg" width="264" height="60" alt="Portuguese (Brazil), 0% translated" /></a>
+  <a href="https://github.com/Gryt-chat/languages/blob/main/zh-CN.po"><img src="/blog/gryt-2-0-is-out/lang/zh-CN.svg" width="264" height="60" alt="Simplified Chinese, 0% translated" /></a>
+</div>
+
+You don't need to know how to program to help, and the
+[guide for translators](https://github.com/Gryt-chat/languages/blob/main/GUIDE.md) walks you
+through it. If you speak one of these well, you can also help by reading a translation and saying
+whether it sounds like something a person would say.
+
+{/* CHECK: refresh the cards and percentages from Gryt-chat/languages on the day the post ships. */}
+
+## New phone apps
+
+![An iPhone labelled Swift and an Android phone labelled Kotlin on either side of a desktop monitor, each showing a Gryt chat with a painted theme. Glowing lines run from all three into one chip with the Rust logo, labelled One Rust core.](/blog/gryt-2-0-is-out/banner-phones.webp)
+
+{/* CHECK: depends on release order. Android ships through the Play workflow, which only uploads
+    to the internal, alpha and beta tracks today, and iPhone through TestFlight. Don't give store
+    dates until both are out. */}
+The phone apps aren't React Native any more. The iPhone app is written in Swift and the Android app
+in Kotlin, and both run on the same Rust core as the desktop app. So all three apps share one core.
+The code that talks to servers, encrypts your DMs and runs your calls is the same on your phone as on
+your computer.
+
+Calls on all three use the same voice engine. When you compare codes with a friend to make sure
+you're really talking to them, your phone and your computer work the numbers out with the same code. And new things tend to arrive everywhere at once: message requests landed on the
+desktop and both phones together, and a translation covers all three apps.
+
+There's nothing new to install. The store updates the Gryt app you already have, and older 32-bit
+Android phones get it too.
+{/* /CHECK */}
+
+Chats were rebuilt. Channels, DMs, group chats and threads share one message view, with swipe to
+reply and a menu when you hold a message. There's a Notifications page, message requests, and search
+across every server. The picture themes from above are on the phones as well, including making one
+from your own pictures. A DM call rings on the phone's own call screen, so you can answer, mute and
+hang up from there. You can send your camera and share your screen from both phones. Server owners
+can do most of the server settings from the phone too: roles, emoji, bots and webhooks, reports and
+join requests, and the audit log.
+
+You can keep more than one account on a phone now and switch between them under
+**Account & security**. Each account has its own key, files and settings. Switching leaves any call
+you're in, after asking, and restarts the app.
+
+When the store update arrives, your old phone app's data comes along. On its first start,
+before it connects to anything, the new app reads what the old one kept on your phone: your account key, your servers, your profile and friends, the DMs already on the phone, and
+your settings. That includes who may message or call you, whether notifications show message text,
+whether you said yes to notifications from each server, your appearance settings, pinned chats, and
+that you've already agreed to the terms.
+
+You stay the same member on every server. Where the old app joined as a guest, the new one keeps
+joining as a guest there, even if you've signed in to a Gryt account since. Where it joined with your
+account, the sign-in carries over and you don't sign in again. If your phone is offline at first, it
+tries again each time it connects. If the old app used a different account service, that setting
+comes along too.
+
+The old app could have a different rule per server for who may message you. The new one has one rule
+for all of them, so the strictest one you had applies everywhere. Until that part of the move has
+worked, the app tells servers that nobody may message or call you, so a failed move never opens you
+up to strangers.
+
+The new app joins your DMs as a new device. Some DMs that reached the server while the old app was
+closed can't be read during the move.
+{/* CHECK: grytrs #1138 (ask the friend's app for missed messages) and #1145 (read them from the
+    old app's stored state) are still in review. Drop or reword the next sentence if they don't
+    ship with the phone apps. */}
+The new app asks your friend's app for its copy afterwards and fills them in. Group chats take a
+little longer: the phone gets back in by asking to be added, and messages sent before that may not
+show up on it.
+
+The phones don't have these yet:
+
+- The shared browser and server themes.
+- The new noise suppression. {/* CHECK: no DeepFilterNet in apple/ or android/ on grytrs main. */}
+- The theme you picked or made in the old app, and your message sound and ringtone, don't carry
+  over. Pick them again after the update.
+- Your account key is still backed up to iCloud Keychain or Google's Block Store, so a new or
+  restored phone gets the same account. But after a restore you sign in to your Gryt account again,
+  and your DM history doesn't come back.
+
+## The server, the SFU and the image worker
+
+![A faded old server and a new one with a Rust logo, with arrows from old to new. Both connect to the same database, with tags saying same database, same settings and still signed in.](/blog/gryt-2-0-is-out/banner-servers.webp)
+
+This part is for people who run a Gryt server. The server, the SFU and the image worker are Rust
+too, and all three are meant as drop-in replacements.
+
+{/* CHECK: depends on release order */}
+The Rust images come out the same day as 2.0. Since 2.0 only speaks Gryt's own transport, a server
+needs either the Rust SFU, or the Go SFU with Gryt's own audio and video turned on, before people
+on 2.0 can join its calls.
+{/* /CHECK */}
+
+The Rust server opens the same database file the old one wrote, reads the same settings and keeps
+everyone signed in, so switching is swapping the program. Going back works the same way.
+
+The SFU used to be Go. The Rust one has no WebRTC in it, so it needs fewer ports open: the TURN
+port and the WebRTC UDP range aren't used any more.
+
+{/* CHECK with hosts' docs: which ports a Rust SFU needs open, so this can name them. */}
+
+The image worker no longer uses libvips. It only ever decodes a picture inside a restricted
+process, and it reads a picture's size from the file's header and refuses one that's too big
+before decoding any of it. Video still goes through ffmpeg, in a jail of its own.
+
+The shared browser comes in the server's image, and that makes the image bigger: about 433 MB to
+download instead of 22 MB. With the browser off, the server uses as much memory as before. In our
+CI tests, on a four-core machine with no graphics card, a 720p page at 30 fps took about one core,
+and each open browser used up to about 300 MB.
+
+{/* Source: grytrs #888 (image sizes, and the CI runner's CPU and memory). */}
+
+<BarChart
+  orientation="vertical"
+  title="Server image to download"
+  caption="Container image size. The shared browser is what the extra is."
+  unit="MB"
+  rows={[
+    { label: "No browser", value: 22, highlight: true },
+    { label: "With browser", value: 433 }
+  ]}
+/>
+
+Some other changes a host might notice:
+
+- Sign-ins refresh with a new token each time, and a token used twice ends the whole chain.
+- Claiming a server with no owner from another computer needs a setup code.
+- Metrics and the SFU's registration listen on the server itself by default, not on the network.
+- When one member changes, apps that ask for it get that change alone. They used to get the whole
+  member list again.
+
+## Gryt has a new licence
+
+Gryt moved from AGPL-3.0 to the PolyForm Noncommercial licence on 31 December. All the code stays
+public. You can read it, run it, change it and share it for free, as long as you aren't making
+money with it. Selling Gryt, running it as a paid service or using it inside a company needs a
+commercial licence.
+
+The GPUI fork stays Apache-2.0, like GPUI, and the component library stays MIT. The
+[licensing page](https://docs.gryt.chat/docs/about/licensing) has the details, and there's an
+update on the [post about the last licence change](/blog/a-fresh-start-new-license-clean-history).
+
+## Moving over happens on your computer
+
+![A laptop screen with the old Gryt icon, marked with the Electron logo and labelled Old, on the left and the new one, marked with the Rust logo and labelled New, on the right. Four envelopes labelled Key, Settings, Servers and DMs fly along an arc from the old icon to the new one.](/blog/gryt-2-0-is-out/banner-moving.webp)
+
+Open the old app after updating it today and it shows you what's new, then moves you over. On
+Windows it installs 2.0 for you. On a Mac, install 2.0 first, then open the old app. The move
+happens on your computer, between the two apps.
+
+{/* CHECK: Linux isn't offered the move yet. electron/grytrsInstall.ts only finds and installs
+    GrytRS on Windows and macOS. Either fix that before release or say here what Linux users do. */} Your key, your settings, your server list and your direct message history go
+straight from one to the other and don't pass through any server.
+
+After that, the new app signs in and joins each of your servers as a new device, the same way a
+phone does when you link it. The old app adds the new one to all your direct messages before it
+retires itself. Keep the old app's window open until it says it's done.
+
+
+{/* GRAPH 8: what the move does and how long each part takes. PLACEHOLDER: the times are made
+    up. Take them from the handover e2e log (the steps are timestamped) before this ships. */}
+
+<Timeline
+  title="What the move does"
+  caption="One move on a computer with three servers, from pressing Move to the old app retiring."
+  unit="s"
+  placeholder
+  rows={[
+    { label: "Key", start: 0, end: 0.2 },
+    { label: "Settings", start: 0.2, end: 0.4 },
+    { label: "Server list", start: 0.4, end: 0.6 },
+    { label: "Direct messages", start: 0.6, end: 2.5, highlight: true },
+    { label: "New app joins each server", start: 2.5, end: 6 },
+    { label: "Old app adds it to your DMs", start: 6, end: 8 },
+    { label: "Old app retires", start: 8, end: 9 }
+  ]}
+/>
+
+The old app only uninstalls itself once every server has confirmed the new one. If a server
+already has as many of your devices as it allows, the old app stays installed and tells you,
+so you can remove an old device there and try again. Its data folder stays on your computer for 7 days after
+the move, in case something went wrong.
+
+Your microphone and speaker go back to the system default, because the two apps name devices
+differently. Pick yours again in Settings.
+
+{/* Sivert: HANDOVER.md says the sign-in is approved "with your account session", so the
+    account service does see a device sign-in. "Don't pass through any server" is written about
+    the key, settings and history only. Check that reads right to you. */}
+
+## What isn't there yet
+
+- Add-ons written for the old app don't load. Add-ons are WebAssembly now and have to be rebuilt.
+- Intel Macs don't get 2.0. They stay on the current app, which keeps working, and the move isn't
+  offered there.
+- The Windows build isn't signed yet, so Windows may show a SmartScreen warning when you run the
+  setup. Click **More info**, then **Run anyway**.
+- On Linux there's an AppImage and a plain archive. The old app's .deb, .rpm, Snap and Flatpak
+  aren't there yet.
+
+## Found a bug?
+
+Click your avatar in the bottom left and choose **Report a bug**. Write what happened and what you
+were doing when it did. The code is on [GitHub](https://github.com/Gryt-chat/grytrs) too.
+
+---
+
+**Voice**
+
+- Voice and video run on Gryt's own engine. WebRTC is gone from the desktop app
+- Voice goes out in 2.5 ms packets, and falls back to a WebSocket when UDP is blocked
+- Noise suppression is DeepFilterNet3 instead of RNNoise, as a 12 MB download
+- eSports mode turns noise suppression and the noise gate off for the lowest delay
+- Screen shares and cameras are encoded as H.264 or HEVC, and games can be shared at up to 240 fps on Windows
+- A struggling share drops a size and comes back when the connection does
+
+**Calls**
+
+- A browser in the voice channel that everyone can use, with their own tabs and cursors
+- The app puts you back in your call after a crash or an update restart
+
+**You**
+
+- Gryt in other languages, downloaded from inside the app. Norwegian is first
+- Themes can change shapes. Cupertino is the first
+- A phone layout when the window is narrow
+- GIF search in the emoji picker
+- Message requests from people who aren't your friends
+
+**Themes**
+
+- 100 painted chat themes with a light and a dark picture each, downloaded when you use one
+- A chat theme from your own pictures, with colours picked from a light and a dark picture
+- Server themes can carry a picture, and each member is asked whether to wear it
+- Glass themes can put a picture behind the whole window, on Windows and macOS
+- Messages and the chat's picture run behind the message box
+
+**Phones** {/* CHECK: depends on release order */}
+
+- The phone apps are Swift on iPhone and Kotlin on Android now, on the same Rust core as the desktop app
+- The store update brings your account, servers, DMs and settings over on the phone
+- You stay the same member on every server, as a guest or signed in, the way you joined
+- More than one account on a phone, with switching
+- DM calls ring on the phone's own call screen
+
+**Updates**
+
+- The Windows setup is 25 MB, against 155 MB
+- Updates unpack next to the running version and switch over when you restart or quit
+- A version that won't start gets rolled back by itself
+
+**Hosting**
+
+- The server, the SFU and the image worker are Rust, and read the same database and settings
+- The SFU has no WebRTC, so fewer ports
+- The shared browser is in the server image and off until the owner turns it on
+- 2.0 joins calls on the Rust SFU, or on the Go SFU with Gryt's own transport on {/* CHECK: depends on release order */}
+
+**Security**
+
+- Refresh tokens rotate, and a reused one ends the chain
+- Claiming an ownerless server from elsewhere needs a setup code
+- Metrics listen on the server itself by default
+
+**Under the hood**
+
+- The desktop app runs on GPUI, from Gryt's own fork
+- The licence is PolyForm Noncommercial 1.0.0
