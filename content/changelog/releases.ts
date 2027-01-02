@@ -9049,6 +9049,21 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.32",
+    date: "2027-01-02",
+    line: "A first try at shared pages that feel local, and encrypted messages that wait until they can go out.",
+    changes: [
+      { kind: "new", area: "voice", text: "Gryt can lay out the shared browser's pages itself, so pointing and scrolling don't wait for the server. Some sites still look a bit off, so it's off until you turn on Lay out shared pages in Gryt in Settings, under Advanced." },
+      { kind: "new", area: "voice", text: "When the window is too narrow for both the call and the chat, a button switches between them." },
+      { kind: "new", area: "chat", text: "A new device asks the other person for the messages it missed in an encrypted chat. Those say who shared them." },
+      { kind: "fixed", area: "chat", text: "Encrypted messages wait and go out when they can, also after a restart. So do edits, deletes, reactions and files." },
+      { kind: "fixed", area: "voice", text: "A screen share you start watching right after you join a call shows its picture sooner, and no longer stays empty." },
+      { kind: "fixed", area: "voice", text: "If voice can't start, the call says so and lets you try again. It used to say Connecting forever." },
+      { kind: "changed", area: "servers", text: "Point at somebody in the collapsed member list to see their name and status." },
+      { kind: "changed", area: "servers", text: "An open drawer darkens what's behind it, and a click there closes it." },
+    ],
+  },
+  {
     version: "1.1.31",
     date: "2027-01-01",
     line: "Typing in the shared browser keeps up, and films go on when you come back to their tab.",
