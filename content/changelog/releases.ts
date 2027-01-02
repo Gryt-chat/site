@@ -9049,6 +9049,17 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.35",
+    date: "2027-01-02",
+    line: "With Gryt laying out shared pages itself, more of what moves and shines on a page is there.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "With Lay out shared pages in Gryt turned on, things that a site's own code moves now move, such as on Stripe and GitHub." },
+      { kind: "fixed", area: "voice", text: "Pictures that are too wide for their place shrink without being stretched, and pie charts and colour wheels show up." },
+      { kind: "fixed", area: "voice", text: "Headings that a site wants evenly broken are, and text cut off after a few lines ends with …" },
+      { kind: "fixed", area: "voice", text: "Patterns in a box with round corners are only round at the corners." },
+    ],
+  },
+  {
     version: "1.1.34",
     date: "2027-01-02",
     line: "You can talk on servers that haven't moved to the Rust version, and their owners see that it's time to upgrade.",
