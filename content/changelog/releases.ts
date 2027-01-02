@@ -9049,6 +9049,16 @@ export const images: ReleaseLine[] = [
  */
 export const grytrs: ReleaseLine[] = [
   {
+    version: "1.1.33",
+    date: "2027-01-02",
+    line: "Pages in the shared browser use their own fonts, and removing a device can't remove the wrong one.",
+    changes: [
+      { kind: "fixed", area: "voice", text: "Sites that use Google Fonts show them in the shared browser. Many came with a stand-in font." },
+      { kind: "changed", area: "voice", text: "With Lay out shared pages in Gryt turned on, letters show at once in fields with several lines too, and more sites look as they should. It's in Settings, under Advanced." },
+      { kind: "fixed", area: "chat", text: "If you remove a device that's already gone, this one keeps its encrypted chats." },
+    ],
+  },
+  {
     version: "1.1.32",
     date: "2027-01-02",
     line: "A first try at shared pages that feel local, and encrypted messages that wait until they can go out.",
